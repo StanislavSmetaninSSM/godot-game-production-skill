@@ -67,6 +67,8 @@ For an explicitly approved limited/pixel style, use its observed cadence and
 movement contract instead of importing these ranges. An intentional still reading
 pose is judged as a hold; a rig is judged through its interpolated motion. A narrow
 colour/text fix preserves accepted animation and checks only affected behavior.
+For low-resolution character sheets, use [Pixel sprite animation](pixel-sprite-animation.md)
+to register the body, animate overlapping parts, and diagnose flicker in the final loop.
 
 ### Rough motion → detailed frames → consuming game
 

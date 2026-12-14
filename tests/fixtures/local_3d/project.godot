@@ -1,0 +1,13 @@
+config_version=5
+
+[application]
+config/name="Courier import check"
+run/main_scene="res://check.tscn"
+
+[display]
+window/size/viewport_width=900
+window/size/viewport_height=780
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.073,0.126,0.155,1)

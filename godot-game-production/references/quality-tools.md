@@ -5,6 +5,8 @@ telemetry, decide artistic quality or replace the evidence ledger. Keep reports,
 source captures and capture context together in the existing evidence run. Record
 their exact hashes and candidate identity under the existing evidence rules.
 
+For local 3D asset measurements, explicit silhouette masks and a fresh Blender import use [the separate 3D tool guide](3d/tools.md). Those observations supplement the Godot captures.
+
 ## Image comparison
 
 Requires Python 3.10+, Pillow and NumPy. Use an available project/bundled runtime;

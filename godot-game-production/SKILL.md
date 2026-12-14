@@ -1,6 +1,8 @@
 ---
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
+metadata:
+  version: "1.1.0"
 ---
 
 # Godot Game Production
@@ -17,7 +19,9 @@ description: Use when creating, continuing, repairing, or broadly developing a G
 
 **REQUIRED IMAGE ADAPTER:** For the initial visual contract, every material visual re-entry, and production bitmap assets when generation or editing is the suitable authoring method, read `references/image-generation.md`, resolve the selected image provider, and follow its adapter. Use the host runtime adapter for native invocation and bitmap display; never route the portable workflow through a Codex-only generation requirement.
 
-**REQUIRED MODEL ADAPTER:** For `production_asset` 3D model generation or processing within approved direction and the existing task/budget, read `references/model-generation.md`, resolve the selected model provider, and follow its adapter plus the host runtime's native invocation path. Model and image providers are not interchangeable. Generated GLB and provider previews are production source/design artifacts; they do not create reference authorization or replace Godot evidence.
+**3D AUTHORING:** For 3D game assets, use `references/3d/production.md` to choose local Blender, Godot procedural geometry or suitable existing sources without model-provider resolution. Only a chosen external model operation enters the provider flow.
+
+**REQUIRED MODEL ADAPTER:** For external `production_asset` 3D model generation or processing within approved direction and the existing task/budget, read `references/model-generation.md`, resolve the selected model provider, and follow its adapter plus the host runtime's native invocation path. Model and image providers are not interchangeable. Generated GLB and provider previews are production source/design artifacts; they do not create reference authorization or replace Godot evidence.
 
 For implementation use `test-driven-development`; for failures use `systematic-debugging`; before completion use `requesting-code-review` and `verification-before-completion`.
 
@@ -79,7 +83,7 @@ When broad enemy, level, UI, asset, or content production is requested before ex
 
 ## Production asset authoring
 
-After target approval, choose how to implement each needed asset or coherent asset family: suitable existing/library assets, procedural or native authoring, the selected image provider, or a combination. Explicitly consider image generation when choosing how to make bitmap art; use it when it materially helps achieve the approved appearance, rather than treating reference generation as its only role. Read `references/image-generation.md` before provider invocation. Record the choice briefly in the existing production task or asset notes. Do not generate images merely to satisfy a tool-use quota.
+After target approval, use `references/3d/production.md` for 3D assets including representative feasibility. For any dimension choose how to implement each needed asset or coherent asset family: suitable existing/library assets, procedural or native authoring, the selected image provider, or a combination. Explicitly consider image generation when choosing how to make bitmap art; use it when it materially helps achieve the approved appearance, rather than treating reference generation as its only role. Read `references/image-generation.md` before provider invocation. Record the choice briefly in the existing production task or asset notes. Do not generate images merely to satisfy a tool-use quota.
 
 Read `references/production-assets.md` when producing textures, materials, sprites, tiles, decals, portraits, or other game art. Independently generate, edit, integrate, and refine working assets within approved direction and the user's task and budget; do not ask the user to approve the method, prompt, each texture, or routine revisions. This also applies to assets needed for representative Godot feasibility before broad production.
 
@@ -99,7 +103,7 @@ Judge the boundary by what the image decides, not its filename: a texture implem
 - Read `references/narrative-staging.md` when approved work includes story, dialogue or a cutscene: bind beats to gameplay and stage storyboard, checked Godot blockout and final production with state-safe return to play.
 - Read `references/procedural-art.md` for generated visual systems or repeated assets.
 - For 2D or 2.5D, read `references/godot-2d.md` and do not read the 3D reference.
-- For 3D, read `references/godot-3d.md` and do not read the 2D reference.
+- For 3D, read `references/godot-3d.md`, load `references/3d/production.md` for asset work and do not read the 2D reference.
 - Load both only for an explicitly hybrid pipeline. State the next user-visible approval or evidence gate after routing.
 - Read `references/evidence-ledger.md` when creating or validating milestone evidence.
 - Read `references/release-checks.md` for milestone or release decisions, quality-of-play claims, and continuous audio/performance capture. A completed agent route alone establishes none of human pacing, enjoyment, replay value or native input quality.

@@ -6,6 +6,8 @@ and target hardware. Check engine features against the project's locked version;
 do not assume that an API, importer, shader feature, or renderer behaves the same
 across versions.
 
+For 3D game assets, use `references/3d/production.md` to choose local Blender, Godot procedural geometry or suitable existing sources without model-provider resolution. Only a chosen external model operation enters the provider flow.
+
 ## Production ladder
 
 Use this order: blockout -> gameplay scale/collision/navigation -> silhouette ->

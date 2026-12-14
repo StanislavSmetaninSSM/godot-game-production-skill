@@ -61,7 +61,9 @@ The prepared Codex path needs no Kimi skill, script, credential, or launcher pro
 
 ## Select and invoke the model provider
 
-Before any 3D model generation or processing, read `references/model-generation.md` and
+For 3D game assets, use `references/3d/production.md` to choose local Blender, Godot procedural geometry or suitable existing sources without model-provider resolution. Only a chosen external model operation enters the provider flow.
+
+Before external 3D model generation or processing, read `references/model-generation.md` and
 resolve a model provider separately from the image provider:
 
 ```sh

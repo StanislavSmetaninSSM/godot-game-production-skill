@@ -1,5 +1,7 @@
 # Godot Game Production
 
+**Version 1.1.0** adds [local 3D production](godot-game-production/references/3d/production.md) with Blender and Godot, including tools to compare a saved model with its GLB export.
+
 `godot-game-production` is a shared skill for Kimi Work and Codex for creating, continuing, repairing, and broadly developing Godot 2D, 2.5D, and 3D games. It coordinates game intent, visual direction, mechanics, production evidence, and release decisions; it is not intended for a single isolated asset or a narrow audit.
 
 ## What the skill enforces
@@ -30,7 +32,7 @@ does not.
 
 Important: screenshots are design evidence only. They never prove mechanics. Mechanics require evidence from the target Godot build that shows the input, state change, and outcome, with filmstrip or video evidence where the skill calls for it.
 
-No showcase game, sample project, templates, or Godot assets are bundled in this repository.
+The installed skill contains no showcase game or sample Godot project. The repository includes a small [test-only scene](tests/fixtures/local_3d/) for local 3D verification.
 
 Game-design work conditionally loads three practical guides: production-code mechanic
 gyms with live shared tuning and experience hypotheses, distinctive mechanic cards
@@ -106,9 +108,26 @@ its credentials are prerequisites, not vendored secrets; this repository supplie
 neither the capability nor API keys. The prepared Kimi provider is the host default,
 and its adapter performs preflight before any generation.
 
+## Local 3D production in Codex
+
+Start with [3D production](godot-game-production/references/3d/production.md) after the relevant game target is approved. A local Blender build, procedural Godot resource or repair of an existing asset needs no model provider, subscription, Kimi installation or MCP service. Keep external jobs within their own adapter rules. Visual reference generation and project acceptance are unchanged.
+
+Choose the guide for the asset. Use [forms](godot-game-production/references/3d/forms.md) to build editable cross sections, [recovery](godot-game-production/references/3d/recovery.md) to protect existing work and [delivery](godot-game-production/references/3d/delivery.md) for fresh import and playback. The [local tool guide](godot-game-production/references/3d/tools.md) gives installed-layout commands, dependencies, output formats and limits.
+
+For an offline example with the repository checkout, see the [courier exercise](tests/behavioral/local-3d.md). Run the following in PowerShell with actual executable paths, Python 3.10+, Pillow and NumPy. Use a new output location. For a .NET build of Godot verify that the same process can run `dotnet --list-sdks`.
+
+```powershell
+$env:BLENDER_BIN = "<absolute path to blender.exe>"
+$env:GODOT_BIN = "<absolute path to godot.exe>"
+$env:LOCAL_3D_OUT = "<new absolute directory outside the skill>"
+python -m unittest discover -s tests -p test_local_3d_engines.py -v
+```
+
+The engine test is opt-in. Headless runs check importing and playing the sample, while `LOCAL_3D_DISPLAY=1` also requests an actual rendered Godot frame. Inspect the saved images. This synthetic example gives no game or artistic approval.
+
 ## 3D model provider installation, selection, and artifacts
 
-The portable 3D workflow is documented in
+The optional external 3D workflow is documented in
 [`godot-game-production/references/model-generation.md`](godot-game-production/references/model-generation.md).
 Its prepared Tripo adapter is
 [`godot-game-production/references/model-providers/tripo.md`](godot-game-production/references/model-providers/tripo.md).

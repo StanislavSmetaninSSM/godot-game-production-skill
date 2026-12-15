@@ -10,6 +10,10 @@ The rest of this repository retains its existing license; this notice preserves 
 upstream MIT attribution and permission text for the adapted material. It does not
 license third-party game images, music or other assets obtained elsewhere.
 
+## Original 3D production additions
+
+The [Tools-C workflow by ConstantineJJ](https://github.com/ConstantineJJ/Tools-C/tree/a87ddcb3e74178ae0cb75a2309a1502cb0469329) informed the choice of 3D craft topics and the use of staged visual comparisons and independent reimport checks. The local guides, geometry helper, diagnostics and example scene were written independently for this skill. No Tools-C source, text, model, illustration or plugin package is distributed here. This repository's license does not cover that external project.
+
 ## studioigor-skill — MIT
 
 Copyright (c) 2026 studioigor

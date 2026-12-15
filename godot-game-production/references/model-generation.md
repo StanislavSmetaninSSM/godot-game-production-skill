@@ -1,6 +1,8 @@
 # Neutral model generation and processing
 
-Use this contract for 3D production-source work after the relevant visual target is
+For 3D game assets, use `references/3d/production.md` to choose local Blender, Godot procedural geometry or suitable existing sources without model-provider resolution. Only a chosen external model operation enters the provider flow.
+
+Use this contract for provider-based 3D production-source work after the relevant visual target is
 approved and within the existing production task and budget. Model providers are
 separate from image providers: their registries, selection files, resolver commands,
 and adapters are not interchangeable.

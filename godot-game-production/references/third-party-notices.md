@@ -10,6 +10,10 @@ The rest of this repository retains its existing license; this notice preserves 
 upstream MIT attribution and permission text for the adapted material. It does not
 license third-party game images, music or other assets obtained elsewhere.
 
+## Local checks and routing in 1.2.0
+
+The [Tools-C 4.5.0 changes by ConstantineJJ](https://github.com/ConstantineJJ/Tools-C/tree/9d7a3000907f7933f28f35f90c20b4f6dbcf753f) informed task selection, coverage accounting, resource checks, image and GLB review, tracked vehicles and isolated atlas jobs. This skill uses its own commands, examples, tests and guidance. It does not bundle the upstream plugin, code or assets.
+
 ## Original 3D production additions
 
 The [Tools-C workflow by ConstantineJJ](https://github.com/ConstantineJJ/Tools-C/tree/a87ddcb3e74178ae0cb75a2309a1502cb0469329) informed the choice of 3D craft topics and the use of staged visual comparisons and independent reimport checks. The local guides, geometry helper, diagnostics and example scene were written independently for this skill. No Tools-C source, text, model, illustration or plugin package is distributed here. This repository's license does not cover that external project.

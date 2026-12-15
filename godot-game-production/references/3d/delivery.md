@@ -12,6 +12,8 @@ python scripts/model_artifact.py inspect --project-root "<absolute-project-root>
 
 If inspection fails, stop dependent import and diagnose the file. Retain unavailable triangle accounting as unavailable. Keep upstream provider records for provider work. Local work uses actual source, operator, versions, hashes and target linkage. No fictitious model job or new approval record.
 
+Before handoff check [delivery properties](../quality-tools.md) for required materials, slot assignments, texture references, node bindings, camera and light settings and animation targets. In particular, confirm each promised clip name, animated property, channel target, sampler, interpolation, duration and start time. A changed animation pointer can redirect an otherwise identical channel. Check the actual midpoint and both boundaries. A material name can stay fixed while texture bytes change.
+
 ## Test independent loading
 
 Use [the audit and comparison commands](tools.md) with new output directories. Start a separate factory process for the GLB. Use the same time basis and view. Recheck actual positions and appearances in the delivered file. Distinguish a changed representation, such as a triangulated face, renamed UV or converted curve, from an actual loss. A named slot may still point to the wrong image. Compare the intended visible result before explaining away a difference. Preserve the raw report.

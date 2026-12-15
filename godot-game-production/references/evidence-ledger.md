@@ -160,3 +160,11 @@ mechanics or release proof.
 Generated GLB and provider previews are production source/design artifacts. They are not `target_gameplay_image` records and not `imagegen_target` provenance, and this capability adds no new evidence fields or schema. Keep their approved-target/task linkage, input references, prompts, provider/model/operation/task/log, raw and processed paths, preview outcome, hashes, and measured triangle-count status in project asset notes.
 
 A source GLB or provider preview cannot satisfy Godot import inspection, consuming-scene capture, target-build capture, independent review, or gameplay/release evidence. Only a successfully inspected local GLB enters Godot import; its subsequent integration remains subject to the existing ledger and runtime gates.
+
+## Reuse after a change
+
+Bind each local diagnostic to the existing candidate, exact inputs, operating mode, tool revision, stage logs and review scope. Include script and guidance changes in that revision. For a mixed local installation compare the actual installed files with the intended release, including runtime adapters, provider registries and helpers. The displayed version alone cannot validate an old run.
+
+For a sensitive regression, give a separate reviewer the target and comparable captures without the builder's preferred answer. Use neutral variants, obtain observations about contact, direction, shape or legibility first, then reveal the baseline mapping. Record differences, regressions, uncertainties and reviewer identity. Preserve any delegated review binding and the original approval chain. This procedure grants no new approval authority.
+
+A changed dependency invalidates the affected result and downstream conclusions. Keep the old evidence as history. Repeat affected checks on the saved output and actual target, including a second angle or pose at risk. Missing calibration, a stale log or an incompatible camera leaves comparison open. Never turn a successful load, capture hash or scenario diagnostic into a release decision.

@@ -16,7 +16,7 @@ A runtime default applies only inside the last row. The first three never call t
 ## Choose the relevant craft
 
 - [Characters](characters.md) for proportions, faces, hair, clothing, expressive poses and stylization. [Creatures](creatures.md) for species, animal movement, attachment and coat.
-- [World](world.md) for building kits, furnishings outdoors, roads, landscapes and plants. [Objects](objects.md) for props, products, vehicles, moving assemblies and breakable scenery.
+- [World](world.md) for building kits, furnishings outdoors, roads, landscapes and plants. [Objects](objects.md) for props, products, vehicles, moving assemblies and breakable scenery. Add [tracked and mixed vehicles](vehicles.md) only for relevant designs or motion. On a review, limit work to inspection and evidence. On an export, start with delivery.
 - [Surfaces](surfaces.md) for original artwork, UV, baking, channels and lighting. [Recovery](recovery.md) for assessment, local sculpt, separation, topology and attachment. [Motion](motion.md) for rig, deformation, animation and exportable playback.
 - [Tools](tools.md) for profile construction, measurements, reproducible views and diagnostics. [Delivery](delivery.md) for fresh import, scene integration and troubleshooting.
 

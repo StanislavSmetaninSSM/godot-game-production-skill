@@ -25,3 +25,9 @@ For a tracked utility machine define a closed path around the running gear, choo
 Capture the intact prop first. Choose splitting along grain for timber, panels for a cabinet, irregular chunks for masonry. Make a small number of identifiable gameplay pieces, reserving minor fragments for bounded effects. Give exposed interiors appropriate thickness, UVs and separate material response. Assign stable piece IDs, parent-relative rest transforms and simple collision proxies. Assemble the pieces back to rest and check silhouette, gaps, internal z-fighting and mass distribution.
 
 In Godot let the gameplay state owner switch intact and broken collisions exactly once. Verify unaffected neighbors, fragments settling, pool reuse, repeated break/reset, save/load if applicable and the worst simultaneous count. Source physics or constraints do not supply game behavior. Keep edits confined to the requested feature.
+
+## Decide the boundary of a repair
+
+A product screen defect starts at its panel, source artwork, UV and state. Preserve the case unless the seam or recess is faulty. For a sculpt defect isolate the affected volume before topology changes. For a fit defect inspect the intended mating surfaces in a section and sample affected poses. Mark clearance, insertion, flush contact or intentional separation explicitly. A nearest sample can miss a collision elsewhere. Keep a before view and a second oblique view and change the smallest responsible part.
+
+For a tracked chassis or mixed vehicle continue with [vehicles](vehicles.md). On a stationary product, a moving panel alone does not justify the vehicle workflow.

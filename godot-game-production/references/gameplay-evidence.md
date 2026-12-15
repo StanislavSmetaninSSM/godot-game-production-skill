@@ -13,6 +13,8 @@ A still screenshot never proves a mechanic. Generated targets and source renders
 are not runtime evidence. Unit tests may support a claim, but they do not replace
 the causal in-game capture.
 
+For a focused local reproduction, follow [Godot checks](godot-checks.md). A clean exit before the last assertion leaves the run incomplete. Preserve the phase logs and trace with the existing evidence. Reproduce the result through the real controls and capture path before accepting the mechanic.
+
 ## Early exported preflight
 
 Once the smallest loop is playable, export a development candidate and exercise

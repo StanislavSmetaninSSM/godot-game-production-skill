@@ -99,3 +99,16 @@ clock and mapping in the project capture notes. The supplied source.kind and
 evidence strings are declarations; a reviewer verifies their actual artifacts.
 The checker cannot validate an omitted inventory row, unseen inter-frame motion,
 incorrectly exported point, fabricated provenance or a poorly justified threshold.
+
+## Declared resolution and delivery properties
+
+Run [delivery_checks.py](../scripts/delivery_checks.py) from the skill directory. Save stdout to a new report file in the current evidence run. For a PNG supply the independently declared width and height for each input, even when both images have equal dimensions. The command checks chunk boundaries, CRCs, end marker, compressed stream, dimensions and decoding with Pillow. It expects one still. Review crop, registration, alpha, color and timing separately.
+
+```text
+python scripts/delivery_checks.py png capture.png 1920 1080
+python scripts/delivery_checks.py glb PROJECT art/current.glb --against art/previous.glb
+```
+
+GLB paths are portable relative paths under one root. Without --against the command reports a single inventory. It first runs the existing local model inspection, then examines core material factors and texture references, primitive material assignments, node bindings, projection fields and punctual lights. Texture sources can use core images or the Basis Universal, WebP, AVIF and DDS extensions. Unsupported source-only extensions require separate inspection. The report also records animation definitions for comparison. See the [glTF specification](https://registry.khronos.org/glTF/specs/2.0/glTF-2.0.html). Do the required [saved-file and runtime checks](3d/delivery.md) separately.
+
+Exit 2 means invalid input or unavailable inspection. Exit 1 flags any file difference with --against. The changed list names differing metadata groups and may be empty when only binary data changed. Exit 0 means no listed discrepancy in the requested check. Binary payload changes, external textures, animation samples, extension semantics, labels and index reordering require interpretation. The tool neither resolves external files nor judges visual equivalence.

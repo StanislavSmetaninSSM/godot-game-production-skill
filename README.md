@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.1.0** adds [local 3D production](godot-game-production/references/3d/production.md) with Blender and Godot, including tools to compare a saved model with its GLB export.
+**Version 1.2.0** adds [local Godot checks](godot-game-production/references/godot-checks.md) for resource moves and physics scenarios. It also adds [PNG and GLB diagnostics](godot-game-production/references/quality-tools.md), [atlas baking](godot-game-production/references/3d/surfaces.md) and [tracked and mixed vehicles](godot-game-production/references/3d/vehicles.md) to [local 3D production](godot-game-production/references/3d/production.md).
+
+The skill follows the requested operation and any exclusions. A gameplay check that rules out export still tests gameplay. An asset review preserves the source. Use the engine commands only with trusted projects and saved copies. A completed diagnostic supplies a limited observation. The existing game evidence and release rules still apply.
 
 `godot-game-production` is a shared skill for Kimi Work and Codex for creating, continuing, repairing, and broadly developing Godot 2D, 2.5D, and 3D games. It coordinates game intent, visual direction, mechanics, production evidence, and release decisions; it is not intended for a single isolated asset or a narrow audit.
 
@@ -64,7 +66,7 @@ establish human enjoyment, pacing, replay value or native input quality.
 - The separately installed [`spec-kit-superpowers-bridge`](https://github.com/StanislavSmetaninSSM/spec-kit-superpowers-bridge) workflow available to the current host. The skill requires that named workflow: Spec Kit owns durable constitution, specification, plan, tasks, and consistency; Superpowers owns execution.
 - An available image-generation capability and selected provider when the visual-contract gate is reached. Use `godot-game-production/references/image-generation.md` and the provider adapter for initial and material visual re-entry.
 - Python 3.10+ for bundled diagnostic and validation scripts. Frame comparison
-  requires Pillow and NumPy; motion and evidence checks use the standard library.
+  requires Pillow and NumPy. The PNG check uses Pillow. Motion and evidence checks use the standard library.
 
 This repository supplies the `godot-game-production` skill only. It does not install or vendor any prerequisite.
 

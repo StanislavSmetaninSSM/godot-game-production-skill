@@ -28,3 +28,7 @@ For trim and panels use linked source meshes and non-destructive bevels where re
 Describe a small family through [the production grammar](../procedural-art.md). Store units, named roles, ranges, disallowed combinations and separate random streams for layout, geometry and color. A material variation must not relocate a tree. Keep authored exceptions addressable by stable ID. Store the source recipe, then generate visual and collision resources from the same approved parameters. Preserve a hand-edited parent scene across regeneration.
 
 Compare one authored mesh, shared mesh instances and grouped MultiMesh patches at the worst visible density. Test culling at patch edges and LOD transitions while moving. Profile frame time, draw calls, shadow passes, alpha overdraw and memory in the target renderer. Include the canonical, random, boundary and worst-observed cases, retaining failed samples. Record visibility and navigation independently.
+
+## Scope a ramp change
+
+Determine whether the request concerns roof pitch, a road transition, a traversable incline or an animation signal. Keep a roof anchored to ridge, footprint and eaves. On a road preserve crossfall, lane width and the elevation at each join. For a traversal defect compare the rendered surface with collision, navigation and floor detection in both directions before editing geometry. A missed trigger with correct contact belongs to the signal or state owner.

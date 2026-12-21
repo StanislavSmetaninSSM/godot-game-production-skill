@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>Сравнение ракурсов · Godot Game Production</title>
+<style>
+*{box-sizing:border-box}body{background:#141c24;color:#f1f3ee;font:16px/1.5 system-ui;margin:0 auto;padding:3vw;max-width:1800px}
+h1{font-size:clamp(22px,3vw,36px);margin:0}p{color:#b2c8d1}header,main,nav{display:flex;gap:1em;align-items:center;flex-wrap:wrap}
+nav{margin:16px 0}main{align-items:start}section{flex:1;min-width:min(100%,350px);padding:16px;background:#212f3b;border-radius:12px}
+label,button{cursor:pointer}button{background:#acebd8;padding:8px 14px;color:#15242e;border:0;border-radius:6px;font:inherit}
+input[type=file]{display:block;margin:.8em 0;width:100%}img{width:100%;display:block;max-height:none}img:not([src]){display:none}
+figure{position:relative;cursor:crosshair;margin:0;background:#344452}figure:after{position:absolute;inset:0;pointer-events:none;content:""}
+.grid figure:after{background:linear-gradient(to right,#b4fff58c 1px,transparent 1px),linear-gradient(#b4fff58c 1px,transparent 1px);background-size:10% 10%}
+.gray img{filter:grayscale(1)}i{position:absolute;pointer-events:none;border-radius:50%;border:2px solid #fff;outline:2px solid #ee5229;width:12px;height:12px;transform:translate(-50%,-50%);z-index:1}
+.clean i{display:none}output,small{display:block;font-variant-numeric:tabular-nums;margin-top:14px}output{color:#acebd8;font-size:19px}small{color:#d3dde1}
+</style>
+<h1>Сравнение ракурсов</h1>
+<p>Выберите два кадра с одинаковым кадрированием. Отметьте одну и ту же точку на каждом. Вправо и вниз — положительное смещение. Файлы остаются на устройстве.</p>
+<nav><label><input type="checkbox" value="grid"> Сетка 10 × 10</label><label><input type="checkbox" value="gray"> Оттенки серого</label><label><input type="checkbox" value="clean"> Скрыть точки</label><button type="button">Сбросить точки</button></nav>
+<main>
+<section><label>01 · Ориентир<input type="file" accept="image/png,image/jpeg,image/webp"></label><figure><img alt="Ориентир"><i hidden></i></figure><small></small></section>
+<section><label>02 · Рендер<input type="file" accept="image/png,image/jpeg,image/webp"></label><figure><img alt="Рендер"><i hidden></i></figure><small></small></section>
+</main>
+<output aria-live="polite"></output>
+<script src="anchor_math.js"></script>
+<script>
+const $=s=>document.querySelector(s), panels=[...document.querySelectorAll('section')];
+const photos=panels.map(p=>p.querySelector('img')), pts=[null,null], ready=[false,false], urls=[null,null];
+const format=n=>(n>0?'+':'')+n.toFixed(2);
+function refresh(){
+  panels.forEach((p,k)=>{
+    const dot=p.querySelector('i'), q=pts[k];
+    dot.hidden=!q;
+    if(q){dot.style.left=q[0]*100+'%';dot.style.top=q[1]*100+'%'}
+    p.querySelector('small').textContent=q?'X '+(q[0]*100).toFixed(2)+'%   Y '+(q[1]*100).toFixed(2)+'%':'';
+  });
+  const [a,b]=photos, out=$('output');
+  if(!ready.every(Boolean)) {out.textContent='Загрузите оба изображения.';return}
+  if(!compatible(a.naturalWidth,a.naturalHeight,b.naturalWidth,b.naturalHeight)){out.textContent='Пропорции кадров различаются. Измерение недоступно.';return}
+  if(!pts.every(Boolean)){out.textContent='Укажите соответствующие точки.';return}
+  const [x,y,px,py]=measure(...pts,b.naturalWidth,b.naturalHeight).map(format);
+  out.textContent='ΔX  '+x+' п.п.  ('+px+' px)     ·     ΔY  '+y+' п.п.  ('+py+' px)';
+}
+function reset(){pts.fill(null);refresh()}
+panels.forEach((panel,k)=>{
+  const img=photos[k];
+  panel.querySelector('input').onchange=async e=>{
+    const f=e.target.files[0];
+    if(urls[k]) URL.revokeObjectURL(urls[k]);
+    ready[k]=false; img.removeAttribute('src');reset();
+    if(!f)return;
+    const url=urls[k]=URL.createObjectURL(f);
+    img.src=url;
+    try{await img.decode();if(img.src===url){ready[k]=true;refresh()}}
+    catch{if(img.src===url)$('output').textContent='Не удалось прочитать файл.'}
+  };
+  img.onclick=e=>{if(ready[k]){pts[k]=locate(e.clientX,e.clientY,img.getBoundingClientRect());refresh()}};
+});
+document.querySelectorAll('nav input').forEach(x=>x.onchange=()=>document.body.classList.toggle(x.value,x.checked));
+$('button').onclick=reset;reset()
+</script></html>

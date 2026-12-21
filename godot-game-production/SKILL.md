@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
 ---
 
 # Godot Game Production
@@ -90,6 +90,8 @@ Read `references/production-assets.md` when producing textures, materials, sprit
 Judge the boundary by what the image decides, not its filename: a texture implementing approved costume fabric is production work; a proposed new costume identity or material language needs reference re-entry. New or changed visual direction, an uncovered material visual question, or a user-requested redesign repeats scope and target approval. A rejected implementation can be corrected autonomously while its direction remains approved. Reference rejection still follows the reference correction gate. Communicate progress and results in the user's language; displaying a working asset is not an approval request.
 
 ## Route only what is needed
+
+For mixed 3D briefs, exact visual matching, repeated assemblies or material differences, use `references/3d/inspection.md`. Apply exclusions across the full list, including trailing negatives. Keep new editable pieces distinct from repair of an imported asset. Optional preview and scoped guide reads never authorize work.
 
 Within the active production, separate each requested action, affected object and exclusion before selecting guides. Keep the positive part of a mixed request. “Check jump input, don't export GLB” still needs Godot gameplay evidence. A noun alone does not authorize an operation. Review reports findings, export preserves the approved source, and creation follows the existing visual contract. If no target matches, offer plausible choices and ask for the missing distinction before dependent work. Suggestions leave the task unresolved.
 

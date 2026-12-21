@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.2.0** adds [local Godot checks](godot-game-production/references/godot-checks.md) for resource moves and physics scenarios. It also adds [PNG and GLB diagnostics](godot-game-production/references/quality-tools.md), [atlas baking](godot-game-production/references/3d/surfaces.md) and [tracked and mixed vehicles](godot-game-production/references/3d/vehicles.md) to [local 3D production](godot-game-production/references/3d/production.md).
+**Version 1.3.0** adds [phased 3D guidance, offline landmark measurement, named Blender captures and material comparisons](godot-game-production/references/3d/inspection.md). Optional [Godot import diagnostics](godot-game-production/references/godot-checks.md#optional-editor-import) keep their own deadline and logs. New helpers operate locally. The grid opens in a browser with the adjacent JavaScript file. Run `node tests/test_grid.js` to check coordinate conventions during development.
+
+Version 1.2.0 added [local Godot checks](godot-game-production/references/godot-checks.md) for resource moves and physics scenarios. It also adds [PNG and GLB diagnostics](godot-game-production/references/quality-tools.md), [atlas baking](godot-game-production/references/3d/surfaces.md) and [tracked and mixed vehicles](godot-game-production/references/3d/vehicles.md) to [local 3D production](godot-game-production/references/3d/production.md).
 
 The skill follows the requested operation and any exclusions. A gameplay check that rules out export still tests gameplay. An asset review preserves the source. Use the engine commands only with trusted projects and saved copies. A completed diagnostic supplies a limited observation. The existing game evidence and release rules still apply.
 

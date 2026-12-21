@@ -16,6 +16,10 @@ python scripts/godot_probe.py run PROJECT OUT_B jump.json --godot GODOT_EXECUTAB
 
 The resource phase scans visible native scenes, .tres/.res and .gd files including orphans. It skips hidden folders and directories marked .gdignore. Inspect C#, shaders, native extensions, import settings and dynamically computed paths separately. A dependency reported by Godot can carry a [UID and fallback path](https://docs.godotengine.org/en/stable/classes/class_resourceloader.html#class-resourceloader-method-get-dependencies). A resolved move appears under relocations. An unknown UID appears under unresolved_uids and blocks the run even if the fallback exists. Refresh imports and confirm the intended identity before repairing the reference. Repair stale text paths in the source editor. A missing target, failed load or unhandled error blocks execution. A load alone never establishes runtime success.
 
+## Optional editor import
+
+On a trusted disposable project use `python scripts/godot_probe.py resources PROJECT OUT --godot GODOT_EXECUTABLE --import-timeout 600`. The same flag works with run. It explicitly opts into a headless editor import before resource scanning. This can write caches or execute project code. Without the flag the original behavior stays unchanged. Give the import 1–86400 seconds independently of --timeout. Preserve import.log and its report hash, even after timeout with partial or empty output. The command requires a zero exit, no reported errors and both observed Godot 4.7 completion markers for filesystem scan and editor layout. Other builds with different logging can fail closed. Inspect their logs separately. Runtime exemptions cannot waive an import error.
+
 ## One tap and one jump
 
 This example expects an existing InputMap action and a Player node whose authoritative integer counter starts at zero. Replace the example names and expected values with the actual contract. Do not add behavior solely to satisfy a test.

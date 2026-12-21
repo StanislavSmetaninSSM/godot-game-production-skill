@@ -10,6 +10,10 @@ The rest of this repository retains its existing license; this notice preserves 
 upstream MIT attribution and permission text for the adapted material. It does not
 license third-party game images, music or other assets obtained elsewhere.
 
+## Visual review and delivery in 1.3.0
+
+The [Tools-C changes through 4.5.11](https://github.com/ConstantineJJ/Tools-C/compare/9d7a3000907f7933f28f35f90c20b4f6dbcf753f...7997bc95297bee818f7155c9fd867284abb1793d) by ConstantineJJ informed phased guide selection, transfer and import checks, named captures and material comparisons. The [3d-artist-skill](https://github.com/studioigor/3d-artist-skill/blob/2de782b8afac1f59d8c8ac136f027e3a62ff0b28/SKILL.md) by StudioIgor informed the early junction test, reference registration, protection of artistic identity and independent review. Its MIT copyright and permission notice is reproduced below. The viewer, commands, documentation and test cases were written for this package. No Tools-C code, server or artwork is bundled.
+
 ## Local checks and routing in 1.2.0
 
 The [Tools-C 4.5.0 changes by ConstantineJJ](https://github.com/ConstantineJJ/Tools-C/tree/9d7a3000907f7933f28f35f90c20b4f6dbcf753f) informed task selection, coverage accounting, resource checks, image and GLB review, tracked vehicles and isolated atlas jobs. This skill uses its own commands, examples, tests and guidance. It does not bundle the upstream plugin, code or assets.

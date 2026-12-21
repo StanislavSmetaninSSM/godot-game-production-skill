@@ -22,6 +22,10 @@ A runtime default applies only inside the last row. The first three never call t
 
 Follow dependencies of the change. A broken material starts with its users and bindings. A rig-only edit starts with the original pose and affected clips. Neither reopens approved design by itself. A player-visible decision outside the approved scope returns to [visual approval](../visual-contract.md) before dependent changes.
 
+## Scope and visual review
+
+For a mixed brief, reference match, costly repeat or material issue, use [scoped reads and artistic checks](inspection.md). Set the hardest junction in its surroundings before multiplication. Recheck a revealing angle after layout changes. Preserve unsupported details as assumptions.
+
 ## Work from the player's view
 
 1. In existing task notes record target, projected size, states, source revision, protected features, collision ownership, current budget and the hardest uncertainty. For a family, choose one member that exposes the costly risk.

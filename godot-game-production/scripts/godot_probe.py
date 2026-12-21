@@ -209,6 +209,31 @@ def write(path, obj):
     )
 
 
+def import_project(command, log, entry, timeout):
+    """Run the editor only on explicit request. Keep partial bytes even on timeout."""
+    entry.update(stage="import", log=log.name, deadline=timeout)
+    with log.open("xb") as output:
+        try:
+            child = subprocess.run(
+                command, stdout=output, stderr=subprocess.STDOUT, timeout=timeout
+            )
+        except subprocess.TimeoutExpired:
+            entry["timed_out"] = True
+            raise
+        finally:
+            output.flush()
+            entry["sha256"] = digest(log)
+    entry["exit"] = child.returncode
+    raw = re.sub(r"\x1b\[[0-9;]*m", "", log.read_text(encoding="utf8", errors="replace"))
+    entry["errors"], _ = log_errors(raw)
+    require(child.returncode == 0 and not entry["errors"], "Godot import failed, see import.log")
+    for stage in ("first_scan_filesystem", "loading_editor_layout"):
+        require(
+            re.search(r"(?m)^\s*\[\s*DONE\s*\]\s+" + stage + r"\s*$", raw),
+            "Missing import completion for " + stage,
+        )
+
+
 def phase(args, report, stage):
     out = args.out
     log = out / (stage + ".log")
@@ -265,6 +290,8 @@ def execute(args, plan):
     require(
         plan is not None or not (args.allow_line or args.reason), "runtime exceptions require run"
     )
+    if args.import_timeout is not None:
+        require(1 <= args.import_timeout <= 86400, "import timeout must be 1..86400 seconds")
     log_errors("", args.allow_line, args.reason)
     args.out = args.out.resolve()
     require(not args.out.is_relative_to(args.project), "use a fresh output outside the project")
@@ -282,6 +309,15 @@ def execute(args, plan):
         if plan is not None:
             write(args.out / "plan.json", plan)
             report["plan_sha256"] = digest(args.out / "plan.json")
+        if args.import_timeout is not None:
+            entry = {}
+            report["phases"].append(entry)
+            import_project(
+                [args.godot, "--headless", "--path", str(args.project), "--import"],
+                args.out / "import.log",
+                entry,
+                args.import_timeout,
+            )
         phase(args, report, "resources")
         if plan is not None:
             trace = phase(args, report, "runtime")
@@ -309,6 +345,11 @@ def main():
             p.add_argument("plan", type=Path)
         p.add_argument("--godot", default="godot")
         p.add_argument("--timeout", type=int, default=120)
+        p.add_argument(
+            "--import-timeout",
+            type=int,
+            help="Opt in to editor import on a trusted copy with a separate deadline in seconds",
+        )
         p.add_argument("--allow-line", default="")
         p.add_argument("--reason", default="")
     args = parser.parse_args()

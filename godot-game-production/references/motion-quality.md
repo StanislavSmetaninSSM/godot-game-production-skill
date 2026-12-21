@@ -5,6 +5,8 @@ and time-driven effects. Preserve the approved technique: frame-by-frame sprites
 2D rigs, 3D skeletal animation and physical/procedural motion are all valid.
 Do not replace a style with cut-out rigs merely to simplify measurement.
 
+For 3D foot placement or a moving grip, use [runtime IK](3d/runtime-ik.md) to compare actual contacts after skeletal modifiers.
+
 For an approved generated frame-based 2D technique, read
 `animation-2d-production.md` for the per-action drawing/exposure/feasibility record,
 rough-before-detail motion test and real video/purple-key or individual-image source

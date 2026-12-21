@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.4.0** adds [practical 3D animation authoring](godot-game-production/references/3d/animation.md) and an optional [Godot clip sampler](godot-game-production/scripts/sample_animation.gd). The exercises cover support, arcs, secondary motion, loop closure and transferred channels. The sampler runs in a trusted disposable project with a freshly imported GLB.
+**Version 1.5.0** adds [runtime IK in motion](godot-game-production/references/3d/runtime-ik.md) and a [Godot 4.7 two-bone helper](godot-game-production/scripts/runtime_ik.gd). It covers stairs and slopes, four independent feet, a moving two-hand grip, lost support and measurement after skeletal modifiers. The skill stays local. Example art, projects and recordings are separate.
+
+Version 1.4.0 added [practical 3D animation authoring](godot-game-production/references/3d/animation.md) and an optional [Godot clip sampler](godot-game-production/scripts/sample_animation.gd). The exercises cover support, arcs, secondary motion, loop closure and transferred channels. The sampler runs in a trusted disposable project with a freshly imported GLB.
 
 Version 1.3.0 added [phased 3D guidance, offline landmark measurement, named Blender captures and material comparisons](godot-game-production/references/3d/inspection.md). Optional [Godot import diagnostics](godot-game-production/references/godot-checks.md#optional-editor-import) keep their own deadline and logs. New helpers operate locally. The grid opens in a browser with the adjacent JavaScript file. Run `node tests/test_grid.js` to check coordinate conventions during development.
 

@@ -2,6 +2,8 @@
 
 Use inside authorized 3D production. For each requested action keep a compact timing sheet, an editable master, a rough playback and the best previous take. For timing-only work lock the mesh, rest pose, weights, materials and unrelated actions. Editing a clip alone does not request a rig change, export, new provider or game edit.
 
+For contact with moving or uneven ground and changing grip targets, follow [runtime IK](runtime-ik.md) for the consuming scene and final-pose evidence.
+
 ## Decide what must read
 
 Write the verb and the change an observer must notice. “A wind-up bird spots a friend, gathers itself, lifts one wing, waves twice and settles” gives a testable sequence. Pick the camera, intended screen size, speed, frame rate, coordinate axes, support, amplitude and the feature that must remain legible. Locate a physical pivot and a visible point far from it. Inspect reference movement at normal speed and frame by frame when provided. Record your own timing choices separately.

@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
 ---
 
 # Godot Game Production
@@ -99,7 +99,7 @@ Within the active production, separate each requested action, affected object an
 - For mixed modeling, first resolve any required reference decision. Establish the host object's scale and silhouette, then add only relevant component guides. A road surface, building roof and vehicle are different subjects. Keep authored form, gameplay behavior and delivery separate.
 
 - Read `references/visual-quality.md` when reproducing an approved target or diagnosing composition, palette, scale, material, or readability gaps. Compare the actual Godot result against the agreed fidelity criteria; recognisable style or a prototype label does not close material gaps. It provides a measured passport and controlled comparisons for both 2D and 3D.
-- For creating, refining or transferring 3D movement, follow `references/3d/animation.md` for timed blocking, movement studies and optional Godot clip sampling. Honor timing-only and no-export boundaries.
+- For creating, refining or transferring 3D movement, follow `references/3d/animation.md` for timed blocking, movement studies and optional Godot clip sampling. For target-dependent 3D movement, foot planting, runtime IK or a supporting grip, also use `references/3d/runtime-ik.md`. Honor timing-only and no-export boundaries.
 - Read `references/motion-quality.md` when authoring or judging motion, contacts, attack/effect timing, transitions, or reactive surroundings. Choose animation techniques by style and dimension; declare coverage before capture. Missing required observations remain non-passing.
 - Read `references/pixel-sprite-animation.md` when producing or repairing low-resolution character cycles in a 2D production, especially when the body looks undersized, eyes flicker, secondary motion disappears, or overlapping outlines break during a step.
 - Read `references/animation-2d-production.md` before budgeting or producing generated frame-based 2D animation: plan meaningful drawings/exposures per action, prove rough timed motion before detailed-frame multiplication, then use real video generation or individual native image-provider frames. Judge final movement at actual gameplay speed; render/capture counts and correct events cannot replace motion quality. Existing approval/provider gates remain.

@@ -14,7 +14,7 @@ python scripts/workflow_3d.py read build --subjects robot prop plant --reference
 python scripts/workflow_3d.py read build --subjects robot prop plant --reference --phase model --retained DESIGN.json --budget 32000 > MODEL.json
 ```
 
-Use fresh UTF-8 paths. Keep the same scope, apply the actual delivered text, carry the latest combined receipts only while that text remains available. Missing documents require another read with sufficient character budget before dependent work. An incomplete read blocks switching phases with those receipts. Changed documents in the current phase are read again. For stale documents from another phase, refresh the indicated phase or start fresh. Discard receipts after a revised brief, an agent handoff or lost context. A single clear task can follow existing links directly. Continue relevant game checks and conditional guides, including motion when requested. Preview and reads are advisory.
+Use fresh UTF-8 paths. Keep the same scope, apply the actual delivered text, carry the latest combined receipts only while that text remains available. Missing documents require another read with sufficient character budget before dependent work. An incomplete read blocks switching phases with those receipts. Changed documents in the current phase are read again. For stale documents from another phase, refresh the indicated phase or start fresh. Discard receipts after a revised brief, an agent handoff or lost context. A single clear task can follow existing links directly. Continue relevant game checks and conditional guides, including [3D animation](animation.md) for motion when requested. Preview and reads are advisory.
 
 ## Before multiplication
 

@@ -1,0 +1,3 @@
+# Pose sampling
+
+Trusted disposable Godot project with a freshly imported GLB and a single AnimationPlayer. Pass a model resource path, exact clip, relative Node3D path with optional :bone and an integer count of 2–4096 intervals. Emit one machine-readable line to stdout on success including both endpoints, the original loop mode, duration, local pose samples and position and rotation diagnostics. Reject invalid arguments, missing paths, missing tracks and observed stillness. Seek a private nonlooping clip so a loop cannot hide the last key. No acceptance state, saved resource change or game controller.

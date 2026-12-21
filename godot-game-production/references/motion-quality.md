@@ -11,6 +11,8 @@ rough-before-detail motion test and real video/purple-key or individual-image so
 branches. Source frames support the coverage and target-build checks below; neither
 their count nor correct mechanical events establish convincing movement.
 
+For 3D clips use [animation authoring](3d/animation.md) to construct the action and inspect sampled transforms before judging actual scene playback.
+
 ## Judge the movement, not only its bookkeeping
 
 Before detailed frame multiplication or content that depends on a new movement,

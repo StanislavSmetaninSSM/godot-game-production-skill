@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.3.0** adds [phased 3D guidance, offline landmark measurement, named Blender captures and material comparisons](godot-game-production/references/3d/inspection.md). Optional [Godot import diagnostics](godot-game-production/references/godot-checks.md#optional-editor-import) keep their own deadline and logs. New helpers operate locally. The grid opens in a browser with the adjacent JavaScript file. Run `node tests/test_grid.js` to check coordinate conventions during development.
+**Version 1.4.0** adds [practical 3D animation authoring](godot-game-production/references/3d/animation.md) and an optional [Godot clip sampler](godot-game-production/scripts/sample_animation.gd). The exercises cover support, arcs, secondary motion, loop closure and transferred channels. The sampler runs in a trusted disposable project with a freshly imported GLB.
+
+Version 1.3.0 added [phased 3D guidance, offline landmark measurement, named Blender captures and material comparisons](godot-game-production/references/3d/inspection.md). Optional [Godot import diagnostics](godot-game-production/references/godot-checks.md#optional-editor-import) keep their own deadline and logs. New helpers operate locally. The grid opens in a browser with the adjacent JavaScript file. Run `node tests/test_grid.js` to check coordinate conventions during development.
 
 Version 1.2.0 added [local Godot checks](godot-game-production/references/godot-checks.md) for resource moves and physics scenarios. It also adds [PNG and GLB diagnostics](godot-game-production/references/quality-tools.md), [atlas baking](godot-game-production/references/3d/surfaces.md) and [tracked and mixed vehicles](godot-game-production/references/3d/vehicles.md) to [local 3D production](godot-game-production/references/3d/production.md).
 

@@ -36,6 +36,8 @@ pixel, painted and vector-like art need different filtering, contour and cadence
 rules. Capture native pixels before enlargement; verify texel/line density,
 sorting, occlusion, tile seams and the smallest supported viewport.
 
+For smooth motion and stutter diagnosis, use [60 Hz animation](2d-smooth-motion.md) for evaluated poses, texture cadence and elapsed playback.
+
 Choose frame-by-frame animation, cut-out rigs or procedural motion to fit the
 approved art. Review all relevant facings and transitions, including mirrored
 anchors. Separate held drawings from simulation ticks; do not interpolate a

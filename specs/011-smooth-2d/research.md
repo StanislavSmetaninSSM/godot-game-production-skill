@@ -1,0 +1,5 @@
+# Decisions
+
+The previous skill distinguishes drawings, exposures and render rate, but its eight drawings at twelve exposures per second example is a poor target for this request. Raising display frequency, duplicating slots and blending opacity all leave sparse body mechanics. Preserve licensed or required source techniques. For this original example use exact joint trajectories and layered vector drawing so each in-between can be rendered reproducibly at one common pivot.
+
+[Godot 4.7 SpriteFrames](https://docs.godotengine.org/en/4.7/classes/class_spriteframes.html) has weighted durations and a base rate. [AnimatedSprite2D](https://docs.godotengine.org/en/4.7/classes/class_animatedsprite2d.html) exposes the displayed animation and frame. Read a SubViewport after [frame_post_draw](https://docs.godotengine.org/en/4.7/classes/class_renderingserver.html#class-renderingserver-signal-frame-post-draw). Use the gameplay clock for motion. Keep performance evidence separate from fixed-step captures.

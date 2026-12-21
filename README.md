@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.5.0** adds [runtime IK in motion](godot-game-production/references/3d/runtime-ik.md) and a [Godot 4.7 two-bone helper](godot-game-production/scripts/runtime_ik.gd). It covers stairs and slopes, four independent feet, a moving two-hand grip, lost support and measurement after skeletal modifiers. The skill stays local. Example art, projects and recordings are separate.
+**Version 1.6.0** adds [smooth 2D motion at 60 Hz](godot-game-production/references/2d-smooth-motion.md) and [Godot 4.7 pose baking and cadence checks](godot-game-production/scripts/motion_2d.gd). A continuous cycle can be checked for missing poses, holds and timing. Inspect body motion and measure real-time playback separately. Preserve approved limited art and source techniques.
+
+Version 1.5.0 added [runtime IK in motion](godot-game-production/references/3d/runtime-ik.md) and a [Godot 4.7 two-bone helper](godot-game-production/scripts/runtime_ik.gd). It covers stairs and slopes, four independent feet, a moving two-hand grip, lost support and measurement after skeletal modifiers. The skill stays local. Example art, projects and recordings are separate.
 
 Version 1.4.0 added [practical 3D animation authoring](godot-game-production/references/3d/animation.md) and an optional [Godot clip sampler](godot-game-production/scripts/sample_animation.gd). The exercises cover support, arcs, secondary motion, loop closure and transferred channels. The sampler runs in a trusted disposable project with a freshly imported GLB.
 

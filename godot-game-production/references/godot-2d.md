@@ -36,6 +36,8 @@ pixel, painted and vector-like art need different filtering, contour and cadence
 rules. Capture native pixels before enlargement; verify texel/line density,
 sorting, occlusion, tile seams and the smallest supported viewport.
 
+For skeletons, joint deformation or moving contacts, use [2D rigs and contacts](2d-rigging.md) before dressing the character.
+
 For smooth motion and stutter diagnosis, use [60 Hz animation](2d-smooth-motion.md) for evaluated poses, texture cadence and elapsed playback.
 
 Choose frame-by-frame animation, cut-out rigs or procedural motion to fit the

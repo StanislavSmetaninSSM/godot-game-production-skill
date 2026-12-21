@@ -1,5 +1,7 @@
 # Godot Game Production
 
+**Version 1.7.0** adds [2D rigs and moving contacts](godot-game-production/references/2d-rigging.md) and a [two-link solver and contact anchor](godot-game-production/scripts/limb_2d.gd) for Godot 4.7. Verify the final skeleton and its interaction with actual colliders in both directions.
+
 **Version 1.6.0** adds [smooth 2D motion at 60 Hz](godot-game-production/references/2d-smooth-motion.md) and [Godot 4.7 pose baking and cadence checks](godot-game-production/scripts/motion_2d.gd). A continuous cycle can be checked for missing poses, holds and timing. Inspect body motion and measure real-time playback separately. Preserve approved limited art and source techniques.
 
 Version 1.5.0 added [runtime IK in motion](godot-game-production/references/3d/runtime-ik.md) and a [Godot 4.7 two-bone helper](godot-game-production/scripts/runtime_ik.gd). It covers stairs and slopes, four independent feet, a moving two-hand grip, lost support and measurement after skeletal modifiers. The skill stays local. Example art, projects and recordings are separate.

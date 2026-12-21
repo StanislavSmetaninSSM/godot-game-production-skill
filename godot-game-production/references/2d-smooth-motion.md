@@ -1,5 +1,7 @@
 # Smooth 2D motion in Godot
 
+For live procedural limbs and moving contacts, use [2D rigs and contacts](2d-rigging.md) alongside these cadence checks.
+
 Use inside approved production for smooth 2D motion, a request for 60 frames or a character that stutters. For a detailed platformer with a fluid-motion goal, plan for **60 evaluated poses per second during continuous movement**. Verify on the consuming character. Keep approved stylized holds, limited animation, pixel cadence and impact stops intentional. Preserve the source technique, visual approvals, gameplay timing, travel, collision and event ownership. A timing diagnosis alone grants no new asset work.
 
 ## Define the cadence

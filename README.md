@@ -1,5 +1,7 @@
 # Godot Game Production
 
+**Version 1.9.0** adds [character art in motion](godot-game-production/references/character-art.md) and [rendered detail checks](godot-game-production/scripts/art_check.py) for view-specific visibility, expressions, silhouette and interaction review.
+
 **Version 1.8.0** adds [interrupted 2D locomotion at 60 Hz](godot-game-production/references/2d-transitions.md), a [persistent pose driver](godot-game-production/scripts/transition_2d.gd) and [input, joint and post-draw checks](godot-game-production/scripts/transition_check.py). The controller owns movement and accepted events.
 
 **Version 1.7.0** adds [2D rigs and moving contacts](godot-game-production/references/2d-rigging.md) and a [two-link solver and contact anchor](godot-game-production/scripts/limb_2d.gd) for Godot 4.7. Verify the final skeleton and its interaction with actual colliders in both directions.

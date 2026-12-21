@@ -111,3 +111,5 @@ check of the affected class: for a mirrored muzzle error, inspect other relevant
 facings and held items. A passing synthetic trace proves the diagnostic algorithm;
 only target-build captures can establish the game's behavior. Submit findings
 in the measured review format from `visual-quality.md`.
+
+For an animated character, inspect [character art in motion](character-art.md) alongside telemetry. Sample what remains visible through turns, expressions, overlapping effects and contact.

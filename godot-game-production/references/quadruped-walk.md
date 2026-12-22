@@ -44,3 +44,28 @@ For a shot that needs a clear change of rhythm, choose a reason for it in the sc
 For two matched straight sections with the same four-beat contact order and count, call `assess_rhythm(events, reference, fast_max=..., slow_min=..., min_mean_shift=...)`. Supply ordered (tick, paw index) pairs, indexed 0–3. Thresholds describe full same-paw periods in ticks and the mean absolute contact shift in ticks after removing the start offset. The helper looks for four successive periods in each tempo, involving all paws. Choose bounds for this rig, shot and sampling rate. Use a different analysis for missed beats, changing speed, different footfall counts or a deliberately even walk. Never optimise for phase difference alone.
 
 Review both versions at 1× in a matched leg crop and at gameplay size. Compare longitudinal paw positions relative to the travelling root at the same times, the fraction of changed stance samples and within-paw ranges over complete swings. Check whether the intended broad and compact groups can be identified from the legs alone. Inspect the transition into and out of the groups. Retain the previous take, report the actual intervals and leave visual acceptance with the viewer.
+
+## Detect a recurring four-beat walk over distance
+
+A straight of six strides can conceal a loop. Preserve the individual walk, its intended speed, the ground, the camera and the number of contacts per cycle. Take a long uninterrupted pass at normal speed. If there is only a short shot, identify the repeated section and label the extension as a constructed control. Preserve the original scene separately. A purposeful march or synchronised gait needs its own contract.
+
+1. Read touchdown ticks from resolved paw transforms and the transition from swing to stance. Verify pad clearance, support and slide independently of the phase flags. Use the same anatomical paw IDs throughout. Exclude partial intervals at the boundaries. Check the exact footfall order expected by the rig, including across any old loop boundary. Do not feed trots, simultaneous contacts, starts, stops or turns to the four-beat check.
+2. In [gait_variation.py](../scripts/gait_variation.py), call `contact_runs(events, tolerance=1, separation=1)` with ordered (tick, paw ID) pairs. Compare the longest pair of similar interval sequences starting on any paw, on the same paw, and from one landing to the next on each individual paw. A short alternating delay can mask identical full strides. A rhythm can also recur with a different leading paw. The function compares disjoint intervals, permitting one shared endpoint. The tolerance applies to each interval. Repeat with exact timing, a looser tolerance and distant starts, for example 1200 ticks at 60 Hz. Check for short overlapping motifs as well.
+3. Plan future landings on one four-beat clock. Choose intentional changes of pace or emphasis as the animal approaches a landmark and leaves it. For a fixed, scripted traversal, `plan_footfalls` accepts desired gaps in ticks. It fits integer gaps within the rig's spacing, same-paw period and adjacent change limits. It rejects previously used runs of similar gaps and full periods, including overlaps. If a search fails, distinguish budget exhaustion from infeasibility. Inspect the result for drift from the intended pace and unnatural changes. The planner neither chooses a contact order nor supplies an IK solver.
+4. Integrate travel to get the paw locations in support space. Centre the stance around its planned hold. Compute the pickup from the next touchdown and the chosen swing duration. For this uninterrupted walk the swing cannot start earlier than the touchdown two beats back. This maintains at least two supports. Verify that rule on the final transforms. Match lift, toe roll and the wrist or hock to reach. Drive weight transfer and tail input from a continuous phase through all contacts without resetting secondary dynamics.
+5. Inspect matched early, middle and late views, the closest repeated phrases at 1×, and the obstacle response. Remeasure each paw's actual full period, stance drift, support overlap, velocity, pad clearance, shoulder and pelvis motion and the tail wave. Verify the head against the scarf and any overhead obstacle. Do not introduce jitter or rely on a moving camera, wind or a changing background to disguise a repeated cycle. Check live frame times and pose delivery separately from the fixed-rate recording.
+
+For example, one 60 Hz fox crossing used the following shot-specific settings. Here `targets` describes the desired intervals between **successive paws**, and each entry in a limits dictionary maps per-interval tolerance to maximum run length. The stricter limits used for authoring provide headroom for the rendered check. Calibrate these values from the animal, observed timings, travel speed and floor. The biped settings do not transfer directly.
+
+```python
+from gait_variation import plan_footfalls, contact_runs
+
+gaps = plan_footfalls(targets, gaps=(9, 15), periods=(43, 53),
+                      max_change=5, max_period_change=7,
+                      limits={0: 4, 1: 6, 2: 14},
+                      paw_limits={0: 3, 1: 5, 2: 8}, budget=40000)
+# After playback, measure touchdowns through the final animated feet.
+runs = contact_runs(events, tolerance=1, separation=1)
+```
+
+The planner is for a finite route. If game input changes, retain phase and history and replan only unlocked contacts. Never buffer gameplay input, warp planted paws or stretch time to force a match with a precomputed sequence.

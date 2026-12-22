@@ -212,3 +212,143 @@ def assess_rhythm(events, reference, *, fast_max, slow_min, min_mean_shift):
         raise ValueError("timing still too close to reference")
     return dict(periods=periods, fast_start=fast, slow_start=slow,
                 shifts=shifts, mean_abs_shift=mean)
+
+
+
+def _longest_run(ticks, stride, tolerance, separation):
+    durations = [b-a for a,b in zip(ticks,ticks[1:])]
+    best = None
+    for lag in range(stride, len(durations), stride):
+        n = 0
+        for i in range(len(durations)-1-lag, -1, -1):
+            j = i+lag
+            if abs(durations[i]-durations[j]) > tolerance:
+                n = 0
+                continue
+            n = min(n+1, lag)
+            if ticks[j]-ticks[i] < separation:
+                continue
+            starts = [ticks[i], ticks[j]]
+            if (best is None or n > best['count']
+                    or (n == best['count'] and starts < best['starts'])):
+                best = dict(count=n, starts=starts, ends=[ticks[i+n], ticks[j+n]])
+    return best
+
+
+def contact_runs(events, *, tolerance, separation):
+    """Measure matching intervals on the combined clock and each paw's clock.
+
+    Supply an uninterrupted four-beat walk as ordered (tick, paw) contacts.
+    The four distinct paw IDs are 0..3. The first four establish their order.
+    Use tolerance per interval and minimum start separation in integer ticks.
+    Return the longest non-overlapping pair for each comparison or None.
+    A match can begin on another paw in any_start. In same_start both
+    passages start with the same paw. Paws are reported in anatomical ID order.
+    """
+    if (not isinstance(events, (tuple, list)) or len(events) < 12
+            or type(tolerance) is not int or tolerance < 0
+            or type(separation) is not int or separation < 1):
+        raise ValueError("invalid contact window")
+    ticks, order = [], []
+    paws = [[] for _ in range(4)]
+    for i, row in enumerate(events):
+        if (not isinstance(row, (list,tuple)) or len(row) != 2
+                or type(row[0]) is not int or row[0] < 0 or (ticks and row[0] <= ticks[-1])
+                or type(row[1]) is not int or not 0 <= row[1] < 4):
+            raise ValueError("invalid event")
+        t,p = row
+        if i < 4:
+            if p in order:
+                raise ValueError("duplicate paw")
+            order.append(p)
+        if order[i%4] != p:
+            raise ValueError("broken gait order")
+        ticks.append(t)
+        paws[p].append(t)
+    return dict(any_start=_longest_run(ticks,1,tolerance,separation),
+                same_start=_longest_run(ticks,4,tolerance,separation),
+                paws=[_longest_run(ts,1,tolerance,separation) for ts in paws])
+
+
+def _matches_suffix(seq, limits):
+    # Only the suffix has changed. Include overlaps to catch short loops.
+    for error, maximum in limits.items():
+        end = len(seq)-1
+        for i in range(maximum,end):
+            if abs(seq[i]-seq[end]) <= error and all(
+                    abs(seq[i-j]-seq[end-j]) <= error for j in range(1,maximum+1)):
+                return True
+    return False
+
+
+def plan_footfalls(targets, *, gaps, periods, max_change, limits, paw_limits,
+                   max_period_change=None, budget=20000):
+    """Plan integer intervals between successive landings of a four-beat walk.
+
+    Supply desired gaps in ticks, inclusive gap and same-paw period bounds,
+    and the largest change between successive gaps. Each limits dictionary
+    maps a tolerance to the maximum run of similar intervals. Apply limits
+    to all landings and paw_limits to each paw's complete periods. Optionally
+    constrain changes between consecutive periods of the same paw. Return
+    one gap per target. Raise ValueError on invalid inputs, infeasibility
+    or budget exhaustion. Check reach, support and swing durations separately.
+    """
+    def positive(v):
+        return type(v) is int and v > 0
+
+    if (not isinstance(targets, (list,tuple)) or not targets
+            or not all(_finite(t) and t > 0 for t in targets)
+            or not all(isinstance(pair,(tuple,list)) and len(pair)==2
+                       and all(map(positive,pair)) and pair[0]<=pair[1]
+                       for pair in (gaps,periods))
+            or not all(isinstance(d,dict) and d and all(
+                type(e) is int and e >= 0 and positive(n) for e,n in d.items())
+                       for d in (limits,paw_limits))
+            or (max_period_change is not None and not positive(max_period_change))
+            or not positive(max_change) or not positive(budget)):
+        raise ValueError("invalid footfall constraints")
+    seq, stack = [], []
+    cycles = [[] for _ in range(4)]
+
+    def options():
+        candidates = []
+        for n in range(gaps[0],gaps[1]+1):
+            if seq and abs(n-seq[-1]) > max_change:
+                continue
+            stride = sum(seq[-3:])+n
+            if len(seq)>=3 and not periods[0]<=stride<=periods[1]:
+                continue
+            history = cycles[(len(seq)+1)%4]
+            if (history and max_period_change is not None
+                    and abs(stride-history[-1]) > max_period_change):
+                continue
+            cost = abs(n-targets[len(seq)])
+            if len(seq)>=4:
+                cost += .12*abs(n-seq[-4])
+            candidates.append((cost,n))
+        return sorted(candidates,reverse=True)
+
+    def undo():
+        if len(seq)>=4:
+            cycles[len(seq)%4].pop()
+        seq.pop()
+
+    while len(seq)<len(targets):
+        if len(stack)==len(seq):
+            stack.append(options())
+        if not stack[-1]:
+            stack.pop()
+            if not seq:
+                raise ValueError("no feasible passage")
+            undo()
+            continue
+        if budget==0:
+            raise ValueError("footfall search budget exhausted")
+        budget-=1
+        seq.append(stack[-1].pop()[1])
+        paw=cycles[len(seq)%4]
+        if len(seq)>=4:
+            paw.append(sum(seq[-4:]))
+        if _matches_suffix(seq,limits) or _matches_suffix(paw,paw_limits):
+            undo()
+    return seq

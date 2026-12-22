@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.14.9** adds [planning and verifying footfall timing](godot-game-production/references/natural-motion.md) and [an offline step planner and checks for either starting foot](godot-game-production/scripts/walk_rhythm.py).
+**Version 1.14.10** adds [long-distance quadruped timing](godot-game-production/references/quadruped-walk.md) and [footfall planning and repeat checks](godot-game-production/scripts/gait_variation.py).
+
+Version 1.14.9 adds [planning and verifying footfall timing](godot-game-production/references/natural-motion.md) and [an offline step planner and checks for either starting foot](godot-game-production/scripts/walk_rhythm.py).
 
 Version 1.14.8 adds [long-walk recurrence checks](godot-game-production/references/natural-motion.md) and [layered clothing openings](godot-game-production/references/character-contacts.md).
 

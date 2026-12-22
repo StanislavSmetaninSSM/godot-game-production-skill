@@ -143,3 +143,79 @@ class FootfallRhythm(unittest.TestCase):
                     [(0,0),(0,1)]+valid[2:]]:
             with self.assertRaises(ValueError):
                 assess_rhythm(bad,valid,fast_max=46,slow_min=50,min_mean_shift=3.)
+
+
+class Distance(unittest.TestCase):
+    def report(self, events, tolerance=1, separation=1):
+        from gait_variation import contact_runs
+        return contact_runs(events, tolerance=tolerance, separation=separation)
+
+    def events(self,gaps):
+        rows=[(0,2)]
+        for gap in gaps:
+            rows.append((rows[-1][0]+gap,(2,0,3,1)[len(rows)%4]))
+        return rows
+
+    def test_full_repeat_and_separate_paw_periods(self):
+        r=self.report(self.events([11,13,10,14]*12))
+        self.assertEqual(r['same_start']['count'],24)
+        self.assertEqual(r['any_start']['count'],24)
+        self.assertEqual([x['count'] for x in r['paws']],[5,5,6,5])
+        self.assertIsNone(self.report(self.events([12]*48),separation=1000)['any_start'])
+
+    def test_different_starting_paw(self):
+        r=self.report(self.events([10,12,14]*8),0)
+        self.assertEqual(r['any_start']['count'],12)
+        # Break the alignment at twelve. An odd lag can still match a long run.
+        r=self.report(self.events([10,12,14,15,11]*5),0)
+        self.assertEqual(r['any_start']['count'],10)
+        self.assertEqual(r['same_start']['count'],5)
+        self.assertEqual(r['any_start']['starts'],[0,124])
+
+    def test_rejects_missing_or_swapped_contacts(self):
+        rows=self.events([12]*40)
+        for case in (rows[:10],rows[:9]+rows[10:],rows[:10]+rows[9:],
+                     rows[:4]+[(48,False)]+rows[5:]):
+            with self.assertRaises(ValueError):self.report(case)
+
+    def test_limit_same_paw_change_even_if_individual_gaps_are_safe(self):
+        from gait_variation import plan_footfalls
+        seq=plan_footfalls(([10]*4+[14]*4)*6, gaps=(9,15), periods=(43,53),
+                           max_change=4, max_period_change=5,
+                           limits={1:7}, paw_limits={1:5})
+        cycles=[sum(seq[i:i+4]) for i in range(len(seq)-3)]
+        self.assertLessEqual(max(abs(a-b) for a,b in zip(cycles,cycles[4:])),5)
+
+    def test_repeated_goal_is_constrained_on_both_clocks(self):
+        from gait_variation import plan_footfalls
+        kw=dict(gaps=(9,15),periods=(43,53),max_change=4,limits={1:7},paw_limits={1:5})
+        seq=plan_footfalls([12]*150,**kw)
+        self.assertEqual(seq,plan_footfalls([12]*150,**kw))
+        r=self.report(self.events(seq))
+        self.assertLessEqual(r['any_start']['count'],7)
+        self.assertLessEqual(max(x['count'] for x in r['paws']),5)
+        self.assertTrue(all(9<=n<=15 for n in seq))
+        self.assertTrue(all(abs(a-b)<=4 for a,b in zip(seq,seq[1:])))
+        self.assertTrue(all(43<=sum(seq[i:i+4])<=53 for i in range(len(seq)-3)))
+        with self.assertRaises(ValueError):
+            plan_footfalls([12]*150, **kw, budget=5)
+        with self.assertRaises(ValueError):
+            plan_footfalls([12]*20,**dict(kw,gaps=(12,12)))
+
+    def test_rejects_overlapping_runs_of_consecutive_landings(self):
+        from gait_variation import plan_footfalls
+        # The two runs of eight intervals share seven gaps.
+        kw=dict(gaps=(12,12), periods=(48,48), max_change=1,
+                limits={1:7}, paw_limits={1:5})
+        self.assertEqual(plan_footfalls([12]*8, **kw), [12]*8)
+        with self.assertRaisesRegex(ValueError, 'no feasible passage'):
+            plan_footfalls([12]*9, **kw)
+
+    def test_rejects_overlapping_runs_of_one_paws_periods(self):
+        from gait_variation import plan_footfalls
+        # Isolate one paw reaching its seventh period on landing 28.
+        kw=dict(gaps=(12,12), periods=(48,48), max_change=1,
+                limits={1:30}, paw_limits={1:5})
+        self.assertEqual(plan_footfalls([12]*27, **kw), [12]*27)
+        with self.assertRaisesRegex(ValueError, 'no feasible passage'):
+            plan_footfalls([12]*28, **kw)

@@ -1,5 +1,7 @@
 # Smooth 2D motion in Godot
 
+For a figure that feels like a moving picture, sparse acting, stiff limbs or missing weight shifts, follow [body motion](2d-body-motion.md). Check the registered figure without accessories and compare it with the final shot.
+
 For delayed hair, capes, tails or straps, follow [secondary motion](secondary-motion.md). For garment clipping or occlusion, verify [character contacts](character-contacts.md).
 
 For speed changes, braking, interrupted jumps and turns, use [2D transitions](2d-transitions.md) to audit actual input and joint progress.

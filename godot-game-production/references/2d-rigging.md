@@ -1,5 +1,7 @@
 # 2D rigs and moving contacts
 
+For a figure that feels like a moving picture, sparse acting, stiff limbs or missing weight shifts, follow [body motion](2d-body-motion.md). Check the registered figure without accessories and compare it with the final shot.
+
 Use within approved 2D production. Preserve the art technique, scale, pivots, collision shapes, gameplay timings and event owners. Work in game pixels at the intended camera zoom. Start with a joint diagram and moving silhouette in profile and mirrored. Dress it after checking reach, clearance, timing and overlap. Keep dimensions, handedness, names, surfaces, stride and tolerances in character data.
 
 ## Build a readable puppet

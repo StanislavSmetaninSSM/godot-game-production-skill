@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.14.1** corrects [outside-layer checks](godot-game-production/references/character-contacts.md) with bounded rigid placement, body containment checks and [gait timing](godot-game-production/references/motion-quality.md).
+**Version 1.14.2** adds [2D body motion](godot-game-production/references/2d-body-motion.md) with isolated acting checks and [pose group measurements](godot-game-production/scripts/body_2d.py).
+
+Version 1.14.1 corrects [outside-layer checks](godot-game-production/references/character-contacts.md) with bounded rigid placement, body containment checks and [gait timing](godot-game-production/references/motion-quality.md).
 
 Version 1.14.0 added [character contacts and garment occlusion](godot-game-production/references/character-contacts.md) with a [Godot contact helper](godot-game-production/scripts/character_contact.gd), triangle clearance checks and controls for visible and covered accessories.
 

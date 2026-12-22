@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.14.1"
+  version: "1.14.2"
 ---
 
 # Godot Game Production
@@ -108,6 +108,7 @@ Within the active production, separate each requested action, affected object an
 - Read `references/motion-quality.md` when authoring or judging motion, contacts, attack/effect timing, transitions, or reactive surroundings. Choose animation techniques by style and dimension; declare coverage before capture. Missing required observations remain non-passing.
 - For 2D locomotion transitions, interrupted actions, turning or landing, read `references/2d-transitions.md`. Preserve contact phase and reconcile inputs with physics, events and the rendered pose on one clock.
 - For 2D character rigs, skinning, limb IK or hand and foot contacts, read `references/2d-rigging.md`. Confirm support in physics and measure the final markers on both facings.
+- When a 2D actor looks like a moving picture or lacks expressive in-betweens, use `references/2d-body-motion.md`. Check the isolated figure, weight transfer, silhouette changes and whole-shot acting.
 - For smooth 2D character motion, a 60-frame request or jerky playback, read `references/2d-smooth-motion.md`. Target 60 evaluated poses/s for continuous movement. Preserve approved art technique and deliberate holds. Verify actual pose changes and real-time playback separately.
 - Read `references/pixel-sprite-animation.md` when producing or repairing low-resolution character cycles in a 2D production, especially when the body looks undersized, eyes flicker, secondary motion disappears, or overlapping outlines break during a step.
 - Read `references/animation-2d-production.md` before budgeting or producing generated frame-based 2D animation: plan meaningful drawings/exposures per action, prove rough timed motion before detailed-frame multiplication, then use real video generation or individual native image-provider frames. Judge final movement at actual gameplay speed; render/capture counts and correct events cannot replace motion quality. Existing approval/provider gates remain.

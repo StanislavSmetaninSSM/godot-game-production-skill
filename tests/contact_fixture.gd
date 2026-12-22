@@ -44,6 +44,27 @@ func _initialize():
     assert(not solver.place_cover(cape,[belt],[lock],true,1,8))
     assert(not solver.place_cover(cape,[belt],[lock],true,1,9999))
     assert(cape.z_index==1)
+    # A strand completely inside a neck may cross zero triangles. Test signed
+    # exterior order, not abs(distance), then offset the whole rigid attachment.
+    var buried := PackedVector3Array([Vector3(0,-.2,0), Vector3(1,-.1,0)])
+    var saved := buried.duplicate()
+    var shell := Plane(Vector3.UP, .1)
+    assert(solver.has_method("outward_travel"))
+    var axis := Vector3(.6,.8,0)
+    var travel: float = solver.outward_travel(buried, shell, axis, .02, .6)
+    assert(is_equal_approx(travel, .4))
+    assert(buried==saved)
+    var fitted := Transform3D(Basis.IDENTITY, axis*travel)*buried
+    assert(is_equal_approx(fitted[0].distance_to(fitted[1]), saved[0].distance_to(saved[1])))
+    assert(solver.outward_travel(fitted, shell, axis, .019, .6)==0.)
+    for bad_axis in [Vector3.DOWN, Vector3.RIGHT, axis*2, Vector3(0,NAN,0)]:
+        assert(is_inf(solver.outward_travel(buried, shell, bad_axis, .02, .6)))
+    assert(is_inf(solver.outward_travel(buried, shell, axis, .02, .39)))
+    assert(is_inf(solver.outward_travel(PackedVector3Array(), shell, axis, .02, .6)))
+    assert(is_inf(solver.outward_travel(buried, Plane(Vector3.ZERO,0), axis, .02, .6)))
+    assert(is_inf(solver.outward_travel(buried, shell, axis, -1., .6)))
+    buried[1]=Vector3(INF,0,0)
+    assert(is_inf(solver.outward_travel(buried, shell, axis, .02, .6)))
     host.free()
     print("CONTACT_OK")
     quit()

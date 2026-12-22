@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.14.0** adds [character contacts and garment occlusion](godot-game-production/references/character-contacts.md) with a [Godot contact helper](godot-game-production/scripts/character_contact.gd), triangle clearance checks and controls for visible and covered accessories.
+**Version 1.14.1** corrects [outside-layer checks](godot-game-production/references/character-contacts.md) with bounded rigid placement, body containment checks and [gait timing](godot-game-production/references/motion-quality.md).
+
+Version 1.14.0 added [character contacts and garment occlusion](godot-game-production/references/character-contacts.md) with a [Godot contact helper](godot-game-production/scripts/character_contact.gd), triangle clearance checks and controls for visible and covered accessories.
 
 Version 1.13.0 added [2D and 3D secondary motion](godot-game-production/references/secondary-motion.md) and a [Godot strand helper](godot-game-production/scripts/secondary_chain.gd) for delayed response, wind, constrained shaping and settling checks.
 

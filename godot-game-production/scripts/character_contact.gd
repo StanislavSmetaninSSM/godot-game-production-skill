@@ -110,3 +110,26 @@ func place_cover(fabric: CanvasItem, under: Array, above: Array, rear: bool,
             return false
     fabric.z_index = rear_z if rear else profile_z
     return true
+
+
+## Minimum nonnegative translation of a rigid outer part along an approved
+## unit axis. Plane normal points out of the protected volume. All arguments
+## share one orthonormal frame. INF means invalid or beyond the allowed travel.
+func outward_travel(points: PackedVector3Array, boundary: Plane, axis: Vector3,
+        clearance: float, max_travel: float) -> float:
+    if (points.is_empty() or not boundary.is_finite() or not boundary.normal.is_normalized()
+            or not axis.is_finite() or not axis.is_normalized()
+            or not is_finite(clearance) or clearance < 0.0
+            or not is_finite(max_travel) or max_travel < 0.0):
+        return INF
+    var gain := boundary.normal.dot(axis)
+    if gain <= 0.00001:
+        return INF
+    var minimum := INF
+    for point in points:
+        var distance := boundary.distance_to(point)
+        if not is_finite(distance):
+            return INF
+        minimum = minf(distance, minimum)
+    var travel := maxf(0.0, (clearance - minimum) / gain)
+    return travel if is_finite(travel) and travel <= max_travel else INF

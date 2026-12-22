@@ -17,6 +17,13 @@ class ContactTests(unittest.TestCase):
             self.assertIn("character-contacts.md", (SKILL / path).read_text(encoding="utf8"), path)
         self.assertIn("character_contact.gd", (SKILL / "references/character-contacts.md").read_text(encoding="utf8"))
 
+    def test_exterior_and_tempo_guidance(self):
+        contact = (SKILL / "references/character-contacts.md").read_text(encoding="utf8")
+        self.assertIn("outward_travel", contact)
+        self.assertIn("containment", contact)
+        motion = (SKILL / "references/motion-quality.md").read_text(encoding="utf8")
+        self.assertIn("stride frequency", motion)
+
     @unittest.skipUnless(os.environ.get("GODOT_BIN"), "needs Godot")
     def test_surfaces_and_cover(self):
         with tempfile.TemporaryDirectory() as tmp:

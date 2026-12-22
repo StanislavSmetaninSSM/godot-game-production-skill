@@ -13,11 +13,30 @@ For each pair record the owner, spaces, surfaces or canvas items (including tips
 
 Check the rest pose, hardest pitch and yaw, both turns, crouch, recoil, wind reversal and recovery. Find failing frames in the original asset before adjusting it. Reuse the same cameras and base animation after correction. New art or changes to the turn angle invalidate a simple before/after comparison.
 
+## Preserve the outside layer first
+
+Write the inside-to-outside order for each region. For example, a neck supports the scarf, cheek locks lie outside both neck and scarf, and their roots join the face. Distinguish roots from free lengths and the face surface from the neck. Record which seams must stay connected, the size and silhouette of protected pieces, the movement range and which joint can yield. Establish a reference in the undeformed bind frame before applying any solver.
+
+A pairwise gap can pass after squeezing the cloth or driving a tuft into the face. A triangle crossing test also misses complete containment. Reject both. Check **signed** outside distance to the underlying skin, all adjacent volumes and rigid trim, including after each correction. Use a correctly oriented closed surface, an enclosing convex proxy or a verified support plane. Check the interior of faces as well as their edges. A separating plane must put the objects on their **intended** sides. Verify that the base remains seated. Include negative controls for a buried but non-intersecting tip, lost volume and an unattached joint.
+
+Prefer fitting the rest shape or adjusting an allowed articulation with the entire protected shape intact. When one layer has to remain rigid, the optional helper can find an outward translation. Use a plane supporting the whole obstacle in the common frame. For every protected part collect its fully posed points in that same frame. Supply a unit axis along the anatomical travel, plus the available distance in scene units.
+
+```gdscript
+var lift := pair.outward_travel(posed_points, outside_plane, axis, margin, budget)
+if not is_finite(lift):
+    return false
+joint.position = authored_origin + axis * lift # common frame is the joint parent
+```
+
+Use a fresh authored pose each tick. A zero result is valid. For multiple planes with positive gain along the **same** axis take the maximum required travel from the same starting pose. Check every constraint again on the final pose, including attachments, curvature, upper clearance and the other side of the turn. A fixed travel axis cannot resolve every surface arrangement. Refit the rig or use a verified corrective if the budget is exceeded. A plane models a local bound, not the whole character.
+
+Compare free length, cross-section, volume, endpoints in the attachment frame and visible coverage against the source. Reject shrinkage, disappearing tips, thread-through and floating roots even when numerical gaps pass. Re-run the original failing pose sequence alongside any retimed motion. For a rigid part, verify unchanged vertices **and** a unit, orientation-preserving transform. Inspect both profiles and a continuous close-up.
+
 ## 3D · protect the final surfaces
 
 Build the base pose, apply IK and secondary motion once, then resolve local contact and read back the final geometry. Use continuous fitting, skinned correctives or appropriate colliders on articulated rigs. Avoid competing writers. For a strap that can wrap around a body, use multiple colliders, thickness, swept tests, segment and triangle checks, plus a clear fallback on failure. Check fast passages between samples. Projecting a few endpoints cannot make a sheet collision-free.
 
-For a **locally separable pair** such as compressible cheek fur meeting a collar, [character_contact.gd](../scripts/character_contact.gd) can apply a smooth unilateral stop to each side. Pick a shared plane following the contact patch, with a normal pointing from cloth to fur. Fit it to preserve volume, folds, anchors and rigid jewelry. The two local planes must represent the same plane in the same units. The examples below assume orthonormal transforms, a common parent and two small triangle meshes. Bind once to immutable rest meshes, keeping unrelated surfaces separate.
+Only use compression where the art contract allows both pieces to yield within measured bounds. For a **locally separable pair** such as compressible cheek fur meeting a collar, [character_contact.gd](../scripts/character_contact.gd) can apply a smooth unilateral stop to each side. Pick a shared plane following the contact patch, with a normal pointing from cloth to fur. Fit it to preserve volume, folds, anchors and rigid jewelry. The two local planes must represent the same plane in the same units. The examples below assume orthonormal transforms, a common parent and two small triangle meshes. Bind once to immutable rest meshes, keeping unrelated surfaces separate.
 
 ```gdscript
 const Pair = preload("res://character_contact.gd")

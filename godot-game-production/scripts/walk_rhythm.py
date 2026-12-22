@@ -36,6 +36,24 @@ def inspect_biped(swings, *, min_interval_span, min_air_span, min_height_span,
               min_travel_span, min_path_delta)
     if not all(_number(v) and v > 0 for v in limits):
         raise ValueError("positive finite limits required")
+    sides, landings, intervals = _samples(swings)
+    if _spread(intervals) < min_interval_span:
+        raise ValueError("constant landing intervals")
+    result = []
+    for seq in sides:
+        air, heights, travel, profiles = zip(*seq)
+        deltas = [sum(hypot(x-u, y-v) for (x, y), (u, v) in zip(a, b))/len(a)
+                  for a, b in zip(profiles, profiles[1:])]
+        metrics = dict(air_span=_spread(air), height_span=_spread(heights),
+                       travel_span=_spread(travel), path_delta=sum(deltas)/len(deltas))
+        for name, limit in zip(metrics, limits[1:]):
+            if metrics[name] < limit:
+                raise ValueError("insufficient variation in "+name)
+        result.append(dict(**metrics, air=air, heights=heights, travel=travel))
+    return dict(landings=landings, intervals=intervals, sides=result)
+
+
+def _samples(swings):
     if not isinstance(swings, (list, tuple)) or len(swings) < 4:
         raise ValueError("need two complete swings per leg")
     sides = [[], []]
@@ -66,17 +84,82 @@ def inspect_biped(swings, *, min_interval_span, min_air_span, min_height_span,
         landings.append(tick+len(path)-1)
         previous = side
     intervals = [b-a for a, b in zip(landings, landings[1:])]
-    if _spread(intervals) < min_interval_span:
-        raise ValueError("constant landing intervals")
-    result = []
-    for seq in sides:
-        air, heights, travel, profiles = zip(*seq)
-        deltas = [sum(hypot(x-u, y-v) for (x, y), (u, v) in zip(a, b))/len(a)
-                  for a, b in zip(profiles, profiles[1:])]
-        metrics = dict(air_span=_spread(air), height_span=_spread(heights),
-                       travel_span=_spread(travel), path_delta=sum(deltas)/len(deltas))
-        for name, limit in zip(metrics, limits[1:]):
-            if metrics[name] < limit:
-                raise ValueError("insufficient variation in "+name)
-        result.append(dict(**metrics, air=air, heights=heights, travel=travel))
-    return dict(landings=landings, intervals=intervals, sides=result)
+    return sides, landings, intervals
+
+
+def recurrence(swings, *, max_tick_difference, height_error, distance_error, path_error):
+    """Find recurring groups in a long, alternating, single-direction walk.
+
+    Use the same swing format and support checks as inspect_biped. Compare each
+    foot to itself at even offsets with at least three periods available. The
+    incoming landing interval of the first event is unknown. Exclude it from
+    interval comparison only. Return the strongest match, preferring the
+    shortest lag in a tie, plus every lag for inspection. These are observations,
+    not a perceptual threshold or a requirement that a walk be irregular.
+    """
+    if (not isinstance(swings, (list, tuple)) or len(swings) < 12
+            or type(max_tick_difference) is not int or max_tick_difference < 0
+            or not all(_number(v) and v >= 0 for v in (height_error, distance_error, path_error))):
+        raise ValueError("need a long walk and finite error tolerances")
+    sides, landings, _ = _samples(swings)
+    order = swings[0][1]
+    seq = [sides[order ^ (i % 2)][i//2] for i in range(len(swings))]
+    gaps = [None] + [b-a for a,b in zip(landings,landings[1:])]
+    reports = []
+    for lag in range(2, len(seq)//3 + 1, 2):
+        longest = streak = hits = timing = shape = 0
+        for i in range(len(seq)-lag):
+            j = i+lag
+            a,h,x,p = seq[i]
+            b,k,y,q = seq[j]
+            timed = (abs(a-b) <= max_tick_difference and
+                     (i == 0 or abs(gaps[i]-gaps[j]) <= max_tick_difference))
+            path = sum(hypot(u-s,v-t) for (u,v),(s,t) in zip(p,q))/len(p)
+            alike = abs(h-k) <= height_error and abs(x-y) <= distance_error and path <= path_error
+            timing += timed
+            shape += alike
+            streak = streak+1 if timed and alike else 0
+            hits += int(streak > 0)
+            longest = max(longest, streak)
+        count = len(seq)-lag
+        reports.append(dict(period=lag, fraction=hits/count, consecutive_matches=longest,
+                            timing_fraction=timing/count, shape_fraction=shape/count))
+    best = max(reports, key=lambda r: (r['fraction'],r['consecutive_matches']))
+    return dict(**best, offsets=reports)
+
+
+
+def matching_intervals(heel_ticks, *, max_tick_difference, min_separation_ticks):
+    """Find two distinct passages with similar footfall timing alone.
+
+    Supply integer landing ticks in strict order from alternating feet. Compare
+    intervals of the same foot parity, including distant pairs for which there
+    is no third repetition. The two windows may share an endpoint but never
+    an interval. Tolerance applies to each duration, not cumulative drift.
+    Return the longest pair (earliest starts on ties), or None if none match.
+    """
+    if (not isinstance(heel_ticks, (list, tuple)) or len(heel_ticks) < 2
+            or any(type(t) is not int or t < 0 for t in heel_ticks)
+            or type(max_tick_difference) is not int or max_tick_difference < 0
+            or type(min_separation_ticks) is not int or min_separation_ticks < 1):
+        raise ValueError("need nonnegative ticks, tolerance and positive separation")
+    gaps = [b-a for a, b in zip(heel_ticks, heel_ticks[1:])]
+    if min(gaps) <= 0:
+        raise ValueError("landing times must increase")
+    best = None
+    for offset in range(2, len(gaps), 2):
+        run = 0
+        for i in range(len(gaps)-offset-1, -1, -1):
+            j = i+offset
+            if abs(gaps[i]-gaps[j]) > max_tick_difference:
+                run = 0
+                continue
+            run = min(offset, run+1)
+            if heel_ticks[j]-heel_ticks[i] < min_separation_ticks:
+                continue
+            starts = [heel_ticks[i], heel_ticks[j]]
+            if (best is None or run > best['intervals']
+                    or (run == best['intervals'] and starts < best['ticks'])):
+                best = dict(intervals=run, ticks=starts,
+                            end_ticks=[heel_ticks[i+run], heel_ticks[j+run]])
+    return best

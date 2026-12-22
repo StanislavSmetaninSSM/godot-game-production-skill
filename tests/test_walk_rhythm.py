@@ -65,3 +65,67 @@ class Walking(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect_biped(good, min_interval_span=0, min_air_span=2,
                           min_height_span=2, min_travel_span=3, min_path_delta=.05)
+
+
+class Repetition(unittest.TestCase):
+    def passage(self):
+        block = [(32,30,.25),(29,25,-.06),(26,21,-.21),(33,37,.31)]
+        result = []
+        t = 0
+        for i, (n,h,a) in enumerate(block*9):
+            result.append(arc(t,n-3,i%2,h,8*n,a))
+            t += n
+        return result
+
+    def report(self, rows):
+        from walk_rhythm import recurrence
+        return recurrence(rows, max_tick_difference=1, height_error=2.,
+                          distance_error=5., path_error=.03)
+
+    def test_recurring_phrase_despite_asymmetry(self):
+        rows = self.passage()
+        for i, (_, _, p) in enumerate(rows):
+            for pt in p:
+                pt[0]+=i*30
+                pt[1]*=1.001**(i%3)
+        r=self.report(rows)
+        self.assertEqual(r['period'],4)
+        self.assertEqual(r['consecutive_matches'],32)
+        self.assertEqual(r['fraction'],1.)
+
+    def test_small_sample_different_gaits_invalid_time(self):
+        rows = self.passage()
+        with self.assertRaises(ValueError):
+            self.report(rows[:8])
+        with self.assertRaises(ValueError):
+            self.report(rows+rows)
+        altered=[arc(t,n%2+18,n%2,20+n*3,188,.24) for n,(t,_,_) in enumerate(rows)]
+        self.assertEqual(self.report(altered)['fraction'],0.)
+        altered=self.passage()
+        altered[22]=(altered[22][0],0,arc(0,20,0,18,140,.1)[2])
+        self.assertLess(self.report(altered)['fraction'],1.)
+
+
+
+class LandingIntervals(unittest.TestCase):
+    def match(self, ticks, separation=1, error=1):
+        from walk_rhythm import matching_intervals
+        return matching_intervals(ticks, max_tick_difference=error,
+                                  min_separation_ticks=separation)
+
+    def test_pair_farther_than_a_third_of_the_walk(self):
+        ticks = [3, 36, 66, 94, 132, 168, 202, 234, 263, 291]
+        self.assertEqual(self.match(ticks, 199), dict(intervals=3,
+                         ticks=[3, 202], end_ticks=[94, 291]))
+        self.assertIsNone(self.match(ticks, 200))
+        self.assertEqual(self.match(ticks, 190, 0)['intervals'], 1)
+
+    def test_windows_must_be_disjoint_and_on_the_same_foot(self):
+        self.assertEqual(self.match(list(range(0, 241, 30)))['intervals'], 4)
+        self.assertIsNone(self.match([0, 11, 26, 45, 56, 71, 90]))
+        for invalid in ([0, 0, 4], [0, 2.5, 5], [-1, 1, 2], [True, 3], [], [3]):
+            with self.assertRaises(ValueError):
+                self.match(invalid)
+        for shift, error in ((0, 0), (False, 2), (1, -1), (1, .3)):
+            with self.assertRaises(ValueError):
+                self.match([0, 6, 10], shift, error)

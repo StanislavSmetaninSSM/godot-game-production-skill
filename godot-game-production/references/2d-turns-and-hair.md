@@ -31,3 +31,5 @@ result = inspect_arc(rows, 12, 47, {"head": [0, 1, 2, 3, 4, 5, 6]},
 Set max_exposure to the planned maximum consecutive samples per drawing on the active arc, including endpoints. Exclude intended holds from that window. Without a cap the checker reports durations only. A correct list packed into the final few ticks after a long freeze should fail the timed test.
 
 Use the reverse list for the return. Check shoes on their own windows. Exercise controls with a held profile that flips while the legs move, skipped or reversed drawings, a transparent socket and a jumping tip. All must fail. A pass cannot detect poorly drawn views or uneven timing. Compare the previous and new peak frame changes in registered head, shoulder and boot crops. Inspect the worst ticks and their neighbours. Review the actual video at 1× and stepped or slowed without optical interpolation. Record live draw intervals separately.
+
+When feet change view, check what enters the boot, including at the exact rear pose. Verify the back rim, fabric and near lip for each leg using [character contacts](character-contacts.md). A smooth change between drawings can still expose an empty shaft.

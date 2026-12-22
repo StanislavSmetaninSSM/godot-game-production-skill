@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.14.8** adds [long-walk recurrence checks](godot-game-production/references/natural-motion.md) and [layered clothing openings](godot-game-production/references/character-contacts.md).
+**Version 1.14.9** adds [planning and verifying footfall timing](godot-game-production/references/natural-motion.md) and [an offline step planner and checks for either starting foot](godot-game-production/scripts/walk_rhythm.py).
+
+Version 1.14.8 adds [long-walk recurrence checks](godot-game-production/references/natural-motion.md) and [layered clothing openings](godot-game-production/references/character-contacts.md).
 
 Version 1.14.7 adds [natural movement in 2D and 3D](godot-game-production/references/natural-motion.md) and [biped timing and foot-path checks](godot-game-production/scripts/walk_rhythm.py).
 

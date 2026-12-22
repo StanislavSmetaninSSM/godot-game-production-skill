@@ -129,3 +129,55 @@ class LandingIntervals(unittest.TestCase):
         for shift, error in ((0, 0), (False, 2), (1, -1), (1, .3)):
             with self.assertRaises(ValueError):
                 self.match([0, 6, 10], shift, error)
+
+
+
+class LongPace(unittest.TestCase):
+    def test_rhythm_can_start_on_the_other_foot(self):
+        from walk_rhythm import matching_intervals
+        ticks = [0, 11, 26, 45, 56, 71, 90]
+        self.assertEqual(matching_intervals(ticks, max_tick_difference=0,
+                         min_separation_ticks=1, same_foot=False),
+                         dict(intervals=3, ticks=[0, 45], end_ticks=[45, 90]))
+        with self.assertRaises(ValueError):
+            matching_intervals(ticks, max_tick_difference=0, min_separation_ticks=1,
+                               same_foot=None)
+
+    def test_constraints_apply_to_contacts_not_clip_lengths(self):
+        from walk_rhythm import plan_steps, matching_intervals
+        offsets = {n:n-(1 if n < 30 else 2) for n in range(25, 36)}
+        targets = [30, 32, 33, 32, 30, 28, 27, 28]*10
+        options = dict(max_change=4, max_interval_change=4, limits={0:3, 1:5, 2:9})
+        steps = plan_steps(targets, offsets, **options)
+        self.assertEqual(steps, plan_steps(targets, offsets, **options))
+        self.assertEqual(len(steps), len(targets))
+        heels = []
+        t = 0
+        for n in steps:
+            heels.append(t+offsets[n])
+            t += n
+        gaps = [b-a for a,b in zip(heels, heels[1:])]
+        for seq in (steps, gaps):
+            self.assertLessEqual(max(abs(a-b) for a,b in zip(seq,seq[1:])), 4)
+        for tol, limit in options['limits'].items():
+            pair = matching_intervals(heels, max_tick_difference=tol,
+                                      min_separation_ticks=1, same_foot=False)
+            if pair:
+                self.assertLessEqual(pair['intervals'], limit)
+
+    def test_planner_rejects_overlapping_motifs_even_in_a_short_passage(self):
+        from walk_rhythm import plan_steps, matching_intervals
+        # Six identical gaps fit two disjoint triples, or two overlapping runs of five.
+        pair = matching_intervals([28 + i*30 for i in range(7)], max_tick_difference=0,
+                                  min_separation_ticks=1, same_foot=False)
+        self.assertEqual(pair['intervals'], 3)
+        with self.assertRaisesRegex(ValueError, 'no feasible sequence'):
+            plan_steps([30]*7, {30:28}, max_change=3, max_interval_change=4, limits={0:4})
+
+    def test_infeasible_or_invalid_input_is_not_silently_relaxed(self):
+        from walk_rhythm import plan_steps
+        for targets, offsets, limits in (([30]*20, {30:28}, {1:4}),
+                ([30], {30:31}, {0:2}), ([float('nan')], {30:28}, {0:2}),
+                ([30], {30:28}, {True:2}), ([], {30:28}, {0:2})):
+            with self.assertRaises(ValueError):
+                plan_steps(targets, offsets, max_change=3, max_interval_change=4, limits=limits)

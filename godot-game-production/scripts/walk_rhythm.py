@@ -129,16 +129,16 @@ def recurrence(swings, *, max_tick_difference, height_error, distance_error, pat
 
 
 
-def matching_intervals(heel_ticks, *, max_tick_difference, min_separation_ticks):
+def matching_intervals(heel_ticks, *, max_tick_difference, min_separation_ticks, same_foot=True):
     """Find two distinct passages with similar footfall timing alone.
 
     Supply integer landing ticks in strict order from alternating feet. Compare
-    intervals of the same foot parity, including distant pairs for which there
-    is no third repetition. The two windows may share an endpoint but never
+    runs starting on the same foot by default. Set same_foot=False to catch
+    a repeated rhythm beginning on either foot. The two windows may share an endpoint but never
     an interval. Tolerance applies to each duration, not cumulative drift.
     Return the longest pair (earliest starts on ties), or None if none match.
     """
-    if (not isinstance(heel_ticks, (list, tuple)) or len(heel_ticks) < 2
+    if (type(same_foot) is not bool or not isinstance(heel_ticks, (list, tuple)) or len(heel_ticks) < 2
             or any(type(t) is not int or t < 0 for t in heel_ticks)
             or type(max_tick_difference) is not int or max_tick_difference < 0
             or type(min_separation_ticks) is not int or min_separation_ticks < 1):
@@ -147,7 +147,8 @@ def matching_intervals(heel_ticks, *, max_tick_difference, min_separation_ticks)
     if min(gaps) <= 0:
         raise ValueError("landing times must increase")
     best = None
-    for offset in range(2, len(gaps), 2):
+    stride = 2 if same_foot else 1
+    for offset in range(stride, len(gaps), stride):
         run = 0
         for i in range(len(gaps)-offset-1, -1, -1):
             j = i+offset
@@ -163,3 +164,80 @@ def matching_intervals(heel_ticks, *, max_tick_difference, min_separation_ticks)
                 best = dict(intervals=run, ticks=starts,
                             end_ticks=[heel_ticks[i+run], heel_ticks[j+run]])
     return best
+
+
+
+def plan_steps(targets, heel_offsets, *, max_change, max_interval_change, limits,
+               search_budget=20000):
+    """Fit a finite walking passage to desired durations, in integer ticks.
+
+    Supply a positive duration target per step and a map of feasible integer
+    durations to the tick of heel contact within each step. Use a single rig,
+    fixed cadence sample rate and a shared contact convention for both legs.
+    Each limits entry maps a per-interval tolerance to the longest allowed
+    matching run. Check both parities, including overlapping runs. Bound
+    consecutive changes in step duration and in actual landing interval.
+    The deterministic search is for offline authoring. It may miss the desired
+    pace or run out of budget. Validate the rendered result and travel separately.
+    """
+    positive = lambda n: type(n) is int and n > 0
+    if (not isinstance(targets, (list, tuple)) or not targets
+            or not all(_number(t) and t > 0 for t in targets)
+            or not isinstance(heel_offsets, dict) or not heel_offsets
+            or not all(positive(n) and positive(h) and h <= n for n,h in heel_offsets.items())
+            or not isinstance(limits, dict) or not limits
+            or not all(type(e) is int and e >= 0 and positive(n) for e,n in limits.items())
+            or not all(positive(n) for n in (max_change, max_interval_change, search_budget))):
+        raise ValueError("invalid duration, heel tick, search budget or limits")
+
+    steps, gaps, choices = [], [], []
+
+    def candidates():
+        options = []
+        for n, heel in heel_offsets.items():
+            delta = n-steps[-1] if steps else 0
+            if abs(delta) > max_change:
+                continue
+            interval = steps[-1]-heel_offsets[steps[-1]]+heel if steps else None
+            if gaps and abs(interval-gaps[-1]) > max_interval_change:
+                continue
+            # Prefer the intended cadence and smooth changes. Never move a
+            # support already chosen without backtracking the dependent steps.
+            bend = delta-(steps[-1]-steps[-2]) if len(steps)>1 else 0
+            cost = abs(n-targets[len(steps)])+.12*abs(delta)+.09*abs(bend)
+            options.append((cost, n, interval))
+        return sorted(options, reverse=True)
+
+    def repeats():
+        # Only the last window changed. Also reject short repeating motifs
+        # where the windows share some intervals (e.g. ABABABAB).
+        for error, count in limits.items():
+            last = len(gaps)-count-1
+            for i in range(last):
+                if abs(gaps[i]-gaps[last]) <= error and all(
+                        abs(gaps[i+j]-gaps[last+j]) <= error for j in range(1, count+1)):
+                    return True
+        return False
+
+    while len(steps) < len(targets):
+        if len(choices) == len(steps):
+            choices.append(candidates())
+        if not choices[-1]:
+            choices.pop()
+            if not steps:
+                raise ValueError("no feasible sequence")
+            steps.pop()
+            if gaps:
+                gaps.pop()
+            continue
+        if search_budget == 0:
+            raise ValueError("step search budget exceeded")
+        search_budget -= 1
+        _, n, interval = choices[-1].pop()
+        if interval is not None:
+            gaps.append(interval)
+            if repeats():
+                gaps.pop()
+                continue
+        steps.append(n)
+    return steps

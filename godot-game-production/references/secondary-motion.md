@@ -1,5 +1,7 @@
 # Secondary motion in Godot 2D and 3D
 
+For a 2D turn, a facing pop or stiff hair, follow [turns and hair](2d-turns-and-hair.md). Check intermediate drawings, gradual occlusion and both hair roots in the rendered poses.
+
 For tails, hair, cloth edges, straps and loose gear, identify the contact or gesture that should read first. Keep hitboxes, actions, travel, IK and the base pose with their current owners. A visual chain only reads the final socket and wind. If it can affect gameplay, plan a separate authoritative simulation. Preserve timing-only, bake and delivery boundaries.
 
 ## Pick the mechanism

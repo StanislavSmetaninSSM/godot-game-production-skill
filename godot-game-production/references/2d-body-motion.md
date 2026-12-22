@@ -1,5 +1,7 @@
 # When a 2D character looks like a moving picture
 
+For a 2D turn, a facing pop or stiff hair, follow [turns and hair](2d-turns-and-hair.md). Check intermediate drawings, gradual occlusion and both hair roots in the rendered poses.
+
 Use this with [smooth motion](2d-smooth-motion.md) when the actor seems like a cutout, a walk slides or a high frame count still feels sparse. Preserve the agreed medium. A generated sequence still needs its individual drawings. An articulated or vector performance needs actual changes to the figure. Never count one as the other.
 
 Keep an approved still beside the same pose in the current build at game scale. Compare face, proportions, line weight, material, colours and costume landmarks. A diagnostic silhouette is disposable. If an experiment spoils both the design and the motion, return to the approved art, change one variable at a time and check each result in motion. Reject a smooth take that loses the character or the intended gait.

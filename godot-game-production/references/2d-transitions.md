@@ -1,5 +1,7 @@
 # Interrupted 2D motion at 60 Hz
 
+For a 2D turn, a facing pop or stiff hair, follow [turns and hair](2d-turns-and-hair.md). Check intermediate drawings, gradual occlusion and both hair roots in the rendered poses.
+
 Use in a 2D production with approved visual direction, movement and event rules. Keep the chosen artwork technique and intentional holds. Start with a moving silhouette and check the dressed character at gameplay zoom after adding props. For rigid or deforming limbs also use [rigging](2d-rigging.md). Preserve gameplay timing when fixing a visual pop.
 
 ## One command and one result per tick

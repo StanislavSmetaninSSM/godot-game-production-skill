@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.14.2** adds [2D body motion](godot-game-production/references/2d-body-motion.md) with isolated acting checks and [pose group measurements](godot-game-production/scripts/body_2d.py).
+**Version 1.14.3** adds [2D turn and hair checks](godot-game-production/references/2d-turns-and-hair.md) and [ordered drawing and attachment tests](godot-game-production/scripts/turn_2d.py).
+
+Version 1.14.2 adds [2D body motion](godot-game-production/references/2d-body-motion.md) with isolated acting checks and [pose group measurements](godot-game-production/scripts/body_2d.py).
 
 Version 1.14.1 corrects [outside-layer checks](godot-game-production/references/character-contacts.md) with bounded rigid placement, body containment checks and [gait timing](godot-game-production/references/motion-quality.md).
 

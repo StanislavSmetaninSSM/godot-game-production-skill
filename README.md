@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.14.3** adds [2D turn and hair checks](godot-game-production/references/2d-turns-and-hair.md) and [ordered drawing and attachment tests](godot-game-production/scripts/turn_2d.py).
+**Version 1.14.4** adds [quadruped walking and tail follow-through](godot-game-production/references/quadruped-walk.md) with [stride and delay checks](godot-game-production/scripts/gait_variation.py).
+
+Version 1.14.3 adds [2D turn and hair checks](godot-game-production/references/2d-turns-and-hair.md) and [ordered drawing and attachment tests](godot-game-production/scripts/turn_2d.py).
 
 Version 1.14.2 adds [2D body motion](godot-game-production/references/2d-body-motion.md) with isolated acting checks and [pose group measurements](godot-game-production/scripts/body_2d.py).
 

@@ -4,6 +4,8 @@ For a 2D turn, a facing pop or stiff hair, follow [turns and hair](2d-turns-and-
 
 For tails, hair, cloth edges, straps and loose gear, identify the contact or gesture that should read first. Keep hitboxes, actions, travel, IK and the base pose with their current owners. A visual chain only reads the final socket and wind. If it can affect gameplay, plan a separate authoritative simulation. Preserve timing-only, bake and delivery boundaries.
 
+For a mechanical four-beat gait or a stiff tail during travel, read [quadruped walk](quadruped-walk.md). Check repeated strides of the same paw, loading at both ends of the spine and tail response without wind.
+
 ## Pick the mechanism
 
 - For a directed accent key a delayed arc and a smaller return, varying offsets down the chain. Preserve silhouette through the turn. Inspect the held ending, loop and interruption at normal speed.

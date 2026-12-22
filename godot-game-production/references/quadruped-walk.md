@@ -1,5 +1,7 @@
 # A relaxed quadruped walk
 
+For a mechanical rhythm at normal speed, see [natural movement](natural-motion.md). Compare successive swings of each limb before judging the contribution of loose parts.
+
 Use for a naturalistic four-beat walk when a technically valid loop reads as mechanical. Preserve the approved species, style, proportions, contact order, gameplay speed and timing. A deliberately clockwork creature or synchronised march has different goals. See [motion quality](motion-quality.md), [secondary motion](secondary-motion.md) and [surface contacts](character-contacts.md).
 
 ## Inspect the old take first

@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.14.6** adds [four-beat cadence changes and matched footfall review](godot-game-production/references/quadruped-walk.md) with [rhythm checks](godot-game-production/scripts/gait_variation.py).
+**Version 1.14.7** adds [natural movement in 2D and 3D](godot-game-production/references/natural-motion.md) and [biped timing and foot-path checks](godot-game-production/scripts/walk_rhythm.py).
+
+Version 1.14.6 adds [four-beat cadence changes and matched footfall review](godot-game-production/references/quadruped-walk.md) with [rhythm checks](godot-game-production/scripts/gait_variation.py).
 
 Version 1.14.5 adds [within-stride motion, travelling bends and turn inspection](godot-game-production/references/quadruped-walk.md) with [swing, wave and surface checks](godot-game-production/scripts/gait_variation.py).
 

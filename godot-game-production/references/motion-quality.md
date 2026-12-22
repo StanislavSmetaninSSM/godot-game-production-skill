@@ -1,5 +1,7 @@
 # Motion, feedback and coverage
 
+For a mechanical rhythm at normal speed, see [natural movement](natural-motion.md). Compare successive swings of each limb before judging the contribution of loose parts.
+
 Use for character motion, contacts, attacks, transitions, reactive surroundings
 and time-driven effects. Preserve the approved technique: frame-by-frame sprites,
 2D rigs, 3D skeletal animation and physical/procedural motion are all valid.

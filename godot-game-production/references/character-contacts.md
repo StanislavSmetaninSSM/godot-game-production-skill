@@ -1,0 +1,62 @@
+# Character contacts and garment occlusion
+
+Use this pass for parts of the **same character** that can overlap as the pose changes. Secondary motion, IK and body motion each keep their own history. A valid chain, a working floor collider or a stable attachment says nothing about the surfaces around it. Include rigid parts that never enter a strand solver.
+
+## First make a pair list
+
+For each pair record the owner, spaces, surfaces or canvas items (including tips, hardware and lining), intended relation by view, contact thickness, any permitted sewn overlap, and the observation that will fail. Distinguish:
+
+- physical separation of two 3D surfaces,
+- intentional overlap in the image with a required front layer,
+- regions allowed to join under a socket or seam,
+- gameplay contacts that stay in the physics controller.
+
+Check the rest pose, hardest pitch and yaw, both turns, crouch, recoil, wind reversal and recovery. Find failing frames in the original asset before adjusting it. Reuse the same cameras and base animation after correction. New art or changes to the turn angle invalidate a simple before/after comparison.
+
+## 3D · protect the final surfaces
+
+Build the base pose, apply IK and secondary motion once, then resolve local contact and read back the final geometry. Use continuous fitting, skinned correctives or appropriate colliders on articulated rigs. Avoid competing writers. For a strap that can wrap around a body, use multiple colliders, thickness, swept tests, segment and triangle checks, plus a clear fallback on failure. Check fast passages between samples. Projecting a few endpoints cannot make a sheet collision-free.
+
+For a **locally separable pair** such as compressible cheek fur meeting a collar, [character_contact.gd](../scripts/character_contact.gd) can apply a smooth unilateral stop to each side. Pick a shared plane following the contact patch, with a normal pointing from cloth to fur. Fit it to preserve volume, folds, anchors and rigid jewelry. The two local planes must represent the same plane in the same units. The examples below assume orthonormal transforms, a common parent and two small triangle meshes. Bind once to immutable rest meshes, keeping unrelated surfaces separate.
+
+```gdscript
+const Pair = preload("res://character_contact.gd")
+var fur = Pair.new()
+var band = Pair.new()
+
+func bind_pair(cheek: MeshInstance3D, collar: MeshInstance3D) -> bool:
+    return (fur.bind_mesh(cheek.mesh, PackedInt32Array([0]))
+            and band.bind_mesh(collar.mesh, PackedInt32Array([0])))
+
+func fit_pair(cheek: MeshInstance3D, collar: MeshInstance3D, patch: Plane) -> bool:
+    var a = fur.resolve(cheek.transform.affine_inverse() * patch, 1, 0.003, 0.030)
+    var b = band.resolve(collar.transform.affine_inverse() * patch, -1, 0.003, 0.030)
+    if a == null or b == null:
+        return false
+    cheek.mesh = a
+    collar.mesh = b
+    return true
+```
+
+The plane normal must be finite and unit length. The gap is the total target clearance. Each side reserves half. Softness controls the positive-distance band in which compression begins. With signed distance h from the reserved boundary and softness s, h ≥ s stays fixed. Otherwise use s²/(2s − h). Value and first derivative match at s. Vertices on one side of a plane guarantee their linear triangles are also on that side. This proof requires **all** vertices of **both** final surfaces, with no subsequent displacement. Rigid pieces on either side need their own checks. Verify thickness in world units and inspect silhouette, texture stretch, gaps and flipped faces. If a pose fails, log the pair and use a verified fallback for both meshes together.
+
+This CPU example rebuilds simple ArrayMesh surfaces. It assumes static source topology, finite data and rigid transforms. Do not use it to preserve LODs, custom buffers, skinning, blend shapes or material displacement. Check render cost on target. Split out the contact patch, use a baked corrective or move the same constraints to a validated deformation pass if throughput drops. Avoid flattening long tufts against a plane where a curved collar needs custom geometry. This example provides neither self-collision nor a continuous dynamics solver.
+
+## 2D · cover the right pixels
+
+Set depth from the character's turn or camera-relative pose. Keep a single owner of that view state, including turns through the back, holds and reversals. For noisy angles use distinct enter and leave thresholds. Where a whole sheet would pop across the character, use overlapping panels, a moving mask or authored transition drawings.
+
+In a flat stack of sibling CanvasItems, put straps and buckles above the profile cloth and below the rear cloth. Leave hair on top. For example, with hardware at 10–12 and locks at 16–17, call:
+
+```gdscript
+var ok = pair.place_cover(cape, [strap_a, strap_b, pin_a, pin_b],
+        [lock_a, lock_b], back_view, 2, 13)
+```
+
+Instantiate `pair` from the same helper. Check the return value. The helper changes only the cover's Z index after validating both arrangements. Use ordinary siblings under one canvas, without top-level items, Y sorting or mixed relative modes. Ensure effective Z indices stay distinct after inherited offsets and clamping. Declare arm, body and lining positions separately. Keep hidden straps simulated. Opaque pixels hide only what they actually cover. Edges and holes can reveal moving ends. A mask or split geometry is required where one item alternates over and under on the same frame.
+
+## Prove both cases
+
+1. Track every declared pair through the whole pose sequence. Measure the signed gap or triangle intersections from final surfaces in one space. Inspect opposite views and the worst frame. Keep the original failure as a negative test.
+2. For coverage, capture the final image and a matched control with only the under-layer removed. In an opaque interior they should match. Require visible differences where ends emerge and in an exposed view. Account for antialiasing, holes, transparencies, shadows and other occluders. Check pins separately. Z numbers alone can encode the original bug.
+3. Reject gaps in the measurements, non-finite inputs, missing parts, a frozen pose, a clamped turn or incorrect layer order. Recheck sockets, unchanged motion, silhouette and [live cadence](motion-quality.md) separately. State which pairs, views, sampling rate and exceptions were actually covered. Never declare untested pairs clear.

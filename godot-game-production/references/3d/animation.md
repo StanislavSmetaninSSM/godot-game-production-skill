@@ -1,6 +1,6 @@
 # Create an expressive 3D clip
 
-For trailing chains, wind or equipment inertia, follow [secondary motion](../secondary-motion.md).
+For trailing chains, wind or equipment inertia, follow [secondary motion](../secondary-motion.md). For garment clipping or occlusion, verify [character contacts](../character-contacts.md).
 
 For transferring clips to other performers and rechecking sockets, follow [retargeting](retarget.md).
 

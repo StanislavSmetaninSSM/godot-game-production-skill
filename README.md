@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.13.0** adds [2D and 3D secondary motion](godot-game-production/references/secondary-motion.md) and a [Godot strand helper](godot-game-production/scripts/secondary_chain.gd) for delayed response, wind, constrained shaping and settling checks.
+**Version 1.14.0** adds [character contacts and garment occlusion](godot-game-production/references/character-contacts.md) with a [Godot contact helper](godot-game-production/scripts/character_contact.gd), triangle clearance checks and controls for visible and covered accessories.
+
+Version 1.13.0 added [2D and 3D secondary motion](godot-game-production/references/secondary-motion.md) and a [Godot strand helper](godot-game-production/scripts/secondary_chain.gd) for delayed response, wind, constrained shaping and settling checks.
 
 Version 1.12.0 added [moving foot supports](godot-game-production/references/3d/runtime-ik.md#plan-a-step-across-moving-surfaces) and an optional [Godot 4.7 foot planner](godot-game-production/scripts/foot_support.gd) for landing forecasts, local anchors, footprint checks and immediate release on lost collision.
 

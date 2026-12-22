@@ -32,6 +32,8 @@ Set rate (angular frequency in rad/s), damping (ratio) and cone (radians around 
 
 ## Shapes and clearance
 
+For contact between character parts and view-dependent coverage, also use [character contacts](character-contacts.md). Include rigid and untracked parts such as a cheek, collar or clasp in the pair list.
+
 - **Tail.** Carry the base tangent out of the pelvis. Transport a consistent cross section down the curve, taper its tip and protect its width around the rump. A world-up cross product can flip near vertical. Keep a previous tangent or parallel-transported frame. Preserve the painted tip at a stable material coordinate.
 - **Hair and straps.** Separate rooted locks from swinging lengths. Use shorter, stiffer strands at the face. Retain strap width and buckle orientation. Check that rear locks stay behind the face and that a far-side strap remains on the correct side at a reversal.
 - **Cloak.** Anchor the shoulder seam at both ends. Use multiple rails or a central curve with authored width and curvature. Enforce cross-width, avoid inverted triangles, and test the hem and interior against the back, knees and arch. Keep UVs in rest space. In [Polygon2D](https://docs.godotengine.org/en/4.7/classes/class_polygon2d.html) update actual vertices and preserve texture coordinates. Record occlusion order separately from physical clearance.

@@ -1,5 +1,7 @@
 # Godot Game Production
 
+**Version 1.10.0** adds [3D animation blending](godot-game-production/references/3d/blending.md) and an optional [upper-body filter and action timer](godot-game-production/scripts/upper_layer.gd) for Godot. It covers directional locomotion, contact checks and interruption while moving.
+
 **Version 1.9.0** adds [character art in motion](godot-game-production/references/character-art.md) and [rendered detail checks](godot-game-production/scripts/art_check.py) for view-specific visibility, expressions, silhouette and interaction review.
 
 **Version 1.8.0** adds [interrupted 2D locomotion at 60 Hz](godot-game-production/references/2d-transitions.md), a [persistent pose driver](godot-game-production/scripts/transition_2d.gd) and [input, joint and post-draw checks](godot-game-production/scripts/transition_check.py). The controller owns movement and accepted events.

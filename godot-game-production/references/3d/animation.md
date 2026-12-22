@@ -1,5 +1,7 @@
 # Create an expressive 3D clip
 
+For action layers during locomotion and interruptions, follow [AnimationTree blending](blending.md).
+
 Use inside authorized 3D production. For each requested action keep a compact timing sheet, an editable master, a rough playback and the best previous take. For timing-only work lock the mesh, rest pose, weights, materials and unrelated actions. Editing a clip alone does not request a rig change, export, new provider or game edit.
 
 For contact with moving or uneven ground and changing grip targets, follow [runtime IK](runtime-ik.md) for the consuming scene and final-pose evidence.

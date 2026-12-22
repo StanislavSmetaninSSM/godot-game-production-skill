@@ -1,5 +1,7 @@
 # Godot 3D Production
 
+For locomotion with independently interruptible actions use [AnimationTree blending](3d/blending.md).
+
 Use this reference only for an actual 3D or explicitly hybrid pipeline. Record the
 tested Godot major/minor version, renderer, import path, target platform, camera,
 and target hardware. Check engine features against the project's locked version;

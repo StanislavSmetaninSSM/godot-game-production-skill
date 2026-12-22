@@ -4,7 +4,7 @@ For a 2D turn, a facing pop or stiff hair, follow [turns and hair](2d-turns-and-
 
 For tails, hair, cloth edges, straps and loose gear, identify the contact or gesture that should read first. Keep hitboxes, actions, travel, IK and the base pose with their current owners. A visual chain only reads the final socket and wind. If it can affect gameplay, plan a separate authoritative simulation. Preserve timing-only, bake and delivery boundaries.
 
-For a mechanical four-beat gait or a stiff tail during travel, read [quadruped walk](quadruped-walk.md). Track propagation across several links without wind. Inspect actual cross sections, inside bends, lighting and foreshortening during turns.
+For a mechanical four-beat gait or a stiff tail during travel, read [quadruped walk](quadruped-walk.md). After retiming a gait, recheck the approved pivot and track propagation across several links without wind. Inspect actual cross sections, inside bends, lighting and foreshortening during turns.
 
 ## Pick the mechanism
 

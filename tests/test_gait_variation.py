@@ -109,3 +109,37 @@ class InternalMotion(unittest.TestCase):
         for rows in [[],[[.62,.4]],[[.98,-.12]],[[float('nan'),.3]]]:
             with self.assertRaises(ValueError):
                 check(rows)
+
+
+class FootfallRhythm(unittest.TestCase):
+    def measure(self,ticks,old=None):
+        from gait_variation import assess_rhythm
+        def seq(t):
+            return [(x,[1,2,0,3][i%4]) for i,x in enumerate(t)]
+        return assess_rhythm(seq(ticks),seq(old if old is not None else range(0,len(ticks)*12,12)),
+                             fast_max=46,slow_min=50,min_mean_shift=3.)
+
+    def test_phrases_involve_all_four_paws(self):
+        ticks=[*range(0,105,13),*range(115,203,11)]
+        info=self.measure(ticks)
+        self.assertEqual(info['slow_start'],0)
+        self.assertGreaterEqual(info['fast_start'],5)
+        self.assertAlmostEqual(info['mean_abs_shift'],64/17)
+
+    def test_shifts_alternation_short_runs_and_invalid_labels(self):
+        from gait_variation import assess_rhythm
+        base=list(range(0,17*12,12))
+        for times in [[t+7 for t in base],[t+(-1)**j*2+7 for j,t in enumerate(base)],
+                      [t+x for t,x in zip(base,[0,1,2,3,4,5,6,7,8,9,10,11,9,9,8,8,7])],base[:7]]:
+            with self.assertRaises(ValueError):
+                self.measure(times)
+        times=[*range(0,105,13),*range(115,203,11)]
+        with self.assertRaises(ValueError):
+            self.measure(times, times)
+        with self.assertRaises(ValueError):
+            self.measure([x+42 for x in times],times)
+        valid=[(x,i%4) for i,x in enumerate(times)]
+        for bad in [valid[:-1], [(x,(i+1)%4) for x,i in valid],[(True,0)]+valid[1:],
+                    [(0,0),(0,1)]+valid[2:]]:
+            with self.assertRaises(ValueError):
+                assess_rhythm(bad,valid,fast_max=46,slow_min=50,min_mean_shift=3.)

@@ -168,3 +168,47 @@ def assess_sections(rows, *, min_area_ratio, min_forward_ratio):
         if not _sequence(row, 2) or row[0] < min_area_ratio or row[1] < min_forward_ratio:
             raise ValueError("collapsed or reversed section")
     return dict(area_min=min(r[0] for r in rows), forward_min=min(r[1] for r in rows))
+
+
+def assess_rhythm(events, reference, *, fast_max, slow_min, min_mean_shift):
+    """Test a staged change of cadence in two matched straight walking takes.
+
+    Each item is (touchdown tick, anatomical paw index). Require one four-paw
+    order on both takes. Measure periods between contacts of the same paw.
+    Each tempo must be sustained across four successive periods involving all
+    four paws. Remove a constant start offset when comparing contact times.
+    Choose thresholds from the shot and test support and swing paths separately.
+    """
+    if (not isinstance(events, (list, tuple)) or not isinstance(reference, (list, tuple))
+            or len(events) != len(reference) or len(events) < 12
+            or type(fast_max) is not int or type(slow_min) is not int
+            or not 0 < fast_max < slow_min or not _finite(min_mean_shift) or min_mean_shift <= 0):
+        raise ValueError("invalid rhythm contract")
+    order = []
+    for take in (events, reference):
+        last = -1
+        for i, row in enumerate(take):
+            if (not isinstance(row, (list, tuple)) or len(row) != 2
+                    or type(row[0]) is not int or row[0] <= last
+                    or type(row[1]) is not int or not 0 <= row[1] < 4):
+                raise ValueError("invalid contact")
+            if len(order) < 4:
+                if row[1] in order:
+                    raise ValueError("duplicate paw")
+                order.append(row[1])
+            if row[1] != order[i % 4]:
+                raise ValueError("different footfall order")
+            last = row[0]
+    periods = [b[0]-a[0] for a, b in zip(events, events[4:])]
+    windows = [periods[i:i+4] for i in range(len(periods)-3)]
+    fast = next((i for i, group in enumerate(windows) if max(group) <= fast_max), None)
+    slow = next((i for i, group in enumerate(windows) if min(group) >= slow_min), None)
+    if fast is None or slow is None:
+        raise ValueError("no sustained change across all four paws")
+    offset = events[0][0] - reference[0][0]
+    shifts = [x[0]-y[0]-offset for x, y in zip(events, reference)]
+    mean = sum(abs(x) for x in shifts)/len(shifts)
+    if mean < min_mean_shift:
+        raise ValueError("timing still too close to reference")
+    return dict(periods=periods, fast_start=fast, slow_start=slow,
+                shifts=shifts, mean_abs_shift=mean)

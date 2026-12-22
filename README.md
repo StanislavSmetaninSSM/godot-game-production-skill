@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.14.5** adds [within-stride motion, travelling bends and turn inspection](godot-game-production/references/quadruped-walk.md) with [swing, wave and surface checks](godot-game-production/scripts/gait_variation.py).
+**Version 1.14.6** adds [four-beat cadence changes and matched footfall review](godot-game-production/references/quadruped-walk.md) with [rhythm checks](godot-game-production/scripts/gait_variation.py).
+
+Version 1.14.5 adds [within-stride motion, travelling bends and turn inspection](godot-game-production/references/quadruped-walk.md) with [swing, wave and surface checks](godot-game-production/scripts/gait_variation.py).
 
 Version 1.14.4 adds [quadruped walking and tail follow-through](godot-game-production/references/quadruped-walk.md) with [stride and delay checks](godot-game-production/scripts/gait_variation.py).
 

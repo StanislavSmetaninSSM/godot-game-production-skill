@@ -1,5 +1,7 @@
 # Create an expressive 3D clip
 
+For trailing chains, wind or equipment inertia, follow [secondary motion](../secondary-motion.md).
+
 For transferring clips to other performers and rechecking sockets, follow [retargeting](retarget.md).
 
 For action layers during locomotion and interruptions, follow [AnimationTree blending](blending.md).

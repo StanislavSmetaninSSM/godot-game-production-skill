@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.12.0** adds [moving foot supports](godot-game-production/references/3d/runtime-ik.md#plan-a-step-across-moving-surfaces) and an optional [Godot 4.7 foot planner](godot-game-production/scripts/foot_support.gd) for landing forecasts, local anchors, footprint checks and immediate release on lost collision.
+**Version 1.13.0** adds [2D and 3D secondary motion](godot-game-production/references/secondary-motion.md) and a [Godot strand helper](godot-game-production/scripts/secondary_chain.gd) for delayed response, wind, constrained shaping and settling checks.
+
+Version 1.12.0 added [moving foot supports](godot-game-production/references/3d/runtime-ik.md#plan-a-step-across-moving-surfaces) and an optional [Godot 4.7 foot planner](godot-game-production/scripts/foot_support.gd) for landing forecasts, local anchors, footprint checks and immediate release on lost collision.
 
 Version 1.11.0 added [3D clip transfer](godot-game-production/references/3d/retarget.md) and an optional [Godot skeleton baker](godot-game-production/scripts/retarget.gd) for matching chains, calibrated rest axes, scaled root offsets and equipment checks after reimport.
 

@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.12.0"
+  version: "1.13.0"
 ---
 
 # Godot Game Production
@@ -103,6 +103,7 @@ Within the active production, separate each requested action, affected object an
 - For transferring 3D clips to another skeleton, mapping bones, correcting rest axes or verifying hand sockets after reimport, follow `references/3d/retarget.md`.
 - For moving while acting, directional 3D locomotion, masks or interrupted upper-body actions, use `references/3d/blending.md` for AnimationTree, synchronized contacts and single event ownership.
 - For creating, refining or transferring 3D movement, follow `references/3d/animation.md` for timed blocking, movement studies and optional Godot clip sampling. For target-dependent 3D movement, foot planting, runtime IK or a supporting grip, also use `references/3d/runtime-ik.md`. For changing foot supports, see the optional `scripts/foot_support.gd` planner there. Honor timing-only and no-export boundaries.
+- For secondary motion of tails, cloth, hair, loose straps or other gear in 2D or 3D, read `references/secondary-motion.md` for socket order, constraints, wind and settling tests.
 - Read `references/motion-quality.md` when authoring or judging motion, contacts, attack/effect timing, transitions, or reactive surroundings. Choose animation techniques by style and dimension; declare coverage before capture. Missing required observations remain non-passing.
 - For 2D locomotion transitions, interrupted actions, turning or landing, read `references/2d-transitions.md`. Preserve contact phase and reconcile inputs with physics, events and the rendered pose on one clock.
 - For 2D character rigs, skinning, limb IK or hand and foot contacts, read `references/2d-rigging.md`. Confirm support in physics and measure the final markers on both facings.

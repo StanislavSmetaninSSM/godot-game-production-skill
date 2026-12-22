@@ -1,5 +1,7 @@
 # Smooth 2D motion in Godot
 
+For delayed hair, capes, tails or straps, follow [secondary motion](secondary-motion.md).
+
 For speed changes, braking, interrupted jumps and turns, use [2D transitions](2d-transitions.md) to audit actual input and joint progress.
 
 For live procedural limbs and moving contacts, use [2D rigs and contacts](2d-rigging.md) alongside these cadence checks.

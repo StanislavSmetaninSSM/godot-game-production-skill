@@ -5,6 +5,8 @@ and time-driven effects. Preserve the approved technique: frame-by-frame sprites
 2D rigs, 3D skeletal animation and physical/procedural motion are all valid.
 Do not replace a style with cut-out rigs merely to simplify measurement.
 
+For tails, hems, hair and straps, follow [secondary motion](secondary-motion.md).
+
 For fluid 2D movement, follow [smooth 2D motion](2d-smooth-motion.md) and verify both the consumed poses and elapsed frame delivery.
 
 For 3D foot placement or a moving grip, use [runtime IK](3d/runtime-ik.md) to compare actual contacts after skeletal modifiers.

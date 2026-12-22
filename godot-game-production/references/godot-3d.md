@@ -1,5 +1,7 @@
 # Godot 3D Production
 
+For sharing clips between skeletons and reimporting equipped characters, see [retargeting](3d/retarget.md).
+
 For locomotion with independently interruptible actions use [AnimationTree blending](3d/blending.md).
 
 Use this reference only for an actual 3D or explicitly hybrid pipeline. Record the

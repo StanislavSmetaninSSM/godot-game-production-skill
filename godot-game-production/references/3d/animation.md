@@ -1,5 +1,7 @@
 # Create an expressive 3D clip
 
+For transferring clips to other performers and rechecking sockets, follow [retargeting](retarget.md).
+
 For action layers during locomotion and interruptions, follow [AnimationTree blending](blending.md).
 
 Use inside authorized 3D production. For each requested action keep a compact timing sheet, an editable master, a rough playback and the best previous take. For timing-only work lock the mesh, rest pose, weights, materials and unrelated actions. Editing a clip alone does not request a rig change, export, new provider or game edit.

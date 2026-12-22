@@ -1,5 +1,7 @@
 # Godot Game Production
 
+**Version 1.11.0** adds [3D clip transfer](godot-game-production/references/3d/retarget.md) and an optional [Godot skeleton baker](godot-game-production/scripts/retarget.gd) for matching chains, calibrated rest axes, scaled root offsets and equipment checks after reimport.
+
 **Version 1.10.0** adds [3D animation blending](godot-game-production/references/3d/blending.md) and an optional [upper-body filter and action timer](godot-game-production/scripts/upper_layer.gd) for Godot. It covers directional locomotion, contact checks and interruption while moving.
 
 **Version 1.9.0** adds [character art in motion](godot-game-production/references/character-art.md) and [rendered detail checks](godot-game-production/scripts/art_check.py) for view-specific visibility, expressions, silhouette and interaction review.

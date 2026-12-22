@@ -74,3 +74,38 @@ class NaturalWalk(unittest.TestCase):
         for name in ['SKILL.md','references/motion-quality.md','references/secondary-motion.md']:
             self.assertIn('quadruped-walk.md', (ROOT/name).read_text(encoding='utf8'))
         self.assertIn('gait_variation.py', (ROOT/'references/quadruped-walk.md').read_text(encoding='utf8'))
+
+
+class InternalMotion(unittest.TestCase):
+    def test_mid_swing_and_roll_are_independent(self):
+        from gait_variation import assess_swing
+        rows=[(.43,-19.,11.),(.57,-27.,18.),(.50,-21.,13.)]
+        def check(seq):
+            return assess_swing(seq,min_progress_range=.09,min_roll_range=6.)
+        self.assertAlmostEqual(check(rows)['progress_range'],.14)
+        for bad in [[(.5,a,b) for x,a,b in rows],[(x,-19.,11.) for x,a,b in rows],
+                    rows[:2], rows[:2]+[(float('nan'),-12.,8.)],rows[:2]+[(.4,1.,19.)]]:
+            with self.assertRaises(ValueError):
+                check(bad)
+
+    def test_wave_needs_propagation_at_both_joints(self):
+        from gait_variation import assess_wave
+        import math
+        def signal(delay):
+            return [math.sin((i-delay)*.15) for i in range(90)]
+        def check(delays):
+            return assess_wave([signal(t) for t in delays],radius=12,minimum_delay=3,
+                               min_correlation=.70,min_range=1.0)
+        self.assertEqual(check([0,4,10])['lags'],[4,6])
+        for ds in [[0,0,5],[0,6,6],[0,5,2],[0,12,17],[0,4]]:
+            with self.assertRaises(ValueError):
+                check(ds)
+
+    def test_volume_and_order_are_distinct(self):
+        from gait_variation import assess_sections
+        def check(rows):
+            return assess_sections(rows,min_area_ratio=.95,min_forward_ratio=.25)
+        check([[.99,.32],[.98,.55]])
+        for rows in [[],[[.62,.4]],[[.98,-.12]],[[float('nan'),.3]]]:
+            with self.assertRaises(ValueError):
+                check(rows)

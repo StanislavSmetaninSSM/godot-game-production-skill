@@ -110,3 +110,61 @@ def lag_ticks(lead, follow, radius):
         sample = centered(follow[radius+lag:len(lead)-radius+lag])
         scores.append((lag, math.fsum(a*b for a, b in zip(fixed, sample))))
     return max(scores, key=lambda pair: (pair[1], -abs(pair[0])))
+
+
+
+def assess_swing(rows, *, min_progress_range, min_roll_range):
+    """Compare complete swings of one foot after normalising time and distance.
+
+    Each row contains progress at half the swing time, negative toe-down pitch
+    during takeoff and positive pitch before landing. Choose one angle unit.
+    """
+    if (not isinstance(rows, (list, tuple)) or len(rows) < 3
+            or not _finite(min_progress_range) or not 0 < min_progress_range < 1
+            or not _finite(min_roll_range) or min_roll_range <= 0):
+        raise ValueError("invalid swing contract")
+    progress, roll = [], []
+    for row in rows:
+        if not _sequence(row, 3) or not (0 < row[0] < 1 and row[1] < 0 < row[2]):
+            raise ValueError("invalid swing or missing toe roll")
+        progress.append(row[0])
+        roll.append(row[2] - row[1])
+    spans = max(progress) - min(progress), max(roll) - min(roll)
+    if (not _sequence(spans, 2) or spans[0] < min_progress_range or spans[1] < min_roll_range):
+        raise ValueError("repeated swing shape or roll")
+    return dict(progress_range=spans[0], roll_range=spans[1])
+
+
+def assess_wave(signals, *, radius, minimum_delay, min_correlation, min_range):
+    """Test successive delays of local tangent or bend signals from root to tip."""
+    if (not isinstance(signals, (list, tuple)) or len(signals) < 3
+            or type(radius) is not int or type(minimum_delay) is not int
+            or not 0 < minimum_delay < radius or not _finite(min_correlation)
+            or not 0 < min_correlation <= 1 or not _finite(min_range) or min_range <= 0):
+        raise ValueError("invalid wave contract")
+    lags, scores = [], []
+    for lead, follow in zip(signals, signals[1:]):
+        lag, score = lag_ticks(lead, follow, radius)
+        if min(max(x) - min(x) for x in (lead, follow)) < min_range:
+            raise ValueError("insufficient bend")
+        if not minimum_delay <= lag < radius or score < min_correlation:
+            raise ValueError("no clear travelling wave")
+        lags.append(lag)
+        scores.append(score)
+    return dict(lags=lags, correlations=scores)
+
+
+def assess_sections(rows, *, min_area_ratio, min_forward_ratio):
+    """Check the worst relative section area and longitudinal edge per frame.
+
+    Area is relative to the authored profile. Project corresponding vertex
+    edges on the local segment axis and divide by segment length. A nonpositive
+    projection indicates local reversal. Test contact and shading separately.
+    """
+    if (not isinstance(rows, (list, tuple)) or not rows
+            or not all(_finite(x) and 0 < x <= 1 for x in (min_area_ratio, min_forward_ratio))):
+        raise ValueError("invalid section contract")
+    for row in rows:
+        if not _sequence(row, 2) or row[0] < min_area_ratio or row[1] < min_forward_ratio:
+            raise ValueError("collapsed or reversed section")
+    return dict(area_min=min(r[0] for r in rows), forward_min=min(r[1] for r in rows))

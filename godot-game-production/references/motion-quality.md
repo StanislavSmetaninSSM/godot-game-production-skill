@@ -40,7 +40,7 @@ are judged by their own visible contract; a blanket PNG-count threshold is inval
 
 ## Distinguish gait from recording speed
 
-For a mechanical four-beat gait or a stiff tail during travel, read [quadruped walk](quadruped-walk.md). Check repeated strides of the same paw, loading at both ends of the spine and tail response without wind.
+For a mechanical four-beat gait or a stiff tail during travel, read [quadruped walk](quadruped-walk.md). Compare each paw at matched fractions of successive swings. Check toe roll, timing between limbs, loading at both ends of the spine and tail response without wind.
 
 Check the simulation step, actual travel in world units, post-draw timestamps, source frame count and decoded presentation timestamps. A stable 60 Hz walk can still look like a run. Measure cruise speed, stride length between consecutive contacts of the same foot and stride frequency. Their product should match the travel speed. Compare footfall order, support duration, lift and body bounce to the requested gait. For a relaxed four-beat quadruped walk stagger all four contacts and keep overlapping planted phases. Simultaneous diagonal contacts suggest a trot. Track each supporting paw in the surface frame and report slide separately from intentional pivots.
 

@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.11.0** adds [3D clip transfer](godot-game-production/references/3d/retarget.md) and an optional [Godot skeleton baker](godot-game-production/scripts/retarget.gd) for matching chains, calibrated rest axes, scaled root offsets and equipment checks after reimport.
+**Version 1.12.0** adds [moving foot supports](godot-game-production/references/3d/runtime-ik.md#plan-a-step-across-moving-surfaces) and an optional [Godot 4.7 foot planner](godot-game-production/scripts/foot_support.gd) for landing forecasts, local anchors, footprint checks and immediate release on lost collision.
+
+Version 1.11.0 added [3D clip transfer](godot-game-production/references/3d/retarget.md) and an optional [Godot skeleton baker](godot-game-production/scripts/retarget.gd) for matching chains, calibrated rest axes, scaled root offsets and equipment checks after reimport.
 
 **Version 1.10.0** adds [3D animation blending](godot-game-production/references/3d/blending.md) and an optional [upper-body filter and action timer](godot-game-production/scripts/upper_layer.gd) for Godot. It covers directional locomotion, contact checks and interruption while moving.
 

@@ -39,6 +39,38 @@ Place the pole in the intended bend direction off the root-to-goal line, relativ
 
 On a miss, collider change, invalid reach or lost platform, release the stale anchor, record the failed expected contact and use the base pose or a bounded recovery. Ease before a predictable release. Replant only on a confirmed hit. On stop, pivot, jump, interruption, spawn or teleport, explicitly reset the relevant gait state. Do not chase an unreachable goal by driving the whole actor. Call `dispose()` when removing a helper from a surviving rig, or free the whole rig with its modifiers.
 
+## Plan a step across moving surfaces
+
+For a rigid foot with a rectangular footprint, copy [foot_support.gd](../../scripts/foot_support.gd) beside [runtime_ik.gd](../../scripts/runtime_ik.gd). This optional layer handles a single foot. It owns its contact instead of calling plant on the same chain. Use the lower-level recipe above for grips, toes with separate joints or another planner. Use one clock, one world travel owner and one chain per foot.
+
+```gdscript
+# After binding the chain. S maps the bone frame to the sole center on the ground.
+const Support = preload("res://foot_support.gd")
+var step = Support.new(chain, S, Vector2(width, length) * 0.5, walkable_mask)
+# In physics after moving the body and sampling the base clip, before rig.advance(dt).
+# Assign step.excluded to an Array[RID] containing the actor's physics bodies as needed.
+var space = actor.get_world_3d().direct_space_state
+var ok: bool
+if touchdown:
+    ok = step.land(space, confirmed_sole, pole)
+elif stance:
+    ok = step.hold(space, pole)
+else:
+    var landing = Support.predict(nominal_sole, velocity, yaw_rate, seconds_left)
+    ok = step.swing(lift_pose, landing, fraction, height, pole)
+if not ok:
+    record_miss(step.reason)
+    # Transition the controller to recovery. The helper already disabled this limb.
+```
+
+Before probing, make sure the queried collider and the visible platform represent the same physics tick. When a script directly moves a StaticBody3D and then immediately queries it, compare a surface ray with the new transform. Pending transform notifications can leave the old collider in space. If needed, have the platform owner call [force_update_transform()](https://docs.godotengine.org/en/4.7/classes/class_node3d.html#class-node3d-method-force-update-transform) on the moved body before the queries. Do not widen penetration tolerances to conceal a stale query. With physics-driven platforms sample the committed transform and respect the movement owner's clock.
+
+1. Use metres and a rigid sole frame (+Y up, X width, Z length). Calibrate the ankle offset and rectangle on the actual mesh. Exclude self and use a positive walkable mask. In a metre-scale trial this helper confirms the center, heel, toe and four corners against **one** live PhysicsBody3D using 25 mm rays on each side, 2 mm plane tolerance, near-aligned normals and up dot ≥ 0.7. The scene owns slope limits and surface choice. Narrow holes, deforming decks, seams between bodies, high-speed sweeps and toe rolls need more samples or a different shape query. Probe costs scale with the number of feet.
+2. At lift keep the actual previous solved sole. Predict the center at touchdown with the current velocity, world yaw rate in radians/s and nonnegative time left. For acceleration, curved paths or rotating platforms, integrate the controller and compose the expected deck transform with the local landing. Probe the corresponding point on the current deck. Re-evaluate remaining travel on input changes. On reversal start a new arc from the current pose or bound the endpoint correction over the remaining time. Keep the other foot planted. Test the implied hip distances against both reach limits before committing the pelvis. Shorten the step or change timing instead of stretching.
+3. Swing uses normalized phase 0–1, eased translation and rotation plus a smooth world-up arc. It does not test clearance or attach the foot. Match deck velocity with a moving endpoint near touchdown. Recheck the whole path, increase height or delay travel over a lip. Confirm the landing plane with current hits and aligned heading. Only land on a new contact event. Hold recomputes the cached local frame in world space and checks identity, physical coverage and reach each tick. A surviving node can lose collision. Never replant just because the ray finds a lower deck.
+4. Check every result. On loss, cancellation, teleport or a missing forecast call release on every affected leg, including a swing aimed at the lost deck. Failed operations already release that limb. Keep the last solved pose for continuity, never as proof of support. Blend from it in character space to the live base over a short bounded interval with no stale lock. Let the movement controller handle falling and recovery. Confirm a fresh contact before taking weight. The last successful step.sole is a requested pose, not a measurement.
+5. For each stance calculate drift from the first **measured** sole in support space, including orientation. Compare against the separate planned target and surface too. Track the actual six outsole samples against current collider surfaces throughout swing and landing, plus segment lengths, local angular jumps and release latency. Check all expected windows including the last one, reject missing rows and repeat with IK off. Compare render timestamps with physics indices in a warmed live run separately from a fixed-step film. See [Godot 4.7 modifier timing](https://docs.godotengine.org/en/4.7/classes/class_skeletonmodifier3d.html).
+
 ## Two hands on a moving weapon
 
 Use one authoritative weapon transform. With the dominant hand driving a rigid blade, read that bone after the base pose and before solving the other arm. For a later modifier on the dominant arm, obtain the updated source at the correct point in the stack. Avoid a previous-frame attachment transform. Never drive the weapon back from the support hand.

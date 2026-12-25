@@ -1,4 +1,4 @@
-"""Phase-register a 3D joint path on alternating contacts. Standard library only."""
+"""Phase-register a 2D or 3D joint path on alternating contacts. Standard library only."""
 from math import dist, isfinite, sqrt
 from statistics import fmean
 
@@ -72,3 +72,18 @@ def gesture_profile(points, origins, contacts, *, subdivisions=30):
         for i, shape in enumerate(shapes) for j in range(i+1, len(shapes)))
     return dict(cycles=len(cycles), phase_rms=spread(cycles), shape_rms=spread(shapes),
                 worst_pair=dict(distance=closest, starts=[first, second]))
+
+
+def planar_gesture_profile(points, origins, contacts, *, subdivisions=30):
+    """Profile wrist vs shoulder or a direction marker vs its pivot in 2D.
+
+    Pass equally sampled xy pairs from one fixed character plane, in pixels
+    or consistent scene units. Contacts, outputs and errors follow gesture_profile.
+    """
+    def lift(path):
+        if (not isinstance(path, (list, tuple))
+                or any(not isinstance(p, (list, tuple)) or len(p) != 2 for p in path)):
+            raise ValueError("expected xy pairs")
+        return [(x, y, 0) for x, y in path]
+
+    return gesture_profile(lift(points), lift(origins), contacts, subdivisions=subdivisions)

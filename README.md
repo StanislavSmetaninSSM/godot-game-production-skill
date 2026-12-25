@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.14.11** adds [humanoid movement](godot-game-production/references/humanoid-motion.md), [Godot controls for a loaded walk](godot-game-production/scripts/humanoid_motion.gd) and [phase-aligned gesture checks](godot-game-production/scripts/humanoid_motion.py).
+**Version 1.14.12** adds [2D upper-body acting](godot-game-production/references/2d-humanoid-motion.md), [Godot arm controls](godot-game-production/scripts/humanoid_motion_2d.gd) and [planar gesture measurements](godot-game-production/scripts/humanoid_motion.py) for long walks.
+
+Version 1.14.11 adds [humanoid movement](godot-game-production/references/humanoid-motion.md), [Godot controls for a loaded walk](godot-game-production/scripts/humanoid_motion.gd) and [phase-aligned gesture checks](godot-game-production/scripts/humanoid_motion.py).
 
 Version 1.14.10 adds [long-distance quadruped timing](godot-game-production/references/quadruped-walk.md) and [footfall planning and repeat checks](godot-game-production/scripts/gait_variation.py).
 

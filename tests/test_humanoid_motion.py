@@ -33,6 +33,52 @@ class Gesture(unittest.TestCase):
         self.assertLess(result["shape_rms"], 1e-9)
         self.assertLess(result["worst_pair"]["distance"], 1e-9)
 
+    def test_planar_profile_uses_only_true_xy_samples(self):
+        from humanoid_motion import planar_gesture_profile
+        p = [v[:2] for v in self.points]
+        a = [v[:2] for v in self.anchors]
+        self.assertEqual(planar_gesture_profile(p, a, self.touches), self.score())
+        with self.assertRaisesRegex(ValueError, "stationary"):
+            planar_gesture_profile(a, a, self.touches)
+        for invalid in (a[:-1], self.anchors, [(None, 1)] + a[1:], [[1, float("inf")]] + a[1:]):
+            with self.assertRaises(ValueError):
+                planar_gesture_profile(p, invalid, self.touches)
+        p[8] = (5, 2)
+        self.assertGreater(planar_gesture_profile(p, a, self.touches)["shape_rms"], .1)
+
+    @unittest.skipUnless(os.environ.get("GODOT_BIN"), "needs Godot")
+    def test_planar_free_loaded_and_continuity(self):
+        helper = SCRIPTS / "humanoid_motion_2d.gd"
+        self.assertTrue(helper.is_file())
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "project.godot").write_text("config_version=5\n")
+            (root / helper.name).write_bytes(helper.read_bytes())
+            (root / "probe.gd").write_text("""extends SceneTree
+func _initialize():
+    var m = preload("res://humanoid_motion_2d.gd")
+    var mid = m.cue(40., 0., 30., 50., 80.)
+    assert(mid == 1. and m.cue(99., 0., 30., 50., 80.) == 0.)
+    assert(m.cue(15., 0., 30., 50., 80.) == .5)
+    assert(m.free_arm(NAN, .2, .2, .2).is_zero_approx())
+    var a = m.free_arm(.4, .7, .3, .6)
+    assert(a == m.free_arm(.4, .7, .3, .6))
+    assert(a.distance_to(m.free_arm(.4+TAU, .7, .3, .6)) < .00001)
+    assert(a.distance_to(m.free_arm(.4, -.8, .3, .6)) > .05)
+    assert(a.distance_to(m.free_arm(.4, .7, .3, 0.)) > .2)
+    assert(m.carry(.4, .2, .6).length() < .22)
+    assert(m.carry(.4, .2, .6) != m.carry(.4, .2, 0.))
+    assert(m.carry(.4, .2, INF) == Vector2.ZERO)
+    print("planar verified")
+    quit()
+""")
+            run = subprocess.run([os.environ["GODOT_BIN"], "--headless", "--path", d,
+                                  "--quit-after", "20", "--script", "probe.gd"],
+                                 capture_output=True, timeout=25)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertIn(b"planar verified", run.stdout, run.stderr)
+            self.assertNotIn(b"ERROR:", run.stderr)
+
     def test_mid_swing_difference_and_recurring_pair(self):
         p = self.points
         for i in range(12,36):

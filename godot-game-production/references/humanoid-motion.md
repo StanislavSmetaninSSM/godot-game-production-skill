@@ -2,6 +2,8 @@
 
 Use for a biped whose footfalls are convincing but whose hands, shoulders, face or carried object still repeat one gesture. Start with [natural movement](natural-motion.md). Choose an action and identify the contacts and deliberate repetitions that must survive. Marching in formation, using crutches or keeping a weapon trained on a fixed target can require regular movement.
 
+For side-view sprites and drawn characters, use [upper-body acting in 2D](2d-humanoid-motion.md) and the xy profile. Preserve anatomical sides and intentional exposure timing.
+
 ## Establish the control
 
 - Save the evaluated walk the viewer saw. Preserve the route, footfalls, body scale, camera, held item, speed and controller input. Change one layer at a time. Include a view of the far arm and a normal gameplay view.

@@ -11,6 +11,8 @@ Use when a continuous walk still feels mechanical or accessories seem to supply 
 
 ## Two legs
 
+For humanoid gestures that still loop after footfall timing changes, use [humanoid movement](humanoid-motion.md). Compare the wrist in the travelling frame and relative to its own shoulder. Track the loaded and free hands separately.
+
 Start with a short acting direction. Someone watching a butterfly may shorten the last strides to avoid startling it. A lamp carrier can reach slowly, take two guarded steps while looking down and lengthen the stride once the way clears. A confident stride can open the chest and lead with the heel. Fatigue may delay push-off and elbow recovery. Pick a few related cues for one motive. Keep asymmetry small enough to avoid an unintended limp. Avoid making every step exceptional.
 
 - Plan a group of footprints and times together. Find where the travelling root will be near the middle of **support** and check both ends against leg reach. Lock the launch and arrival marks and the two feet required by the next action. Adjust spacing and timing within that distance. Blend starts, stops and the return to an interactive loop. Keep at least one supporting foot through ordinary walking. Never borrow these assumptions for flight or a run.

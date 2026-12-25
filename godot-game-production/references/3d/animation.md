@@ -1,5 +1,7 @@
 # Create an expressive 3D clip
 
+For an editable .blend or baked runtime take, use [Blender handoff](blender-bake.md) and its action writer. Include procedural geometry, original timing and a verified control edit.
+
 For trailing chains, wind or equipment inertia, follow [secondary motion](../secondary-motion.md). For garment clipping or occlusion, verify [character contacts](../character-contacts.md).
 
 For transferring clips to other performers and rechecking sockets, follow [retargeting](retarget.md).

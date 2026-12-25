@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.15.0** adds [artistic revision checks](godot-game-production/references/art-review.md), a [local overlay and landmark viewer](godot-game-production/scripts/anchors.html), Godot camera stations and protected regional comparisons.
+**Version 1.16.0** adds [editable Blender handoff](godot-game-production/references/3d/blender-bake.md) for runtime motion, a [Blender 4.5 LTS action writer](godot-game-production/scripts/procedural_bake.py) and checks for deformation, packed files and saved pose edits.
+
+Version 1.15.0 adds [artistic revision checks](godot-game-production/references/art-review.md), a [local overlay and landmark viewer](godot-game-production/scripts/anchors.html), Godot camera stations and protected regional comparisons.
 
 Version 1.14.12 adds [2D upper-body acting](godot-game-production/references/2d-humanoid-motion.md), [Godot arm controls](godot-game-production/scripts/humanoid_motion_2d.gd) and [planar gesture measurements](godot-game-production/scripts/humanoid_motion.py) for long walks.
 

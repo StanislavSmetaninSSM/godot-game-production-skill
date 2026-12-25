@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.15.0"
+  version: "1.16.0"
 ---
 
 # Godot Game Production
@@ -103,6 +103,7 @@ Within the active production, separate each requested action, affected object an
 - Read `references/visual-quality.md` when reproducing an approved target or diagnosing composition, palette, scale, material, or readability gaps. Compare the actual Godot result against the agreed fidelity criteria; recognisable style or a prototype label does not close material gaps. It provides a measured passport and controlled comparisons for both 2D and 3D.
 - For transferring 3D clips to another skeleton, mapping bones, correcting rest axes or verifying hand sockets after reimport, follow `references/3d/retarget.md`.
 - For moving while acting, directional 3D locomotion, masks or interrupted upper-body actions, use `references/3d/blending.md` for AnimationTree, synchronized contacts and single event ownership.
+- For editable Blender handoff, weighted rigs or baking procedural movement, follow `references/3d/blender-bake.md`. Capture final runtime surfaces and contacts, keep editable controls and verify a saved pose change in Blender.
 - For creating, refining or transferring 3D movement, follow `references/3d/animation.md` for timed blocking, movement studies and optional Godot clip sampling. For target-dependent 3D movement, foot planting, runtime IK or a supporting grip, also use `references/3d/runtime-ik.md`. For changing foot supports, see the optional `scripts/foot_support.gd` planner there. Honor timing-only and no-export boundaries.
 - For empty boot or glove openings, visible garment seams, clothing clipping, contact between character parts, fur against accessories, or layer order through turns, follow `references/character-contacts.md`. Preserve volume and outside order against the underlying body and adjacent parts, including rigid hardware. Check final surfaces or actual covered pixels.
 - For a walk that feels mechanical despite smooth playback, or to vary gait in 2D or 3D, use `references/natural-motion.md`. Separate same-limb timing, normalised swing paths and support from acting and follow-through. Preserve intentional regularity. Check recurring groups and footfall timing even when the starting foot switches. For persistent repetition, plan future contacts and remeasure the uninterrupted walk.

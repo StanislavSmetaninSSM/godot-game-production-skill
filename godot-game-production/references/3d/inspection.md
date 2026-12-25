@@ -2,6 +2,8 @@
 
 Use for a local 3D asset within approved scope. Keep every applicable reference, budget and approval gate. The commands below run from the installed skill directory. They do not authorize work.
 
+For colour overlays, multiple landmarks, an orbit sweep, lighting challenges and restoring protected sources, use [artistic revision checks](../art-review.md).
+
 ## Choose work before opening guides
 
 Read the full request, including exclusions after lists, in the user's language. Note the requested verb per object and any later explicit revision. “Воссоздай диораму робота с лейкой и ростком. Риг, анимация и экспорт не нужны” calls for a distinct editable robot, prop and plant. Keep their contacts and composition together. “Keep the parts separate” describes new objects. Splitting an existing imported mesh is a repair request. Excluding a robot leaves the remaining subjects. “Export the existing diorama” calls for delivery alone. Review permits observations only. If the subject is unclear resolve it first.

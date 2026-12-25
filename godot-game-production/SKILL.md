@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.14.12"
+  version: "1.15.0"
 ---
 
 # Godot Game Production
@@ -99,6 +99,7 @@ Within the active production, separate each requested action, affected object an
 - For mixed modeling, first resolve any required reference decision. Establish the host object's scale and silhouette, then add only relevant component guides. A road surface, building roof and vehicle are different subjects. Keep authored form, gameplay behavior and delivery separate.
 
 - For character creation, animation or repair, read `references/character-art.md`. Check identity, expression, silhouette and contact in final game frames. Include both views, intentional occlusions and previously reported defects.
+- For artistic regressions, identity, weak angles or poses, material response and measuring multiple landmarks, read `references/art-review.md`. Freeze the best accepted evidence and retest protected features in the target renderer.
 - Read `references/visual-quality.md` when reproducing an approved target or diagnosing composition, palette, scale, material, or readability gaps. Compare the actual Godot result against the agreed fidelity criteria; recognisable style or a prototype label does not close material gaps. It provides a measured passport and controlled comparisons for both 2D and 3D.
 - For transferring 3D clips to another skeleton, mapping bones, correcting rest axes or verifying hand sockets after reimport, follow `references/3d/retarget.md`.
 - For moving while acting, directional 3D locomotion, masks or interrupted upper-body actions, use `references/3d/blending.md` for AnimationTree, synchronized contacts and single event ownership.

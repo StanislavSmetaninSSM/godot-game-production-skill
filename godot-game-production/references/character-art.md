@@ -1,5 +1,7 @@
 # Character art in motion
 
+For protected identity cues across poses and revisions, see [artistic revision checks](art-review.md).
+
 Use for a new or revised character, missing features, inconsistent views, expressions, silhouette changes or a mismatch between pleasing art and stiff or broken movement. Work at the smallest supported gameplay scale as well as close up. Keep the existing [visual contract](visual-contract.md), [asset procedure](production-assets.md), [capture comparisons](visual-quality.md) and [motion review](motion-quality.md). This guide grants no approval or generation authority.
 
 ## Describe what must survive

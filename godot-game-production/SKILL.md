@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.17.0"
+  version: "1.17.1"
 ---
 
 # Godot Game Production
@@ -106,7 +106,7 @@ Within the active production, separate each requested action, affected object an
 - For editable Blender handoff, weighted rigs or baking procedural movement, follow `references/3d/blender-bake.md`. Capture final runtime surfaces and contacts, keep editable controls and verify a saved pose change in Blender.
 - For creating, refining or transferring 3D movement, follow `references/3d/animation.md` for timed blocking, movement studies and optional Godot clip sampling. For target-dependent 3D movement, foot planting, runtime IK or a supporting grip, also use `references/3d/runtime-ik.md`. For changing foot supports, see the optional `scripts/foot_support.gd` planner there. Honor timing-only and no-export boundaries.
 - For empty boot or glove openings, visible garment seams, clothing clipping, contact between character parts, fur against accessories, or layer order through turns, follow `references/character-contacts.md`. Preserve volume and outside order against the underlying body and adjacent parts, including rigid hardware. Check final surfaces or actual covered pixels.
-- For walking biomechanics in 2D or 3D, bent or stretching legs, weight transfer, foot roll or collapsing paws, follow `references/biomechanics.md`. Measure final joints and individual support anchors, including through handoffs.
+- For walking biomechanics in 2D or 3D, bent or stretching legs, weight transfer, foot roll, collapsing paws, detached limbs or visible joint seams, follow `references/biomechanics.md`. Measure final joints and individual support anchors, including through handoffs. Inspect both ends of each limb in the final artwork and evaluate exposed boundaries separately.
 - For a walk that feels mechanical despite smooth playback, or to vary gait in 2D or 3D, use `references/natural-motion.md`. Separate same-limb timing, normalised swing paths and support from acting and follow-through. Preserve intentional regularity. Check recurring groups and footfall timing even when the starting foot switches. For persistent repetition, plan future contacts and remeasure the uninterrupted walk.
 - For a repeating 2D upper body, read `references/2d-humanoid-motion.md`. Compare both wrist paths against the corresponding shoulder, check deliberate holds and test full-speed passages after matching foot contacts.
 - For natural humanoid motion, repetitive arm swings, head turns or carried objects during a walk, read `references/humanoid-motion.md`. Compare both hands relative to the shoulders after registering full strides on contacts. Preserve the feet and grip while checking gaze, load transfer and follow-through.

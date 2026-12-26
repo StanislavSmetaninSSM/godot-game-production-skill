@@ -2,6 +2,8 @@
 
 Use this pass for parts of the **same character** that can overlap as the pose changes. Secondary motion, IK and body motion each keep their own history. A valid chain, a working floor collider or a stable attachment says nothing about the surfaces around it. Include rigid parts that never enter a strand solver.
 
+For an apparent break between two moving parts, also run [limb junction checks](biomechanics.md#check-the-junctions-including-both-ends-of-every-limb). Check the complete rim and the rendered seam alongside the underlying attachment.
+
 ## First make a pair list
 
 For each pair record the owner, spaces, surfaces or canvas items (including tips, hardware and lining), intended relation by view, contact thickness, any permitted sewn overlap, and the observation that will fail. Distinguish:

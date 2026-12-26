@@ -81,3 +81,56 @@ def inspect_limb(rows, lengths, *, first, count):
         raise ValueError("no complete walking cycle or sustained contact")
     return dict(landings=landings, length_errors=errors, peak_angle_change=changes,
                 max_drift=drift, hold_observations=held)
+
+def inspect_shell(vertices, triangles, *, quantum):
+    """Check one indexed triangle shell for exposed edges after seam welding.
+
+    Round coordinates onto the caller's grid (in model units). This is an
+    edge and face-connectivity test only. It does not prove attachment to the
+    parent, lack of self-intersection, outward orientation or surface quality.
+    """
+    if not _number(quantum) or quantum <= 0 or not vertices or not triangles:
+        raise ValueError("expected a mesh and a positive weld grid")
+    keys = {}
+    ids = []
+    for vertex in vertices:
+        scaled = [x / quantum for x in _point(vertex, 3)]
+        if not all(map(isfinite, scaled)):
+            raise ValueError("coordinates too large for weld grid")
+        key = tuple(round(x) for x in scaled)
+        ids.append(keys.setdefault(key, len(keys)))
+    coords = list(keys)
+    edges = {}
+    neighbours = {}
+    collapsed = 0
+    for face_id, face in enumerate(triangles):
+        if (not isinstance(face, (list, tuple)) or len(face) != 3 or
+                any(type(i) is not int or i < 0 or i >= len(ids) for i in face)):
+            raise ValueError("invalid triangle indices")
+        a, b, c = (ids[i] for i in face)
+        u = [x-y for x, y in zip(coords[b], coords[a])]
+        v = [x-y for x, y in zip(coords[c], coords[a])]
+        if all(u[i]*v[i-1] == u[i-1]*v[i] for i in range(3)):
+            collapsed += 1
+            continue
+        neighbours[face_id] = set()
+        for x, y in ((a, b), (b, c), (c, a)):
+            uses = edges.setdefault((min(x, y), max(x, y)), [])
+            if uses:
+                other = uses[0][0]
+                neighbours[face_id].add(other)
+                neighbours[other].add(face_id)
+            uses.append((face_id, x < y))
+    components = 0
+    pending = set(neighbours)
+    while pending:
+        stack = [pending.pop()]
+        components += 1
+        while stack:
+            fresh = pending.intersection(neighbours[stack.pop()])
+            stack.extend(fresh)
+            pending.difference_update(fresh)
+    boundary = sum(len(e) == 1 for e in edges.values())
+    bad = sum(len(e) > 2 or (len(e) == 2 and e[0][1] == e[1][1]) for e in edges.values())
+    return dict(boundary_edges=boundary, invalid_edges=bad, collapsed=collapsed,
+                components=components, closed=components == 1 and not (collapsed or boundary or bad))

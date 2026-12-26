@@ -63,11 +63,36 @@ class Walk(unittest.TestCase):
             with self.assertRaises(ValueError):
                 inspect_limb(rows, [1, 1], first=0, count=16)
 
+    def test_surface_topology(self):
+        from biomechanics import inspect_shell
+        v = [[0.,0.,0.],[1.,0.,0.],[0.,1.,0.],[0.,0.,1.],[0.,0.,0.]]
+        f = [[0,2,1],[4,1,3],[1,2,3],[2,0,3]]
+        good = inspect_shell(v,f,quantum=1e-6)
+        self.assertEqual(good['boundary_edges'],0)
+        self.assertTrue(good['closed'])
+        self.assertEqual(inspect_shell(v,f[:-1],quantum=1e-6)['boundary_edges'],3)
+        flipped = [f[0][::-1]] + f[1:]
+        for faces in (flipped, f+[f[0]], f+[[0,1,4]]):
+            self.assertFalse(inspect_shell(v,faces,quantum=1e-6)['closed'])
+        other = [[c+3 for c in p] for p in v]
+        disconnected = inspect_shell(v+other,f+[[x+5 for x in t] for t in f],quantum=1e-6)
+        self.assertFalse(disconnected['closed'])
+        # Two disjoint shells can touch at a single welded vertex.
+        mirror = [[-c for c in p] for p in v]
+        touching = inspect_shell(v+mirror, f+[[x+5 for x in t] for t in f], quantum=1e-6)
+        self.assertEqual(touching['components'], 2)
+        self.assertFalse(touching['closed'])
+        for faces in ([], [[0,-1,2]], [[0,True,3]], [[1,2,5]], [[2]]):
+            with self.assertRaises(ValueError):
+                inspect_shell(v,faces,quantum=1e-6)
+        with self.assertRaises(ValueError):
+            inspect_shell(v,f,quantum=0.)
+
     def test_instructions(self):
         ref = SCRIPTS.parent / 'references' / 'biomechanics.md'
         self.assertTrue(ref.exists())
         self.assertIn('references/biomechanics.md', (SCRIPTS.parent / 'SKILL.md').read_text('utf8'))
-        for label in ['heel', 'carpus', 'stance', 'swing', 'forces', 'pelvis']:
+        for label in ['heel', 'carpus', 'stance', 'swing', 'forces', 'pelvis', 'inspect_shell', 'rim', 'alpha masks']:
             self.assertIn(label, ref.read_text('utf8').lower())
 
     @unittest.skipUnless(os.environ.get('GODOT_BIN'), 'set GODOT_BIN')

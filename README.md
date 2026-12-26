@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.17.0** adds [walking biomechanics](godot-game-production/references/biomechanics.md), [foot roll and three-link limb geometry](godot-game-production/scripts/biomechanics.gd) and [measured limb checks](godot-game-production/scripts/biomechanics.py) for bipeds and quadrupeds.
+**Version 1.17.1** adds [limb junction checks](godot-game-production/references/biomechanics.md#check-the-junctions-including-both-ends-of-every-limb) for exposed mesh boundaries, inserted boot cuffs and 2D sprite overlap. The Python helper reports open edges, inconsistent winding, collapsed triangles and disconnected components.
+
+Version 1.17.0 adds [walking biomechanics](godot-game-production/references/biomechanics.md), [foot roll and three-link limb geometry](godot-game-production/scripts/biomechanics.gd) and [measured limb checks](godot-game-production/scripts/biomechanics.py) for bipeds and quadrupeds.
 
 Version 1.16.0 adds [editable Blender handoff](godot-game-production/references/3d/blender-bake.md) for runtime motion, a [Blender 4.5 LTS action writer](godot-game-production/scripts/procedural_bake.py) and checks for deformation, packed files and saved pose edits.
 

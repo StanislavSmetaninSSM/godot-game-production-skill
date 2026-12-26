@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.17.4** adds a [Godot frame pacing procedure](godot-game-production/references/motion-quality.md#frame-pacing-in-godot) and a [monotonic interval analyzer](godot-game-production/scripts/frame_pacing.py). Check draw order, worst frame, percentiles and phase drift alongside unchanged animation and geometry.
+**Version 1.17.5** adds a [layered fur and blinking pass](godot-game-production/references/character-art.md#layered-fur-and-blinking) and [checks for attachment, clearance and eye closure](godot-game-production/scripts/surface_motion.py). Verify free sections during movement and both eyes in rendered close-ups.
+
+Version 1.17.4 adds a [Godot frame pacing procedure](godot-game-production/references/motion-quality.md#frame-pacing-in-godot) and a [monotonic interval analyzer](godot-game-production/scripts/frame_pacing.py). Check draw order, worst frame, percentiles and phase drift alongside unchanged animation and geometry.
 
 Version 1.17.3 adds [coat markings, paws and tail roots](godot-game-production/references/biomechanics.md#coat-markings-paws-and-tail-roots) and checks that each intended attachment forms one closed border. Inspect the animated skin, including the underside and toes, in neutral and final materials.
 

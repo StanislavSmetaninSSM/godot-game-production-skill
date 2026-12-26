@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.17.1** adds [limb junction checks](godot-game-production/references/biomechanics.md#check-the-junctions-including-both-ends-of-every-limb) for exposed mesh boundaries, inserted boot cuffs and 2D sprite overlap. The Python helper reports open edges, inconsistent winding, collapsed triangles and disconnected components.
+**Version 1.17.2** adds [continuous skin checks](godot-game-production/references/biomechanics.md#continuous-skin-for-organic-characters) for organic characters. Check the shared mesh, deformation across the flank and the moving silhouette in addition to limb attachment.
+
+Version 1.17.1 adds [limb junction checks](godot-game-production/references/biomechanics.md#check-the-junctions-including-both-ends-of-every-limb) for exposed mesh boundaries, inserted boot cuffs and 2D sprite overlap. The Python helper reports open edges, inconsistent winding, collapsed triangles and disconnected components.
 
 Version 1.17.0 adds [walking biomechanics](godot-game-production/references/biomechanics.md), [foot roll and three-link limb geometry](godot-game-production/scripts/biomechanics.gd) and [measured limb checks](godot-game-production/scripts/biomechanics.py) for bipeds and quadrupeds.
 

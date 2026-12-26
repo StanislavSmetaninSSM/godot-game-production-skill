@@ -88,11 +88,33 @@ class Walk(unittest.TestCase):
         with self.assertRaises(ValueError):
             inspect_shell(v,f,quantum=0.)
 
+    def test_shared_skin(self):
+        from biomechanics import inspect_skin
+        # A stationary torso and two moving limb regions, indexed after deformation.
+        points = [[0.,0.,0.],[1.,0.,0.],[0.,1.,0.],[0.,0.,1.],[1.,1.,0.],[1.,0.,1.]]
+        faces = [[0,1,2],[0,3,1],[1,4,2],[1,3,5],[1,5,4]]
+        body, leg = [0,1,2,3], [4,5]
+        r = inspect_skin(points,faces,body,[leg])
+        self.assertEqual(r['shared_edges'],[2])
+        self.assertTrue(r['linked'])
+        shell = [[2.,0.,0.],[3.,0.,0.],[2.,1.,0.],[2.,0.,1.]]
+        island = [[6,8,7],[6,7,9],[7,8,9],[8,6,9]]
+        extra = inspect_skin(points+shell, faces+island, body, [leg+[6,7,8,9]])
+        self.assertEqual(extra['shared_edges'], [2])
+        self.assertFalse(extra['linked'])
+        separated = points+[points[1],points[2],points[3]]
+        bad = [[0,1,2],[0,3,1],[6,4,7],[6,8,5]]
+        self.assertFalse(inspect_skin(separated,bad,body,[leg])['linked'])
+        self.assertFalse(inspect_skin(points,faces[:3],body,[leg])['linked'])
+        for invalid in [[], [[3,4]], [[9]], [[4],[4]], [[True]]]:
+            with self.assertRaises(ValueError):
+                inspect_skin(points,faces,body,invalid)
+
     def test_instructions(self):
         ref = SCRIPTS.parent / 'references' / 'biomechanics.md'
         self.assertTrue(ref.exists())
         self.assertIn('references/biomechanics.md', (SCRIPTS.parent / 'SKILL.md').read_text('utf8'))
-        for label in ['heel', 'carpus', 'stance', 'swing', 'forces', 'pelvis', 'inspect_shell', 'rim', 'alpha masks']:
+        for label in ['heel', 'carpus', 'stance', 'swing', 'forces', 'pelvis', 'inspect_shell', 'rim', 'alpha masks', 'inspect_skin', 'flank']:
             self.assertIn(label, ref.read_text('utf8').lower())
 
     @unittest.skipUnless(os.environ.get('GODOT_BIN'), 'set GODOT_BIN')

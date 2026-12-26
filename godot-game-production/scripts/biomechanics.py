@@ -134,3 +134,59 @@ def inspect_shell(vertices, triangles, *, quantum):
     bad = sum(len(e) > 2 or (len(e) == 2 and e[0][1] == e[1][1]) for e in edges.values())
     return dict(boundary_edges=boundary, invalid_edges=bad, collapsed=collapsed,
                 components=components, closed=components == 1 and not (collapsed or boundary or bad))
+
+def inspect_skin(vertices, triangles, trunk, limbs):
+    """Check that labeled regions of one indexed surface share edges.
+
+    Supply the torso vertices including each socket rim. Each nonempty
+    limb region contains the remaining vertices on its side of that rim.
+    Regions must be disjoint. No coordinate welding is performed. Exclude
+    unrelated geometry. Use inspect_shell separately for closedness.
+    """
+    if not vertices or not triangles or not limbs:
+        raise ValueError("missing mesh or limb regions")
+    for p in vertices:
+        _point(p, 3)
+    labels = {}
+    for region, group in enumerate([trunk, *limbs]):
+        if not group:
+            raise ValueError("empty region")
+        for v in group:
+            if type(v) is not int or v in labels or not 0 <= v < len(vertices):
+                raise ValueError("overlap or invalid region vertex")
+            labels[v] = region
+    owners = {}
+    covered = set()
+    neighbours = []
+    for index, face in enumerate(triangles):
+        if (not isinstance(face, (list, tuple)) or len(face) != 3 or
+                any(type(v) is not int or not 0 <= v < len(vertices) for v in face)):
+            raise ValueError("invalid triangle")
+        a, b, c = face
+        if len({a, b, c}) != 3:
+            raise ValueError("repeated vertex")
+        covered.update(face)
+        neighbours.append(set())
+        for u, v in ((a, b), (b, c), (c, a)):
+            uses = owners.setdefault((min(u, v), max(u, v)), [])
+            if uses:
+                neighbours[uses[0]].add(index)
+                neighbours[index].add(uses[0])
+            uses.append(index)
+    seen = {0}
+    stack = [0]
+    while stack:
+        new = neighbours[stack.pop()] - seen
+        seen.update(new)
+        stack.extend(new)
+    counts = [0] * len(limbs)
+    for (a, b), faces in owners.items():
+        if len(faces) != 2 or labels.get(a) != 0 or labels.get(b) != 0:
+            continue
+        sides = [next(labels.get(v, -1) for v in triangles[i] if v not in (a, b))
+                 for i in faces]
+        if min(sides) == 0 and max(sides) > 0:
+            counts[max(sides)-1] += 1
+    linked = (len(seen) == len(triangles) and covered == set(labels)
+              and all(len(v) <= 2 for v in owners.values()) and all(counts))
+    return dict(linked=linked, shared_edges=counts)

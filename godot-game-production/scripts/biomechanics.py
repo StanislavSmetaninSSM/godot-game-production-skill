@@ -1,0 +1,83 @@
+"""Measure a visible limb in its support frame. No force or health estimates."""
+from math import acos, degrees, dist, fsum, isfinite
+from numbers import Real
+
+
+def _number(value):
+    return isinstance(value, Real) and not isinstance(value, bool) and isfinite(value)
+
+
+def _point(coords, dimension):
+    if not isinstance(coords, (list, tuple)) or len(coords) != dimension:
+        raise ValueError("wrong coordinate dimension")
+    if not all(_number(v) for v in coords):
+        raise ValueError("nonfinite coordinate")
+    return tuple(coords)
+
+
+def _flex(a, b, c):
+    ab, bc = dist(a, b), dist(b, c)
+    cosine = fsum((x-y)/ab * ((y-z)/bc) for x, y, z in zip(a, b, c))
+    return degrees(acos(min(1., max(-1., cosine))))
+
+
+def inspect_limb(rows, lengths, *, first, count):
+    """Measure one continuous walking limb, one sample per integer tick.
+
+    Each row supplies tick, ordered joints and currently planted anchors.
+    Use stable names for the same physical landmarks, including both endpoints
+    on flat support. All points share 2D or 3D axes, scale and support space.
+    Lengths are declared rest spans, not averages fitted to the take.
+    Returns observed landing ticks, absolute span errors and drift in scene
+    units, plus adjacent-frame changes in unsigned flexion in degrees.
+    Check anatomical bend direction separately with a rig-specific pole.
+    """
+    if type(first) is not int or type(count) is not int or count < 2 or len(rows) != count:
+        raise ValueError("incomplete interval")
+    if len(lengths) < 2 or not all(_number(v) and v > 0 for v in lengths):
+        raise ValueError("need positive reference lengths")
+    anchors = {}
+    errors = [0.] * len(lengths)
+    changes = [0.] * (len(lengths)-1)
+    previous = None
+    dimension = None
+    drift = 0.
+    landings = []
+    held = 0
+    for tick, row in enumerate(rows, first):
+        if not isinstance(row, dict) or type(row.get('tick')) is not int or row['tick'] != tick:
+            raise ValueError("missing or duplicate tick")
+        raw, fixed = row.get('joints'), row.get('anchors')
+        if not isinstance(raw, (list, tuple)) or len(raw) != len(lengths)+1:
+            raise ValueError("incomplete chain")
+        if dimension is None:
+            if not isinstance(raw[0], (list, tuple)) or len(raw[0]) not in (2, 3):
+                raise ValueError("need 2D or 3D points")
+            dimension = len(raw[0])
+        chain = [_point(p, dimension) for p in raw]
+        for i, baseline in enumerate(lengths):
+            span = dist(chain[i], chain[i+1])
+            if not isfinite(span) or span <= 0:
+                raise ValueError("collapsed or invalid segment")
+            errors[i] = max(errors[i], abs(span-baseline))
+        angles = [_flex(*chain[i:i+3]) for i in range(len(changes))]
+        if previous is not None:
+            changes = [max(high, abs(a-b)) for high, a, b in zip(changes, angles, previous)]
+        previous = angles
+        if not isinstance(fixed, dict) or any(not isinstance(k, str) or not k for k in fixed):
+            raise ValueError("missing or invalid contact map")
+        if fixed and not anchors and tick > first:
+            landings.append(tick)
+        continuing = {}
+        for key, point in fixed.items():
+            current = _point(point, dimension)
+            start = anchors.get(key, current)
+            if key in anchors:
+                held += 1
+                drift = max(drift, dist(current, start))
+            continuing[key] = start
+        anchors = continuing
+    if len(landings) < 2 or not held:
+        raise ValueError("no complete walking cycle or sustained contact")
+    return dict(landings=landings, length_errors=errors, peak_angle_change=changes,
+                max_drift=drift, hold_observations=held)

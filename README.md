@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.16.0** adds [editable Blender handoff](godot-game-production/references/3d/blender-bake.md) for runtime motion, a [Blender 4.5 LTS action writer](godot-game-production/scripts/procedural_bake.py) and checks for deformation, packed files and saved pose edits.
+**Version 1.17.0** adds [walking biomechanics](godot-game-production/references/biomechanics.md), [foot roll and three-link limb geometry](godot-game-production/scripts/biomechanics.gd) and [measured limb checks](godot-game-production/scripts/biomechanics.py) for bipeds and quadrupeds.
+
+Version 1.16.0 adds [editable Blender handoff](godot-game-production/references/3d/blender-bake.md) for runtime motion, a [Blender 4.5 LTS action writer](godot-game-production/scripts/procedural_bake.py) and checks for deformation, packed files and saved pose edits.
 
 Version 1.15.0 adds [artistic revision checks](godot-game-production/references/art-review.md), a [local overlay and landmark viewer](godot-game-production/scripts/anchors.html), Godot camera stations and protected regional comparisons.
 

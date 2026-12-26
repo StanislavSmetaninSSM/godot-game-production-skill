@@ -110,11 +110,19 @@ class Walk(unittest.TestCase):
             with self.assertRaises(ValueError):
                 inspect_skin(points,faces,body,invalid)
 
+    def test_attachment_border(self):
+        from biomechanics import closed_border
+        triangle = [(3,1), (2,3), (2,1)]
+        self.assertTrue(closed_border(triangle))
+        for edges in ([], triangle[:-1], triangle+[(1,3)], triangle+[(2,4)],
+                      triangle+[(4,5),(5,6),(6,4)], [(1,1)], [(True,1)]):
+            self.assertFalse(closed_border(edges), edges)
+
     def test_instructions(self):
         ref = SCRIPTS.parent / 'references' / 'biomechanics.md'
         self.assertTrue(ref.exists())
         self.assertIn('references/biomechanics.md', (SCRIPTS.parent / 'SKILL.md').read_text('utf8'))
-        for label in ['heel', 'carpus', 'stance', 'swing', 'forces', 'pelvis', 'inspect_shell', 'rim', 'alpha masks', 'inspect_skin', 'flank']:
+        for label in ['heel', 'carpus', 'stance', 'swing', 'forces', 'pelvis', 'inspect_shell', 'rim', 'alpha masks', 'inspect_skin', 'flank', 'closed_border', 'tail roots']:
             self.assertIn(label, ref.read_text('utf8').lower())
 
     @unittest.skipUnless(os.environ.get('GODOT_BIN'), 'set GODOT_BIN')

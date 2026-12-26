@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.17.2** adds [continuous skin checks](godot-game-production/references/biomechanics.md#continuous-skin-for-organic-characters) for organic characters. Check the shared mesh, deformation across the flank and the moving silhouette in addition to limb attachment.
+**Version 1.17.3** adds [coat markings, paws and tail roots](godot-game-production/references/biomechanics.md#coat-markings-paws-and-tail-roots) and checks that each intended attachment forms one closed border. Inspect the animated skin, including the underside and toes, in neutral and final materials.
+
+Version 1.17.2 adds [continuous skin checks](godot-game-production/references/biomechanics.md#continuous-skin-for-organic-characters) for organic characters. Check the shared mesh, deformation across the flank and the moving silhouette in addition to limb attachment.
 
 Version 1.17.1 adds [limb junction checks](godot-game-production/references/biomechanics.md#check-the-junctions-including-both-ends-of-every-limb) for exposed mesh boundaries, inserted boot cuffs and 2D sprite overlap. The Python helper reports open edges, inconsistent winding, collapsed triangles and disconnected components.
 

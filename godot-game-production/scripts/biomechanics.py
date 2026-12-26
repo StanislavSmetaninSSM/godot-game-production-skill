@@ -190,3 +190,32 @@ def inspect_skin(vertices, triangles, trunk, limbs):
     linked = (len(seen) == len(triangles) and covered == set(labels)
               and all(len(v) <= 2 for v in owners.values()) and all(counts))
     return dict(linked=linked, shared_edges=counts)
+
+
+def closed_border(edges):
+    """Return whether the supplied undirected index pairs form one simple loop.
+
+    Pass each shared edge once at a single attachment. Check seam membership,
+    length, geometric folds and the two incident faces separately.
+    """
+    adjacent = {}
+    for pair in edges:
+        if not isinstance(pair, (tuple, list)) or len(pair) != 2:
+            return False
+        a, b = pair
+        if type(a) is not int or type(b) is not int or min(a, b) < 0 or a == b:
+            return False
+        if b in adjacent.setdefault(a, set()):
+            return False
+        adjacent[a].add(b)
+        adjacent.setdefault(b, set()).add(a)
+    if not adjacent or any(len(indices) != 2 for indices in adjacent.values()):
+        return False
+    pending = [next(iter(adjacent))]
+    seen = set()
+    while pending:
+        vertex = pending.pop()
+        if vertex not in seen:
+            seen.add(vertex)
+            pending.extend(adjacent[vertex] - seen)
+    return len(seen) == len(adjacent)

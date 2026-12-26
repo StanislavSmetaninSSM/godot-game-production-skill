@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.17.3** adds [coat markings, paws and tail roots](godot-game-production/references/biomechanics.md#coat-markings-paws-and-tail-roots) and checks that each intended attachment forms one closed border. Inspect the animated skin, including the underside and toes, in neutral and final materials.
+**Version 1.17.4** adds a [Godot frame pacing procedure](godot-game-production/references/motion-quality.md#frame-pacing-in-godot) and a [monotonic interval analyzer](godot-game-production/scripts/frame_pacing.py). Check draw order, worst frame, percentiles and phase drift alongside unchanged animation and geometry.
+
+Version 1.17.3 adds [coat markings, paws and tail roots](godot-game-production/references/biomechanics.md#coat-markings-paws-and-tail-roots) and checks that each intended attachment forms one closed border. Inspect the animated skin, including the underside and toes, in neutral and final materials.
 
 Version 1.17.2 adds [continuous skin checks](godot-game-production/references/biomechanics.md#continuous-skin-for-organic-characters) for organic characters. Check the shared mesh, deformation across the flank and the moving silhouette in addition to limb attachment.
 

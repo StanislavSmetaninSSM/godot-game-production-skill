@@ -125,3 +125,24 @@ only target-build captures can establish the game's behavior. Submit findings
 in the measured review format from `visual-quality.md`.
 
 For an animated character, inspect [character art in motion](character-art.md) alongside telemetry. Sample what remains visible through turns, expressions, overlapping effects and contact.
+
+## Frame pacing in Godot
+
+Use this when movement hitches even though the average approaches the refresh target. First compare the simulated motion and the spacing of actual draws. Keep the original scene path, camera, renderer, resolution, MSAA, lighting, pose order, action lengths, contacts and materials. Make a baseline and a separate candidate. Agree on a percentile, a worst interval and a maximum drift from the schedule before tuning. State the duration, warm-up, device and measurement boundary. A cap is only a request.
+
+### Measure before optimizing
+
+1. Record a monotonic microsecond timestamp and the **displayed** pose ID in the same order at `RenderingServer.frame_post_draw`. A physics callback, an animation index before drawing, smoothed delta, MP4 metadata or a fixed-FPS run cannot establish real-time pacing. Preserve every observation including stalls. If using a different rendering thread, verify which image the callback describes. A viewport event alone cannot prove monitor scan-out or input latency.
+2. Compare against a second observer in the normal launch. Keep the same scene and rendering options. Run one performance test at a time. Use preallocated memory when possible, then write logs after the last measurement. Profile solver, geometry generation, upload, scheduling, rendering and capture separately. Move screenshots, GPU readback and expensive checks to an independent content run. Identify submitted CPU geometry and actual mesh readback separately and verify their correspondence.
+3. For a continuous, one-pose-per-frame 60 Hz take, use [frame_pacing.py](../scripts/frame_pacing.py). Input is UTF-8 JSON with `mode` equal to `play` or `live` and a `draws` array. Each row starts with `[monotonic_microseconds, zero_based_pose_id]`. Do not renumber frames or discard repeated observations. Keep recorded skips and a fixed-rate override in the log if present. The caller must verify the original launch flags and timing source. An edited label cannot certify a real-time run.
+
+   `python scripts/frame_pacing.py walk.json --count 5400 --fps 60`
+
+   The Ember fixture uses 120 pre-roll ticks followed by 5,400 poses (5,399 intervals). Its example gate requires a mean within 0.01 Hz, nearest-rank p99 of absolute interval errors at most 1 ms, and both worst absolute interval error and accumulated phase error at most a quarter period. Phase is measured against the first display and the intended cadence. Check early intervals too. Exit 0 means that example budget passed, 1 reports a timing miss, and 2 rejects incomplete or unsuitable data. Other targets need their own explicit budget and pose policy, especially intentional holds, interactive games and variable refresh displays.
+
+### Fix the measured source
+
+- Keep scene access, physics queries, final submission and display on the main thread. For expensive mesh work, pass independent numerical snapshots to bounded worker jobs. Give each outstanding job a private deformation buffer. Consume by pose ID, retain the matching camera, face, attachments and environment, and join all jobs on exit. Avoid feeding restored display matrices back to the solver. Verify a cold start, the last pose and stopping early.
+- A predetermined non-interactive walk through static obstacles can prepare several poses ahead. Do not predict player decisions or future dynamic collisions using that shortcut. Account for memory and input latency. Interactive controls require an appropriate latency budget, invalidation on state changes and checks for stale transforms.
+- A fixed-rate presentation may use deadlines relative to one monotonic origin to avoid compounding late sleeps. Keep time-critical waiting out of the physics solver. Measure time left after expensive work, clock overshoot and the cost between release and actual draw completion. Bound any active wait, report CPU cost, and support the chosen renderer. Never delay a timestamp after presentation to manufacture stable results. If the device misses budget, report the failure and retained worst frames.
+- Verify content separately against an unchanged reference. Compare topology, final positions, normals, UVs, transforms and sample pixels, including fast motion and contacts. Then repeat the full uninterrupted real-time take with all quality settings intact. Use a timing plot and original logs to show cadence. A smoothly encoded film illustrates the art only.

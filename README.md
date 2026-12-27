@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.17.5** adds a [layered fur and blinking pass](godot-game-production/references/character-art.md#layered-fur-and-blinking) and [checks for attachment, clearance and eye closure](godot-game-production/scripts/surface_motion.py). Verify free sections during movement and both eyes in rendered close-ups.
+**Version 1.17.6** adds [facial geometry and expression review](godot-game-production/references/face-quality.md) and [checks for silhouette leaks, blink transitions and facial movement](godot-game-production/scripts/face_quality.py). Measure each eye separately and check how the expression reads as the head turns.
+
+Version 1.17.5 adds a [layered fur and blinking pass](godot-game-production/references/character-art.md#layered-fur-and-blinking) and [checks for attachment, clearance and eye closure](godot-game-production/scripts/surface_motion.py). Verify free sections during movement and both eyes in rendered close-ups.
 
 Version 1.17.4 adds a [Godot frame pacing procedure](godot-game-production/references/motion-quality.md#frame-pacing-in-godot) and a [monotonic interval analyzer](godot-game-production/scripts/frame_pacing.py). Check draw order, worst frame, percentiles and phase drift alongside unchanged animation and geometry.
 

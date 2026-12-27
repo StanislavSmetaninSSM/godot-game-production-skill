@@ -6,6 +6,8 @@ Use within approved 2D production. Preserve the art technique, scale, pivots, co
 
 ## Build a readable puppet
 
+After replacing a limb drawing or adding a joint, [compare both arms](arm-gestures.md#check-the-pair-before-accepting-either-arm) in neutral light and in the final shot. Check the resting hand even when it never touches the target.
+
 1. Mark shoulder, elbow, wrist, grip, hip, knee, ankle, heel, toe and sole edges. Separate near and far limbs. Paint overlap beneath the neighboring piece. Place the torso between arms, split props in front of and behind fingers, and check shield, hair and cloak against the moving hand. Use rigid child sprites or limb-local art for plates and boots.
 2. For continuous skin, use Polygon2D with UVs, a Skeleton2D path and matching bone paths. Add vertices around flexion lines, triangulate to avoid crossing the crease and normalize weights per vertex. Start rigid away from the joint, blend across a short band and inspect texture stretch, holes and flipped triangles at maximum bend and straightening. Rebind after changing rest geometry. Verify the deformed outline in the rendered scene even if bone distances pass.
 3. Use a common Node2D for facing, then Skeleton2D, then upper Bone2D → lower Bone2D → terminal Bone2D or marker. Mirror once on the common parent. Store a neutral rest transform on each bone before animating. For the optional helper, call `set_autocalculate_length_and_angle(false)`, `set_bone_angle(0)`, `set_length(pixels)` and place the next pivot at `Vector2(pixels, 0)`. Keep both links at unit scale without skew. Put artwork offsets on children. Put the sole marker below the ankle and the grip at the fingers. For other axes, convert the pose or use only the geometric solver.

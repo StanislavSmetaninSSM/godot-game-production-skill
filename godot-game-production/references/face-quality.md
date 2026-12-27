@@ -1,5 +1,7 @@
 # Facial geometry and expression
 
+For spoken lines and cutoffs, combine these contour checks with [speech animation](speech-animation.md).
+
 Use alongside [character art](character-art.md) when building or repairing a face. Keep a neutral view and the strongest approved expression at game scale. Mark what the audience should notice, where each feature attaches, which lines must join and when the far side should disappear. Preserve characteristic asymmetry, eye spacing, muzzle volume and resting expression.
 
 ## Choose the support for each feature

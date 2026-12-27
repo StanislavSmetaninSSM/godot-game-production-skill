@@ -1,6 +1,12 @@
 # Godot Game Production
 
-**Version 1.20.3** adds [screen placement for standalone 60 Hz demonstrations](godot-game-production/references/motion-quality.md#choose-a-screen-before-measuring). The optional [Godot helper](godot-game-production/scripts/window_placement.gd) fits the decorated window to a display's work area. The guide separates coverage, focus and timing checks.
+**Version 1.21.2** extends [arm review](godot-game-production/references/arm-gestures.md#check-the-pair-before-accepting-either-arm) to both sides. Compare the two sleeves in a common pose, then inspect both hands and their independent motion in the final shot.
+
+Version 1.21.1 adds [whole-body reach checks](godot-game-production/references/arm-gestures.md#check-the-body-behind-the-arm). Compare pelvis, chest, shoulders and gaze with oblique reference poses. Test whether a frozen torso slips through the hand checks.
+
+**Version 1.21.0** adds [speech animation](godot-game-production/references/speech-animation.md) and a [Godot sampler](godot-game-production/scripts/speech_track.gd) for timed mouth poses, Russian speech cues, interrupted lines and independent expression. Use [voice direction](godot-game-production/references/voice-direction.md) to check acting and complete words separately from lip timing. The [arm gesture guide](godot-game-production/references/arm-gestures.md) and [joint checker](godot-game-production/scripts/gesture_quality.py) cover elbow and wrist motion, palm direction and target alignment.
+
+Version 1.20.3 adds [screen placement for standalone 60 Hz demonstrations](godot-game-production/references/motion-quality.md#choose-a-screen-before-measuring). The optional [Godot helper](godot-game-production/scripts/window_placement.gd) fits the decorated window to a display's work area. The guide separates coverage, focus and timing checks.
 
 Version 1.20.2 adds [a mouth continuity check](godot-game-production/references/face-quality.md#opening-and-closing-the-mouth). The [Python diagnostic](godot-game-production/scripts/face_quality.py) locates missing, split or clipped contours in registered animation frames. The guide covers curved muzzles, closure and flicker.
 

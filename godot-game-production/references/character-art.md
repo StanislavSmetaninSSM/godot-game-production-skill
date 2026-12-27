@@ -81,3 +81,5 @@ Use this pass when a coat reads as a hard plate, loose locks disappear with a st
 ## 3D tail silhouette
 
 For a split, lumpy or horned tail silhouette in 3D, isolate any added locks and inspect the [entire moving brush](3d/walk-surfaces.md) from the rear, above and in profile. Preserve intentionally separate locks and verify their attachment through peak bends.
+
+For an offered palm, reach, catch or wave, check the [whole pose](arm-gestures.md#check-the-body-behind-the-arm) at game scale. Hide the arm to read the stance. Compare the projected shoulders, neckline, seam and belt with an oblique reference. Then check both hands, including the wrist under the sleeve.

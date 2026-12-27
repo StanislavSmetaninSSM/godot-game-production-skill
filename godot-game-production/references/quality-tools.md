@@ -32,6 +32,10 @@ coarse palette agreement and low error cannot establish design or motion quality
 Exit 0 means diagnostic files were created; status is always DIAGNOSTIC_ONLY.
 Exit 3 means invalid input/dependency/output. Existing output is preserved.
 
+## Smooth 2D loops
+
+[Godot 4.7 pose baking and cadence checks](2d-smooth-motion.md) cover dedicated transparent viewports and uniform AnimatedSprite2D loops. Measure the final scene separately.
+
 ## Motion capture contract
 
 The motion checker uses Python's standard library. Export a JSON object with:

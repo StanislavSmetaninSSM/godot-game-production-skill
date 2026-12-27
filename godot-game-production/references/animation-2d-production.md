@@ -7,6 +7,8 @@ Keep the mechanic dependency in `mechanic-playtests.md` and consuming-build
 judgment in `motion-quality.md`. The eight-drawing walk below is one worked
 example, not a quality certificate or a universal minimum for every technique.
 
+For a smooth platformer or requested 60 Hz animation, use [smooth 2D motion](2d-smooth-motion.md) to set the actual pose budget first. The lower-rate walk below illustrates timing and registration. It does not fulfill a continuous 60-pose request. Preserve the approved source method.
+
 ## Plan the motion before the pictures
 
 Keep one compact action table in the active feature's existing art/playtest notes:

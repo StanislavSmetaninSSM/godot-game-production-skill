@@ -87,3 +87,5 @@ required evidence of the integrated build. A working texture cannot replace an
 approved reference, runtime capture, independent review, or gameplay/release
 proof. If the asset requires a visual decision outside the approved direction,
 return to the reference approval procedure before implementing that change.
+
+For a character or its parts, retain the reference and runtime texture mapping and check [character art in motion](character-art.md) after integration.

@@ -1,5 +1,7 @@
 # Handoff from the saved source to Godot
 
+For scoped captures and a quantitative comparison of actual materials after reimport, use [inspection](inspection.md). Check saved identities before transfer and verify the receiving bytes before import.
+
 ## Prepare a delivery copy
 
 Preserve the editable master, textures and earlier delivery. Produce a dedicated scene containing the meshes, rig, sockets, actions and dependencies meant to ship. Exclude helpers by explicit selection. Check origins, forward/up conventions, units, parent transforms and rest pose on a known dimension. Inspect evaluated modifiers and instances, normals, triangulation, tangent space, UVs, shape keys, material slots and authored clips. Bake unsupported controls into a copy. Reopen the copy before exporting.

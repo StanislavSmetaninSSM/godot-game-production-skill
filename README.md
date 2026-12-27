@@ -1,6 +1,86 @@
 # Godot Game Production
 
-**Version 1.2.0** adds [local Godot checks](godot-game-production/references/godot-checks.md) for resource moves and physics scenarios. It also adds [PNG and GLB diagnostics](godot-game-production/references/quality-tools.md), [atlas baking](godot-game-production/references/3d/surfaces.md) and [tracked and mixed vehicles](godot-game-production/references/3d/vehicles.md) to [local 3D production](godot-game-production/references/3d/production.md).
+**Version 1.20.2** adds [a mouth continuity check](godot-game-production/references/face-quality.md#opening-and-closing-the-mouth). The [Python diagnostic](godot-game-production/scripts/face_quality.py) locates missing, split or clipped contours in registered animation frames. The guide covers curved muzzles, closure and flicker.
+
+Version 1.20.1 extends [facial animation checks](godot-game-production/references/face-quality.md) through mouth opening and closure. Check for a second smile, a broken nose-to-lip join and early exposure of teeth or tongue in the engine.
+
+Version 1.20.0 adds [3D melee animation and first contact](godot-game-production/references/3d/combat-animation.md). Inspect the elbow silhouette, support and speed into a blow with [strike_motion.py](godot-game-production/scripts/strike_motion.py). The optional [Godot sweep](godot-game-production/scripts/strike_contact.gd) finds first entry between moving weapon and target sites and suppresses repeated hits during a held contact.
+
+Version 1.19.0 adds [3D grip, cloak and suspension checks](godot-game-production/references/3d/equipment.md). [Equipment diagnostics](godot-game-production/scripts/equipment.py) locate a bent wrist, reversed fingers, slipping handle, incorrect blade or edge direction, hidden trim, flipped folds and detached fittings in measured tracks.
+
+Version 1.18.1 expands [concept-to-view generation](godot-game-production/references/3d/reference-views.md) and adds [3D paw and tail inspection](godot-game-production/references/3d/walk-surfaces.md). [Surface checks](godot-game-production/scripts/walk_surfaces.py) locate close approaches during swing, stretched edges and local folds. Verify action bindings after reopening Blender and the time base after Godot import.
+
+Version 1.18.0 adds [3D reference production](godot-game-production/references/3d/reference-views.md). Separate the concept from the modeling views, compare registered landmarks with [reference_views.py](godot-game-production/scripts/reference_views.py), resolve contradictions, then test the blockout and the moving model from matched and independent angles.
+
+Version 1.17.7 adds [standalone Windows pacing checks](godot-game-production/references/motion-quality.md#standalone-windows-presentation). Collect real window samples with [window_probe.py](godot-game-production/scripts/window_probe.py) and pair them with Godot draw records using [window_pacing.py](godot-game-production/scripts/window_pacing.py). A complete pose sequence and a passing timing budget are both required.
+
+Version 1.17.6 adds [facial geometry and expression review](godot-game-production/references/face-quality.md) and [checks for silhouette leaks, blink transitions and facial movement](godot-game-production/scripts/face_quality.py). Measure each eye separately and check how the expression reads as the head turns.
+
+Version 1.17.5 adds a [layered fur and blinking pass](godot-game-production/references/character-art.md#layered-fur-and-blinking) and [checks for attachment, clearance and eye closure](godot-game-production/scripts/surface_motion.py). Verify free sections during movement and both eyes in rendered close-ups.
+
+Version 1.17.4 adds a [Godot frame pacing procedure](godot-game-production/references/motion-quality.md#frame-pacing-in-godot) and a [monotonic interval analyzer](godot-game-production/scripts/frame_pacing.py). Check draw order, worst frame, percentiles and phase drift alongside unchanged animation and geometry.
+
+Version 1.17.3 adds [coat markings, paws and tail roots](godot-game-production/references/biomechanics.md#coat-markings-paws-and-tail-roots) and checks that each intended attachment forms one closed border. Inspect the animated skin, including the underside and toes, in neutral and final materials.
+
+Version 1.17.2 adds [continuous skin checks](godot-game-production/references/biomechanics.md#continuous-skin-for-organic-characters) for organic characters. Check the shared mesh, deformation across the flank and the moving silhouette in addition to limb attachment.
+
+Version 1.17.1 adds [limb junction checks](godot-game-production/references/biomechanics.md#check-the-junctions-including-both-ends-of-every-limb) for exposed mesh boundaries, inserted boot cuffs and 2D sprite overlap. The Python helper reports open edges, inconsistent winding, collapsed triangles and disconnected components.
+
+Version 1.17.0 adds [walking biomechanics](godot-game-production/references/biomechanics.md), [foot roll and three-link limb geometry](godot-game-production/scripts/biomechanics.gd) and [measured limb checks](godot-game-production/scripts/biomechanics.py) for bipeds and quadrupeds.
+
+Version 1.16.0 adds [editable Blender handoff](godot-game-production/references/3d/blender-bake.md) for runtime motion, a [Blender 4.5 LTS action writer](godot-game-production/scripts/procedural_bake.py) and checks for deformation, packed files and saved pose edits.
+
+Version 1.15.0 adds [artistic revision checks](godot-game-production/references/art-review.md), a [local overlay and landmark viewer](godot-game-production/scripts/anchors.html), Godot camera stations and protected regional comparisons.
+
+Version 1.14.12 adds [2D upper-body acting](godot-game-production/references/2d-humanoid-motion.md), [Godot arm controls](godot-game-production/scripts/humanoid_motion_2d.gd) and [planar gesture measurements](godot-game-production/scripts/humanoid_motion.py) for long walks.
+
+Version 1.14.11 adds [humanoid movement](godot-game-production/references/humanoid-motion.md), [Godot controls for a loaded walk](godot-game-production/scripts/humanoid_motion.gd) and [phase-aligned gesture checks](godot-game-production/scripts/humanoid_motion.py).
+
+Version 1.14.10 adds [long-distance quadruped timing](godot-game-production/references/quadruped-walk.md) and [footfall planning and repeat checks](godot-game-production/scripts/gait_variation.py).
+
+Version 1.14.9 adds [planning and verifying footfall timing](godot-game-production/references/natural-motion.md) and [an offline step planner and checks for either starting foot](godot-game-production/scripts/walk_rhythm.py).
+
+Version 1.14.8 adds [long-walk recurrence checks](godot-game-production/references/natural-motion.md) and [layered clothing openings](godot-game-production/references/character-contacts.md).
+
+Version 1.14.7 adds [natural movement in 2D and 3D](godot-game-production/references/natural-motion.md) and [biped timing and foot-path checks](godot-game-production/scripts/walk_rhythm.py).
+
+Version 1.14.6 adds [four-beat cadence changes and matched footfall review](godot-game-production/references/quadruped-walk.md) with [rhythm checks](godot-game-production/scripts/gait_variation.py).
+
+Version 1.14.5 adds [within-stride motion, travelling bends and turn inspection](godot-game-production/references/quadruped-walk.md) with [swing, wave and surface checks](godot-game-production/scripts/gait_variation.py).
+
+Version 1.14.4 adds [quadruped walking and tail follow-through](godot-game-production/references/quadruped-walk.md) with [stride and delay checks](godot-game-production/scripts/gait_variation.py).
+
+Version 1.14.3 adds [2D turn and hair checks](godot-game-production/references/2d-turns-and-hair.md) and [ordered drawing and attachment tests](godot-game-production/scripts/turn_2d.py).
+
+Version 1.14.2 adds [2D body motion](godot-game-production/references/2d-body-motion.md) with isolated acting checks and [pose group measurements](godot-game-production/scripts/body_2d.py).
+
+Version 1.14.1 corrects [outside-layer checks](godot-game-production/references/character-contacts.md) with bounded rigid placement, body containment checks and [gait timing](godot-game-production/references/motion-quality.md).
+
+Version 1.14.0 added [character contacts and garment occlusion](godot-game-production/references/character-contacts.md) with a [Godot contact helper](godot-game-production/scripts/character_contact.gd), triangle clearance checks and controls for visible and covered accessories.
+
+Version 1.13.0 added [2D and 3D secondary motion](godot-game-production/references/secondary-motion.md) and a [Godot strand helper](godot-game-production/scripts/secondary_chain.gd) for delayed response, wind, constrained shaping and settling checks.
+
+Version 1.12.0 added [moving foot supports](godot-game-production/references/3d/runtime-ik.md#plan-a-step-across-moving-surfaces) and an optional [Godot 4.7 foot planner](godot-game-production/scripts/foot_support.gd) for landing forecasts, local anchors, footprint checks and immediate release on lost collision.
+
+Version 1.11.0 added [3D clip transfer](godot-game-production/references/3d/retarget.md) and an optional [Godot skeleton baker](godot-game-production/scripts/retarget.gd) for matching chains, calibrated rest axes, scaled root offsets and equipment checks after reimport.
+
+**Version 1.10.0** adds [3D animation blending](godot-game-production/references/3d/blending.md) and an optional [upper-body filter and action timer](godot-game-production/scripts/upper_layer.gd) for Godot. It covers directional locomotion, contact checks and interruption while moving.
+
+**Version 1.9.0** adds [character art in motion](godot-game-production/references/character-art.md) and [rendered detail checks](godot-game-production/scripts/art_check.py) for view-specific visibility, expressions, silhouette and interaction review.
+
+**Version 1.8.0** adds [interrupted 2D locomotion at 60 Hz](godot-game-production/references/2d-transitions.md), a [persistent pose driver](godot-game-production/scripts/transition_2d.gd) and [input, joint and post-draw checks](godot-game-production/scripts/transition_check.py). The controller owns movement and accepted events.
+
+**Version 1.7.0** adds [2D rigs and moving contacts](godot-game-production/references/2d-rigging.md) and a [two-link solver and contact anchor](godot-game-production/scripts/limb_2d.gd) for Godot 4.7. Verify the final skeleton and its interaction with actual colliders in both directions.
+
+**Version 1.6.0** adds [smooth 2D motion at 60 Hz](godot-game-production/references/2d-smooth-motion.md) and [Godot 4.7 pose baking and cadence checks](godot-game-production/scripts/motion_2d.gd). A continuous cycle can be checked for missing poses, holds and timing. Inspect body motion and measure real-time playback separately. Preserve approved limited art and source techniques.
+
+Version 1.5.0 added [runtime IK in motion](godot-game-production/references/3d/runtime-ik.md) and a [Godot 4.7 two-bone helper](godot-game-production/scripts/runtime_ik.gd). It covers stairs and slopes, four independent feet, a moving two-hand grip, lost support and measurement after skeletal modifiers. The skill stays local. Example art, projects and recordings are separate.
+
+Version 1.4.0 added [practical 3D animation authoring](godot-game-production/references/3d/animation.md) and an optional [Godot clip sampler](godot-game-production/scripts/sample_animation.gd). The exercises cover support, arcs, secondary motion, loop closure and transferred channels. The sampler runs in a trusted disposable project with a freshly imported GLB.
+
+Version 1.3.0 added [phased 3D guidance, offline landmark measurement, named Blender captures and material comparisons](godot-game-production/references/3d/inspection.md). Optional [Godot import diagnostics](godot-game-production/references/godot-checks.md#optional-editor-import) keep their own deadline and logs. New helpers operate locally. The grid opens in a browser with the adjacent JavaScript file. Run `node tests/test_grid.js` to check coordinate conventions during development.
+
+Version 1.2.0 added [local Godot checks](godot-game-production/references/godot-checks.md) for resource moves and physics scenarios. It also adds [PNG and GLB diagnostics](godot-game-production/references/quality-tools.md), [atlas baking](godot-game-production/references/3d/surfaces.md) and [tracked and mixed vehicles](godot-game-production/references/3d/vehicles.md) to [local 3D production](godot-game-production/references/3d/production.md).
 
 The skill follows the requested operation and any exclusions. A gameplay check that rules out export still tests gameplay. An asset review preserves the source. Use the engine commands only with trusted projects and saved copies. A completed diagnostic supplies a limited observation. The existing game evidence and release rules still apply.
 

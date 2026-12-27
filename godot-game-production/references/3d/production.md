@@ -1,5 +1,7 @@
 # Making 3D game assets locally
 
+Before building an important, complex or matched subject, use [3D reference production](reference-views.md). Start from the chosen concept, generate missing projections and detail studies, check the views before fitting geometry and save the camera setup for later comparisons. For quadrupeds, plan [paw and tail checks](walk-surfaces.md) before binding the skin.
+
 Open this guide for a 3D asset within an approved Godot production, including the first representative scene. Keep the game's existing authorizations and budget. This route can run in Codex with local files and executables. No model subscription, MCP server or network service is needed.
 
 ## Choose a source before invoking tools
@@ -17,10 +19,14 @@ A runtime default applies only inside the last row. The first three never call t
 
 - [Characters](characters.md) for proportions, faces, hair, clothing, expressive poses and stylization. [Creatures](creatures.md) for species, animal movement, attachment and coat.
 - [World](world.md) for building kits, furnishings outdoors, roads, landscapes and plants. [Objects](objects.md) for props, products, vehicles, moving assemblies and breakable scenery. Add [tracked and mixed vehicles](vehicles.md) only for relevant designs or motion. On a review, limit work to inspection and evidence. On an export, start with delivery.
-- [Surfaces](surfaces.md) for original artwork, UV, baking, channels and lighting. [Recovery](recovery.md) for assessment, local sculpt, separation, topology and attachment. [Motion](motion.md) for rig, deformation, animation and exportable playback.
+- [Surfaces](surfaces.md) for original artwork, UV, baking, channels and lighting. [Recovery](recovery.md) for assessment, local sculpt, separation, topology and attachment. [Motion](motion.md) for rig, deformation, animation and exportable playback. Use [animation authoring](animation.md) for clip timing, spacing, contact, overlap and imported track checks. See [runtime IK](runtime-ik.md) for target-driven limb corrections and in-engine contacts.
 - [Tools](tools.md) for profile construction, measurements, reproducible views and diagnostics. [Delivery](delivery.md) for fresh import, scene integration and troubleshooting.
 
 Follow dependencies of the change. A broken material starts with its users and bindings. A rig-only edit starts with the original pose and affected clips. Neither reopens approved design by itself. A player-visible decision outside the approved scope returns to [visual approval](../visual-contract.md) before dependent changes.
+
+## Scope and visual review
+
+For a mixed brief, reference match, costly repeat or material issue, use [scoped reads and artistic checks](inspection.md). Set the hardest junction in its surroundings before multiplication. Recheck a revealing angle after layout changes. Preserve unsupported details as assumptions.
 
 ## Work from the player's view
 

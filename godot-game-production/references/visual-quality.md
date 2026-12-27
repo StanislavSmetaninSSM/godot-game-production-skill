@@ -101,3 +101,5 @@ Method inspiration: ref2game's measured reference study and region comparison,
 commit `61d8f9e5457b9b3a379fa016621efcf1904ce249`:
 https://github.com/studioigor/ref2game/blob/61d8f9e5457b9b3a379fa016621efcf1904ce249/codex/references/study.md
 The bundled implementation is independent and does not require ref2game.
+
+For characters, compare [the face, silhouette and contacts in motion](character-art.md) at gameplay zoom, including any reported defects.

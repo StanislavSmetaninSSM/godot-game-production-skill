@@ -8,6 +8,8 @@ Run from the folder containing this skill's SKILL.md. Use absolute source and ou
 
 ## Inspect a saved file
 
+For explicit inventory, isolated subjects, material rendering and signed landmark measurements, follow [inspection](inspection.md). Keep the neutral silhouette comparison below separate.
+
 Use [blender_audit.py](../../scripts/blender_audit.py) on a trusted local .blend or .glb in a **new background process**. Supply a dedicated saved delivery scene with the intended visible objects. The process discards its changes. It reads scene dependencies, so treat files and linked resources as trusted inputs. The auto-execution switch is an extra precaution.
 
 ```text

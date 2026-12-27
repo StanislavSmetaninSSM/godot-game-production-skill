@@ -1,5 +1,9 @@
 # Godot 3D Production
 
+For sharing clips between skeletons and reimporting equipped characters, see [retargeting](3d/retarget.md).
+
+For locomotion with independently interruptible actions use [AnimationTree blending](3d/blending.md).
+
 Use this reference only for an actual 3D or explicitly hybrid pipeline. Record the
 tested Godot major/minor version, renderer, import path, target platform, camera,
 and target hardware. Check engine features against the project's locked version;
@@ -63,7 +67,7 @@ support-local space or against fully transported contact anchors, not against
 world immobility. Ground-normal sole separation needs its own ground/contact
 measurement; contact_drift alone does not detect penetration. Root-local pose
 checks must account for root rotation. Verify weapon/contact/event timing,
-occlusion and camera collisions through the actual action sequence. Helpers and
+occlusion and camera collisions through the actual action sequence. For [melee animation](3d/combat-animation.md), check first entry, weight transfer, target reaction and release. Helpers and
 their bounded input contracts are in `quality-tools.md`.
 
 For free-flight or height-dependent play, test all movement axes, diagonals,

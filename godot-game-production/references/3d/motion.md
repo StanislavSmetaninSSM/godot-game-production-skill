@@ -16,6 +16,8 @@ Pose the hardest movement before naming a finished rig. Establish supporting loo
 
 ## Build clips in time
 
+Use [3D animation authoring](animation.md) for blocking, body mechanics, delayed chains, one-shots and local Godot sampling.
+
 Mark contact, load, anticipation, accent, follow-through and return by time in seconds. For a loop preview at least two cycles. Compare pose and velocity across the seam. Preserve a matching final key where the export needs it, then check whether the engine displays a duplicate hold. Compare motion at gameplay speed before judging slow frames. Test interruption and blend from the actual entry states. Inspect the largest screen-space movement and the smallest action signal.
 
 For a rigid hinge verify pivot and local axis before keying. Use intermediate angular samples for complete turns so interpolation retains the intended direction. For secondary motion use a delayed arc and decay appropriate to weight. Use IK for a defined reach or support issue. Decide explicitly which constraints run in Godot and which need baking on a delivery copy.

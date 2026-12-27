@@ -2,6 +2,8 @@
 
 Start with [design](design.md). Pick the shots that must preserve identity, including the smallest gameplay view and the closest conversation. Preserve the project's facial style and the existing [3D character policy](../godot-3d.md). A graphic face can work at distance while dialogue uses an approved, consistent portrait.
 
+For held props, draped layers and suspended fittings, block the [grip and garment contacts](equipment.md) with the body before detailing them.
+
 ## Construct a posed volume
 
 1. Mark floor, ankle, knee, pelvic tilt, ribcage, clavicle, chin and skull crown on the reference where visible. Measure shoulder and pelvis spans in the agreed view. Separate skull from the hairstyle and shoes from standing anatomy. Do not impose a universal head count. Record foreshortened or obscured measurements as uncertain.

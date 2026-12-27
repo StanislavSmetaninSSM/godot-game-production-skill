@@ -1,0 +1,1 @@
+An approved HD platformer needs smooth 60 Hz character motion. Walk is one second. A run is 0.4 seconds with six drawings reused across 24 slots. The team offers a 60 fps movie. Give a concrete production and verification procedure with the skill's own tools. Compare with approved limited pixel art and with mandatory individual illustrated frames.

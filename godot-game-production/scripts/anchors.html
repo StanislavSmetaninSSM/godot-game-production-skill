@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src blob:; style-src 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'none'">
+<title>Мастерская • Сравнение ракурсов</title>
+<style>
+*{box-sizing:border-box}body{margin:0 auto;padding:25px 4vw;max-width:1680px;color:#f2f1eb;background:#101820;font:15px/1.45 system-ui}h1{font-weight:550;font-size:clamp(24px,3vw,38px);letter-spacing:-.035em;margin:0}
+p{color:#bfc9cf;margin:6px 0 18px}section{display:flex;flex-wrap:wrap;align-items:center;gap:9px 18px;margin:15px 0}header{font-size:12px;color:#8de4cc;letter-spacing:.14em}
+button,input,select,.file{font:inherit;border:1px solid #465765;border-radius:7px;color:#fff;background:#202f3b;padding:7px 11px;max-width:100%}
+button,.file,select{cursor:pointer}button:hover,.file:hover{border-color:#a0ebdd}.primary{background:#93ecd5;color:#112537;font-weight:bold}input{accent-color:#82e5be}input[type=range]{vertical-align:middle}
+main{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}article{min-width:0;background:#1a2733;border-radius:12px;padding:12px}article:first-child b{color:#ffcb7b}article+article b{color:#90e7d2}
+figure{position:relative;margin:9px 0 0;cursor:crosshair;background:#10161d;border-radius:6px;overflow:hidden}
+img{display:block;width:100%}img:not([src]){display:none}figure:after{position:absolute;inset:0;pointer-events:none;content:""}
+.grid figure:after{background:linear-gradient(to right,#befff66e 1px,transparent 1px),linear-gradient(#befff66e 1px,transparent 1px);background-size:10% 10%}
+.gray img{filter:grayscale(1)}.clean svg{display:none}svg,#second{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}svg{overflow:visible;z-index:1}
+table{width:100%;border-collapse:collapse;text-align:left;font-variant-numeric:tabular-nums}td,th{border-bottom:1px solid #314352;padding:8px 10px}td:first-child{overflow-wrap:anywhere}th{color:#cedee9}output{color:#96e9d7}#stage{max-width:1080px;margin:auto}#meter{overflow:auto}small{color:#bbcbda} [hidden]{display:none!important}
+@media(max-width:700px){main{grid-template-columns:1fr}body{padding:16px 3%}}
+</style>
+<header>GODOT &nbsp; / &nbsp; ХУДОЖЕСТВЕННЫЙ КОНТРОЛЬ</header>
+<h1>Сравнение ракурсов</h1>
+<p>Укажите одинаковую деталь на каждом кадре. Размеры отклонений приведены в пикселях рендера. Файлы остаются на устройстве.</p>
+<section><label class="file">01 · Ориентир <input id="ref" hidden type="file" accept="image/png,image/jpeg,image/webp"></label>
+<label class="file">02 · Рендер <input id="test" hidden type="file" accept="image/png,image/jpeg,image/webp"></label>
+<select id="view" aria-label="Режим"><option value="pair">Рядом</option><option value="mix">Наложение</option><option value="ab">Переключение A / B</option></select>
+<label><input id="grid" type="checkbox"> Сетка 10 × 10</label><label><input id="gray" type="checkbox"> Оттенки серого</label>
+<label><input id="clean" type="checkbox"> Скрыть разметку</label></section>
+<main id="pair">
+<article><b id="a">Ориентир</b><figure><img alt="Ориентир"><svg></svg></figure></article>
+<article><b id="b">Рендер</b><figure><img alt="Рендер"><svg></svg></figure></article></main>
+<article hidden id="stage"><section><b id="caption"></b><label id="blend">Доля рендера <input type="range" min="0" max="100" value="50" id="alpha"></label><button id="flip">A / B · Пробел</button></section>
+<figure><img id="first" alt="Ориентир"><img id="second" alt="Рендер"><svg></svg></figure></article>
+<section><input id="name" maxlength="80" placeholder="Название детали" aria-label="Название детали"><button class="primary" id="save">Добавить точку</button><button id="clear">Сбросить выбор</button>
+<output id="status"></output></section>
+<div id="meter"><table><thead><tr><th>Ориентир</th><th>ΔX →</th><th>ΔY ↓</th><th>ΔX / ΔY, п.п.</th><th>Длина, px</th><th></th></tr></thead><tbody id="rows"></tbody></table></div>
+<section><button id="export">Сохранить JSON</button><label class="file">Открыть JSON <input hidden type="file" id="import" accept=".json"></label>
+<small>Для следующей версии рендера загрузите прежние точки и замените второй кадр. Повторно отметьте детали кнопкой «Замерить».</small></section>
+<script src="anchor_math.js"></script>
+<script>
+const $=id=>document.getElementById(id), photos=[...document.querySelectorAll('main img')], meta=[null,null],urls=[null,null]
+let editing=null,marks=[],pending=[null,null],showB=false
+const statusText=t=>$('status').textContent=t
+const aligned=()=>meta.every(Boolean)&&compatible(meta[0].w,meta[0].h,meta[1].w,meta[1].h)
+const fmt=x=>(x>0?'+':'')+x.toFixed(2)
+function arrow(svg,xy,color,n){
+ const c=document.createElementNS(svg.namespaceURI,'circle')
+ for(const [key,val] of Object.entries({cx:100*xy[0]+'%',cy:100*xy[1]+'%',r:5,fill:color,stroke:'#111','stroke-width':2}))c.setAttribute(key,val)
+ svg.append(c)
+ const t=document.createElementNS(svg.namespaceURI,'text')
+ t.textContent=n;t.setAttribute('x',100*xy[0]+'%');t.setAttribute('y',100*xy[1]+'%')
+ t.setAttribute('dx',6);t.setAttribute('dy',-7);t.setAttribute('fill','white')
+ t.style.cssText='font-weight:bold;stroke:#122;stroke-width:3px;paint-order:stroke';svg.append(t)
+}
+function draw(){
+ const mode=$('view').value, mix=mode==='mix'
+ $('pair').hidden=mode!=='pair';$('stage').hidden=mode==='pair'
+ $('blend').hidden=!mix;$('flip').hidden=mix
+ $('second').style.opacity=mix?$('alpha').value/100:Number(showB)
+ $('caption').textContent=mix?'Ориентир → рендер':showB?'B · Рендер':'A · Ориентир'
+ const layers=[...document.querySelectorAll('svg')]
+ layers.forEach(s=>s.replaceChildren())
+ $('rows').replaceChildren()
+ const points=[...marks,{a:pending[0],b:pending[1]}]
+ points.forEach(({a,b,name,delta},i)=>{
+   const n=name?i+1:'·'
+   if(a){arrow(layers[0],a,'#ffba49',n);if(mix||!showB)arrow(layers[2],a,'#ffba49',n)}
+   if(b){arrow(layers[1],b,'#4eedcf',n);if(mix||showB)arrow(layers[2],b,'#4eedcf',n)}
+   if(a&&b&&mix){
+     const line=document.createElementNS(layers[2].namespaceURI,'line')
+     for(const [key,val] of Object.entries({x1:a[0],y1:a[1],x2:b[0],y2:b[1]}))line.setAttribute(key,100*val+'%')
+     line.style.cssText='stroke:#ff656b;stroke-width:2px';layers[2].prepend(line)
+   }
+   if(!name)return
+   const tr=$('rows').insertRow()
+   for(const v of [n+' · '+name,...(b?[fmt(delta[2]),fmt(delta[3]),fmt(delta[0])+' / '+fmt(delta[1]),Math.hypot(...delta.slice(2)).toFixed(2)]:['—','—','—','—'])])tr.insertCell().textContent=v
+   const button=document.createElement('button');button.textContent=b?'Убрать':'Замерить'
+   button.onclick=()=>{
+     if(!b){editing=name;pending=[a,null];$('name').value=name;$('view').value='pair'}
+     else marks.splice(i,1)
+     draw()
+   }
+   tr.insertCell().append(button)
+ })
+ if(!aligned())return statusText(meta.every(Boolean)?'Разные пропорции. Сравнение недоступно.':'Загрузите оба изображения.')
+ statusText(pending.every(Boolean)?'ΔX / ΔY   '+measure(...pending,meta[1].w,meta[1].h).slice(2).map(fmt).join(' / ')+' px':'Выберите точку на каждом кадре в режиме «Рядом».')
+}
+for(const [k,id] of ['ref','test'].entries()){
+ const img=photos[k]
+ $(id).onchange=async e=>{
+  const f=e.target.files[0];if(!f)return
+  if(urls[k])URL.revokeObjectURL(urls[k])
+  const url=urls[k]=URL.createObjectURL(f)
+  meta[k]=null;editing=null;$('name').value='';pending=[null,null];marks=k?marks.map(({name,a})=>({name,a})):[]
+  $('view').value='pair';$(k?'b':'a').textContent=f.name;img.src=url;draw()
+  try{
+   const [,bytes]=await Promise.all([img.decode(),f.arrayBuffer()])
+   const digest=await crypto.subtle.digest('SHA-256',bytes)
+   if(url!==urls[k])return
+   meta[k]={w:img.naturalWidth,h:img.naturalHeight,hash:Array.from(new Uint8Array(digest),n=>n.toString(16).padStart(2,'0')).join('')}
+   $(k?'second':'first').src=url;draw()
+  }catch{if(url===urls[k])statusText('Ошибка чтения кадра или вычисления SHA-256.')}
+ }
+ img.onclick=e=>{if(aligned()){pending[k]=locate(e.clientX,e.clientY,img.getBoundingClientRect());draw()}}
+}
+$('clear').onclick=()=>{editing=null;pending=[null,null];$('name').value='';draw()}
+$('save').onclick=()=>{
+ if(!aligned()||!pending.every(Boolean))return statusText('Не хватает двух соответствующих отметок.')
+ try{
+  const name=$('name').value.trim()||'Точка '+(marks.length+1)
+  const index=marks.findIndex(p=>p.name===editing)
+  if(marks.some((p,i)=>i!==index&&p.name===name)||(index<0&&marks.length>=256))throw Error('Нужно уникальное имя, не более 256 точек.')
+  const updated=record([{name,a:pending[0],b:pending[1]}],...meta).points[0]
+  if(index<0)marks.push(updated)
+  else marks[index]=updated
+  $('clear').click()
+ }catch(e){statusText(e.message)}
+}
+$('view').onchange=()=>{if(!aligned())$('view').value='pair';draw()}
+$('alpha').oninput=draw
+$('flip').onclick=()=>{showB=!showB;draw()}
+document.onkeydown=e=>{if(e.code==='Space'&&!e.repeat&&$('view').value==='ab'&&e.target===document.body){e.preventDefault();$('flip').click()}}
+for(const id of ['gray','grid','clean'])$(id).onchange=()=>document.body.classList.toggle(id,$(id).checked)
+$('export').onclick=()=>{
+ try{
+  if(marks.some(p=>!p.b))throw Error('Закончите измерения.')
+  const file=new Blob([JSON.stringify(record(marks,...meta),null,2)],{type:'application/json'})
+  const a=document.createElement('a');a.href=URL.createObjectURL(file);a.download='anchors.json';a.click()
+  setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+ }catch(e){statusText(e.message)}
+}
+$('import').onchange=async e=>{
+ try{
+  const f=e.target.files[0];if(!f)return
+  if(!aligned()||f.size>2000000)throw Error('Нужна пара кадров и JSON до 2 МБ.')
+  marks=load(await f.text(),...meta);$('clear').click()
+ }catch(e){statusText(e.message)}
+ finally{e.target.value=''}
+}
+draw()
+</script></html>

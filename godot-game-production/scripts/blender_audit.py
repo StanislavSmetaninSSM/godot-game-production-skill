@@ -120,6 +120,63 @@ def contact(scene, graph, pair):
     )
 
 
+def renderable_objects(branch):
+    """Collect objects having at least one visible path in this view layer."""
+    if (
+        branch.exclude
+        or branch.holdout
+        or branch.indirect_only
+        or branch.hide_viewport
+        or branch.collection.hide_render
+        or branch.collection.hide_viewport
+    ):
+        return
+    yield from branch.collection.objects
+    for child in branch.children:
+        yield from renderable_objects(child)
+
+
+def require_names(scene, settings):
+    for kind, expected, available in [
+        ("object", settings.expect_object, scene.objects),
+        ("material", settings.expect_material, bpy.data.materials),
+        ("collection", settings.expect_collection, bpy.data.collections),
+        ("subject", settings.only, scene.objects),
+    ]:
+        if len(expected) != len(set(expected)) or any(not name.strip() for name in expected):
+            raise ValueError("Duplicate or empty " + kind)
+        if not expected:
+            continue
+        counts = dict.fromkeys(expected, 0)
+        for item in available:
+            if item.name in counts:
+                counts[item.name] += 1
+        if any(count > 1 for count in counts.values()):
+            raise ValueError("Ambiguous " + kind + " name across libraries")
+        missing = [name for name in expected if not counts[name]]
+        if missing:
+            raise ValueError("Missing " + kind + ": " + repr(missing))
+    if settings.only:
+        layer = bpy.context.view_layer
+        included = set(renderable_objects(layer.layer_collection))
+        for name in settings.only:
+            obj = scene.objects[name]
+            if (
+                obj.type != "MESH"
+                or obj not in included
+                or obj.hide_render
+                or not obj.visible_get(view_layer=layer)
+                or not obj.visible_camera
+                or obj.is_instancer
+                or obj.is_holdout
+            ):
+                raise ValueError("Expected visible, non-instancing subject mesh: " + name)
+        # Isolate rendering only after the full inventory and contact measurements.
+        for obj in scene.objects:
+            if obj.name not in settings.only and obj.type not in {"CAMERA", "LIGHT"}:
+                obj.hide_render = True
+
+
 def capture(scene, settings, out):
     # A private diagnostic render in a fresh process. No changes are saved.
     scene.render.engine = "CYCLES"
@@ -149,9 +206,36 @@ def capture(scene, settings, out):
     scene.world.color = (0.34, 0.34, 0.34)
     for layer in scene.view_layers:
         layer.use = layer == bpy.context.view_layer
-    mat = bpy.data.materials.new("Audit gray")
-    mat.diffuse_color = (0.55, 0.55, 0.55, 1)
-    bpy.context.view_layer.material_override = mat
+    if settings.appearance:
+        bpy.context.view_layer.material_override = None
+        scene.cycles.samples = 16
+        scene.cycles.seed = 0
+        scene.cycles.use_animated_seed = False
+        scene.cycles.use_adaptive_sampling = False
+        scene.cycles.max_bounces = 4
+        scene.cycles.diffuse_bounces = 4
+        scene.cycles.glossy_bounces = 4
+        scene.cycles.transmission_bounces = 4
+        scene.cycles.volume_bounces = 0
+        scene.cycles.transparent_max_bounces = 8
+        scene.cycles.sample_clamp_direct = 0
+        scene.cycles.sample_clamp_indirect = 0
+        scene.cycles.film_transparent_glass = False
+        scene.render.image_settings.color_management = "FOLLOW_SCENE"
+        scene.display_settings.display_device = "sRGB"
+        scene.view_settings.view_transform = "Standard"
+        if hasattr(scene.view_settings, "use_white_balance"):
+            scene.view_settings.use_white_balance = False
+        scene.view_settings.look = "None"
+        scene.view_settings.use_curve_mapping = False
+        scene.render.use_stamp = False
+        scene.render.dither_intensity = 0
+        scene.render.use_freestyle = False
+        scene.render.use_simplify = False
+    else:
+        mat = bpy.data.materials.new("Audit gray")
+        mat.diffuse_color = (0.55, 0.55, 0.55, 1)
+        bpy.context.view_layer.material_override = mat
     cam = bpy.data.objects.new("Audit view", bpy.data.cameras.new("Audit lens"))
     scene.collection.objects.link(cam)
     scene.camera = cam
@@ -186,7 +270,13 @@ def main(argv):
     parser.add_argument("--size", type=int, default=512)
     parser.add_argument("--pair", action="append", nargs=2, default=[])
     parser.add_argument("--views", choices=ANGLES, nargs="+", default=[])
+    parser.add_argument("--appearance", action="store_true")
+    parser.add_argument("--only", action="append", default=[], metavar="MESH")
+    for kind in ("object", "material", "collection"):
+        parser.add_argument("--expect-" + kind, action="append", default=[])
     args = parser.parse_args(argv)
+    if (args.appearance or args.only) and not args.views:
+        parser.error("Named and material renders need explicit views")
     if not bpy.app.background or bpy.context.preferences.filepaths.use_scripts_auto_execute:
         parser.error("Run in a new background Blender process with --disable-autoexec")
     if args.views and (
@@ -242,8 +332,20 @@ def main(argv):
         views={},
         scope="Active scene. Inspect visibility, poses and materials separately.",
     )
+    require_names(scene, args)
+    if args.only or args.appearance:
+        data["subjects"] = sorted(args.only)
+    if args.expect_object or args.expect_collection or args.expect_material:
+        data["required_names"] = dict(
+            objects=args.expect_object,
+            collections=args.expect_collection,
+            materials=args.expect_material,
+        )
     if args.views:
         data["camera"] = dict(center=args.center, span=args.span, size=args.size, recipe="ortho-v1")
+        if args.appearance:
+            data["camera"]["recipe"] = "material-v1"
+            data["camera"]["script_sha256"] = digest(Path(__file__))
         data["views"] = capture(scene, args, out)
     if digest(path) != file_hash:
         raise RuntimeError("Source changed during inspection")

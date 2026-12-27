@@ -13,6 +13,8 @@ Open the approved target and the source that supports each distinctive feature. 
 
 ## Work with the evidence you have
 
+For important or complex forms and specific matches, follow [3D reference production](reference-views.md) now. Record the scale and pose of each view, conflicts and how they were resolved before dependent geometry.
+
 - **Specific design**. Use matching views for measurements. Separate visible properties from their causes. A visible rim establishes its projected width. It gives no definite cavity depth.
 - **Style guidance**. Extract edge treatment, ratios of large to small groups, hue relationships and rendering vocabulary. Build original geometry. Avoid importing object identity or proportions merely because the sample used them.
 - **Text with an approved target**. Treat the wording as constraints and the agreed target as a particular visual interpretation. Derive all views from that identity. A newly invented, player-visible design goes through the existing approval process.

@@ -137,6 +137,7 @@ def _setup(path):
             path.name,
             data.get("fps"),
             data.get("clip_start_seconds"),
+            data.get("subjects", []),
         )
 
 
@@ -146,7 +147,7 @@ def _images(args):
 
     setups = [_setup(path) for path in (args.before, args.after)]
     if all(setups) and setups[0] != setups[1]:
-        raise ValueError("Different camera, frame, view or animation time basis")
+        raise ValueError("Different camera, frame, view, subjects or animation time basis")
     a, b = _mask(args.before), _mask(args.after)
     report = mask_metrics(a, b)
     report["status"] = "DIAGNOSTIC_ONLY" if args.aligned else "UNREGISTERED"

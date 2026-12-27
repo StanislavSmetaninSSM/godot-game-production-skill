@@ -73,6 +73,8 @@ Before probing, make sure the queried collider and the visible platform represen
 
 ## Two hands on a moving weapon
 
+For either hand, establish the [intended grip and wrist posture](equipment.md) before fitting constraints. Sample both hands after the solve.
+
 Use one authoritative weapon transform. With the dominant hand driving a rigid blade, read that bone after the base pose and before solving the other arm. For a later modifier on the dominant arm, obtain the updated source at the correct point in the stack. Avoid a previous-frame attachment transform. Never drive the weapon back from the support hand.
 
 ```gdscript

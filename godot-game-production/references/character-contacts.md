@@ -4,6 +4,8 @@ Use this pass for parts of the **same character** that can overlap as the pose c
 
 For an apparent break between two moving parts, also run [limb junction checks](biomechanics.md#check-the-junctions-including-both-ends-of-every-limb). Check the complete rim and the rendered seam alongside the underlying attachment.
 
+For a 3D cloak, check [back, panel, fold, trim and fasteners](3d/equipment.md) as separate relations. Keep the 2D occlusion path below for painted layers.
+
 ## First make a pair list
 
 For each pair record the owner, spaces, surfaces or canvas items (including tips, hardware and lining), intended relation by view, contact thickness, any permitted sewn overlap, and the observation that will fail. Distinguish:

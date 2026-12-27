@@ -38,6 +38,8 @@ Supply an isolated, uncompressed, nonempty [Animation](https://docs.godotengine.
 
 ## Equip and prove
 
+A matching socket can preserve a reversed grip. Check [wrist, finger order, point and edge](equipment.md) against the receiving performer before approving the transfer.
+
 Attach a [BoneAttachment3D](https://docs.godotengine.org/en/4.7/classes/class_boneattachment3d.html) to the mapped hand, leave pose override off and place a child socket at the calibrated palm. Set the grip using the weapon's own handle and forward axis. Compare a marker on the actual mesh handle with a separate palm landmark in world space after evaluation. Check edge direction as well as distance. For two hands adjust the support arm with [IK](runtime-ik.md). Do not force the original arm length or move a target to follow the blade.
 
 A manual seek and a physics query in the same callback can observe different poses. In Godot 4.7 with a direct attachment, no modifiers and override off, use this order for a same-tick sample. Verify the mount against the current skeleton transform before sweeping the weapon.

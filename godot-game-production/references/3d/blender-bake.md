@@ -59,6 +59,8 @@ Save a copy, reopen it in a fresh Blender process and sample evaluated bone posi
 
 ## 4. Verify the delivered file
 
+For [held and hanging equipment](equipment.md), separate optional editing controls from deform bones. For a dense FK bake, match any IK handles to the evaluated wrists and ankles with influence initially off. Enable each in a disposable copy and check contact, poles and reach. Check the untouched take again on reopen. For travel over long distances, provide a follow view without parenting the character to the camera. Play through inspection views to catch one-frame angle changes intended only for stills.
+
 - Pack textures, remove external rig dependencies, add an internal text note and save to a new path. Open an isolated copy in a clean Blender process with auto-execution disabled. Verify material images actually load, weights sum to one, clips reopen, current FPS and ranges match, and the visible meshes follow their rig.
 - Compare evaluated world-space paws, soles in stance, head, twist and deformed vertices against the independent trace. Restore removed root displacement before comparison. Report peak and mean errors in physical units, worst frames and any untested regions. Set tolerances for the asset before accepting. Inspect side and three-quarter playback at 1×. A configured frame rate alone does not prove interactive playback speed.
 - Rotate a real visible control in Pose Mode, insert a key in a disposable copy, check descendant mesh movement, save and reopen. Verify the edit persisted, and hash the untouched delivery. Include preview, source range, dependencies and editing notes. Treat dense bake fidelity and gait quality as separate questions.

@@ -9,7 +9,8 @@ def _check_source(values):
     if isinstance(values, (list, tuple)):
         for item in values:
             _check_source(item)
-    elif isinstance(values, (bool, np.bool_)) or np.ma.is_masked(values):
+    elif (isinstance(values, (bool, np.bool_)) or np.ma.is_masked(values)
+          or (isinstance(values, np.ndarray) and values.dtype.kind == "b")):
         raise ValueError("missing or boolean observation")
 
 

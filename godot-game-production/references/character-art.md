@@ -77,3 +77,7 @@ Use this pass when a coat reads as a hard plate, loose locks disappear with a st
 2. Match a frontal camera to the head for measurement. Track the actual visible eye area separately per eye using a material ID pass or a registered mask. Check intermediate closing, full closure, intermediate opening and a return to the resting pose. An occluded far eye cannot prove closure. Verify the intended lid contour remains visible and inspect the final materials too.
 3. For one uninterrupted, fully open to fully open blink, call `inspect_blink(rows, closed=index)`. Supply normalized left and right visible apertures per draw, 1 at full opening and 0 at full closure. A close or reopen without an intermediate observation fails. The exact monotonic rule is for clean masks or measured rig apertures. Keep raw pixel counts and account for sampling error separately. Check every blink in the sequence. Preserve the original acting beats unless a change is intentional.
 4. Separate expensive surface readback, diagnostic masks and frame capture from [real-time pacing](motion-quality.md#frame-pacing-in-godot). Match the displayed pose, facial state and free-end movement between passes. Include a normal-speed clip and comparable close crops of the worst old and new frames.
+
+## 3D tail silhouette
+
+For a split, lumpy or horned tail silhouette in 3D, isolate any added locks and inspect the [entire moving brush](3d/walk-surfaces.md) from the rear, above and in profile. Preserve intentionally separate locks and verify their attachment through peak bends.

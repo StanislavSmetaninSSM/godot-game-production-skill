@@ -1,6 +1,6 @@
 # Making 3D game assets locally
 
-Before building an important, complex or matched subject, use [3D reference production](reference-views.md). Check the source views before fitting geometry and save the camera setup for later comparisons.
+Before building an important, complex or matched subject, use [3D reference production](reference-views.md). Start from the chosen concept, generate missing projections and detail studies, check the views before fitting geometry and save the camera setup for later comparisons. For quadrupeds, plan [paw and tail checks](walk-surfaces.md) before binding the skin.
 
 Open this guide for a 3D asset within an approved Godot production, including the first representative scene. Keep the game's existing authorizations and budget. This route can run in Codex with local files and executables. No model subscription, MCP server or network service is needed.
 

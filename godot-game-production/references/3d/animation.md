@@ -2,6 +2,8 @@
 
 For an editable .blend or baked runtime take, use [Blender handoff](blender-bake.md) and its action writer. Include procedural geometry, original timing and a verified control edit.
 
+For four-legged characters, check the [deformed paws and tip](walk-surfaces.md) at pickup, mid-swing and maximum bend.
+
 For trailing chains, wind or equipment inertia, follow [secondary motion](../secondary-motion.md). For garment clipping or occlusion, verify [character contacts](../character-contacts.md).
 
 For transferring clips to other performers and rechecking sockets, follow [retargeting](retarget.md).
@@ -91,3 +93,13 @@ The sampler disables wrapping in memory, evaluates local translation, quaternion
 | Contact slips only during a turn | Test support-space orientation, timing and controller displacement. Inspect the actual feet under the consuming blend. |
 
 Sampling bypasses normal playback events and ignores skin appearance, collision, world travel and AnimationTree blends. In the consuming scene, run the real player forward, observe the mesh and verify events on the shared clock. When an AnimationTree is active, drive its parameters through the owning controller. Use [motion coverage](../motion-quality.md) and existing evidence requirements. Neither the helper nor a movie grants game or release approval.
+
+## Verify the time base after import
+
+Record clip start, duration, key times, moving targets and root convention. A 90 s take at 60 Hz has 5,400 presentation intervals. A uniformly baked moving track including both endpoints has 5,401 samples. Present indices 0 through 5,399 once and use the last key as the interpolation boundary. An efficiently keyed static or sparse track has a different count. Verify actual values between keys.
+
+In a Godot 4.7 runtime GLB test, setting only `GLTFState.bake_fps` left the moving bone tracks at 2,701 keys while eyelids had 5,401. Pass the intended rate to the active scene generation call, e.g. `doc.generate_scene(state, 60.0)` after successful append. For editor imports inspect the project's animation import settings and optimisation separately. Compare source, reopened Blender, raw GLB and evaluated game poses in one basis at equal times. Include odd samples, extrema, blink, first contact, crossover, middle and end. Verify rig, morphs, materials and motion after reload. A short diagnostic subsample cannot certify a long take.
+
+For an in-place clip pair the exact travel curve with the animation clock and apply it once. Reconstruct world contacts after travel, including parent transforms. Keep the stationary clip and the trajectory together in the handoff. For an embedded moving root check culling and avoid adding a second displacement.
+
+For a long [playback test](../motion-quality.md), save the independent live and recording streams of pose IDs, root motion, joint transforms and facial channels, plus their mapping. Compare aligned records or identical canonical bytes in deterministic runs. Keep the inputs needed to repeat the comparison in the delivered evidence. Decode the movie and check timestamps and duplicates against the intended holds. Use the same window visibility criteria for measurement and replay of the logs, including `--require-points` when making a five-point visibility claim.

@@ -30,6 +30,8 @@ The `boot_pitch` profile uses a shared alternating clock. An individual leg chan
 
 ## Digitigrade quadrupeds
 
+For 3D paws, measure [pair clearance throughout swing, skin stretch and tail shape](3d/walk-surfaces.md) on the imported surfaces alongside the chain tests.
+
 - Distinguish the elbow and carpus of a foreleg from the stifle and hock of a hindleg. Map the shoulder socket and hip separately. Establish directional conventions from an anatomical side view. For these canids the elbow points back, the stifle points forward. Keep the distal joint above the paw. Let the shoulder move relative to the ribs and the pelvis respond to rear support.
 - Solve a planted paw first. Use distinct timing and angles for the front wrist fold and the rear hock, allowing reach, load acceptance and lift. A fixed vertical offset plus a swing-dependent vector stretches the metacarpal or metatarsal segment. A capped knee bulge also changes lengths. Instead choose a feasible distal direction, set the wrist or hock one fixed length away and intersect the remaining two lengths in the pole plane.
 - Copy [biomechanics.gd](../scripts/biomechanics.gd) into the target project. Call `Walk.chain(root, paw, forward, pole_sign, upper, lower, distal, tilt)` with normalized forward, pole sign −1 or +1 respectively, lengths in one unit and radians measured from the root-to-paw direction. The result is root, elbow or stifle, wrist or hock, paw. An empty result requires a reach or pole correction. Keep the planted paw fixed, adjust the socket or tilt within the approved pose, or shorten a future step. Avoid clamping the square root and reporting success.

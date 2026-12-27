@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.18.0"
+  version: "1.18.1"
 ---
 
 # Godot Game Production
@@ -19,7 +19,7 @@ metadata:
 
 **REQUIRED IMAGE ADAPTER:** For the initial visual contract, every material visual re-entry, and production bitmap assets when generation or editing is the suitable authoring method, read `references/image-generation.md`, resolve the selected image provider, and follow its adapter. Use the host runtime adapter for native invocation and bitmap display; never route the portable workflow through a Codex-only generation requirement.
 
-**3D REFERENCES:** For complex or prominent 3D assets and close matches, apply `references/3d/reference-views.md` before detailed modeling. Derive the needed views from the approved design. Check common landmarks, resolve conflicting views and freeze cameras for the blockout and final comparison. Keep the existing visual gates.
+**3D REFERENCES:** For complex or prominent 3D assets and close matches, apply `references/3d/reference-views.md` before detailed modeling. Establish the concept first. Generate missing modeling views from that same design, keeping layout examples and texture studies separate. Check common landmarks, resolve conflicting views and freeze cameras for the blockout and final comparison. Keep the existing visual gates.
 
 **3D AUTHORING:** For 3D game assets, use `references/3d/production.md` to choose local Blender, Godot procedural geometry or suitable existing sources without model-provider resolution. Only a chosen external model operation enters the provider flow.
 
@@ -113,6 +113,7 @@ Within the active production, separate each requested action, affected object an
 - For a walk that feels mechanical despite smooth playback, or to vary gait in 2D or 3D, use `references/natural-motion.md`. Separate same-limb timing, normalised swing paths and support from acting and follow-through. Preserve intentional regularity. Check recurring groups and footfall timing even when the starting foot switches. For persistent repetition, plan future contacts and remeasure the uninterrupted walk.
 - For a repeating 2D upper body, read `references/2d-humanoid-motion.md`. Compare both wrist paths against the corresponding shoulder, check deliberate holds and test full-speed passages after matching foot contacts.
 - For natural humanoid motion, repetitive arm swings, head turns or carried objects during a walk, read `references/humanoid-motion.md`. Compare both hands relative to the shoulders after registering full strides on contacts. Preserve the feet and grip while checking gaze, load transfer and follow-through.
+- For 3D quadruped rigging, passing paws, pulled skin, a lumpy tail tip or a folded plume, use `references/3d/walk-surfaces.md` and `scripts/walk_surfaces.py`. Check all six paw pairs through swing, skin strain and the posed tip from multiple views. Verify actual imported samples and reopened actions.
 - For a natural quadruped walk, repetitive footfalls or a stiff tail, read `references/quadruped-walk.md`. Check sustained changes of cadence, within-stride reach and roll, limb timing, lateral support, windless bend propagation and visible tail shape through the turn. On long walks check repeated four-paw sequences and each paw’s periods independently.
 - For secondary motion of tails, cloth, hair, loose straps or other gear in 2D or 3D, read `references/secondary-motion.md` for socket order, constraints, wind and settling tests.
 - Read `references/motion-quality.md` when authoring or judging motion, contacts, attack/effect timing, transitions, or reactive surroundings. Choose animation techniques by style and dimension; declare coverage before capture. Missing required observations remain non-passing. For stutters, uneven delivery or stable FPS requests, use the frame pacing section and `scripts/frame_pacing.py`. Measure real draw intervals separately from visual fidelity and fixed-step capture. For a standalone Windows target, follow the standalone window procedure in `references/motion-quality.md`. Pair `scripts/window_probe.py` and `scripts/window_pacing.py` with the engine observer. Check repeated poses, native window visibility and full-run timing.

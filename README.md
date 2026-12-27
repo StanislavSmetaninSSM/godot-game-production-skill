@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.18.0** adds [3D reference production](godot-game-production/references/3d/reference-views.md). Separate the concept from the modeling views, compare registered landmarks with [reference_views.py](godot-game-production/scripts/reference_views.py), resolve contradictions, then test the blockout and the moving model from matched and independent angles.
+**Version 1.18.1** expands [concept-to-view generation](godot-game-production/references/3d/reference-views.md) and adds [3D paw and tail inspection](godot-game-production/references/3d/walk-surfaces.md). [Surface checks](godot-game-production/scripts/walk_surfaces.py) locate close approaches during swing, stretched edges and local folds. Verify action bindings after reopening Blender and the time base after Godot import.
+
+Version 1.18.0 adds [3D reference production](godot-game-production/references/3d/reference-views.md). Separate the concept from the modeling views, compare registered landmarks with [reference_views.py](godot-game-production/scripts/reference_views.py), resolve contradictions, then test the blockout and the moving model from matched and independent angles.
 
 Version 1.17.7 adds [standalone Windows pacing checks](godot-game-production/references/motion-quality.md#standalone-windows-presentation). Collect real window samples with [window_probe.py](godot-game-production/scripts/window_probe.py) and pair them with Godot draw records using [window_pacing.py](godot-game-production/scripts/window_pacing.py). A complete pose sequence and a passing timing budget are both required.
 

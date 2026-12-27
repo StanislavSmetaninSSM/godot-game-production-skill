@@ -51,6 +51,12 @@ action = pb.bake_action(rig, tracks, ticks, "Walk | Travel", fps=60,
 - The helper cancels parent motion and relative rest transforms, makes quaternion signs continuous, uses linear interpolation and retains a key per moving sample. Static channels have one key. It rejects missing ticks, singular/reflected frames, local shear and unsupported inheritance. Resolve these at source. This is a same-character transfer, not a general proportions solver.
 - Preserve the full action with root motion. For a stationary excerpt subtract the same root displacement from every joint before baking. Keep turns unless explicitly removing heading. Store both actions with persistent users and clear ranges. A walk excerpt is only a seamless loop after matching seam pose, contacts and velocity. Indicate the active action, range and how to switch.
 
+### Catch a saved action that reopens frozen
+
+When writing Blender 4.5 F-curves directly, populate the action before assigning it. Legacy curves can allocate a slot lazily. Check the actual animation data of the armature **and** the shape-key datablock. For each slotted action, verify the bound slot belongs to that action and contains the intended paths for its owner. If the writer created one new action per owner with exactly one compatible slot, bind that slot after creating the curves. For shared or existing actions match by owner and channels. Never guess the first slot on a multi-target action.
+
+Save a copy, reopen it in a fresh Blender process and sample evaluated bone positions, orientations and a changing shape value in the same time domain. Compare a neutral sample, a mid-swing, peak flexion, closed lids and the final displayed pose to the source, restoring any separate travel curve once. Also test an edit as described below. Nonempty key lists can coexist with a stationary rig or unbound eyelids.
+
 ## 4. Verify the delivered file
 
 - Pack textures, remove external rig dependencies, add an internal text note and save to a new path. Open an isolated copy in a clean Blender process with auto-execution disabled. Verify material images actually load, weights sum to one, clips reopen, current FPS and ranges match, and the visible meshes follow their rig.

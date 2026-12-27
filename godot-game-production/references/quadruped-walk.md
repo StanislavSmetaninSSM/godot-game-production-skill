@@ -4,6 +4,8 @@ For a mechanical rhythm at normal speed, see [natural movement](natural-motion.m
 
 Use for a naturalistic four-beat walk when a technically valid loop reads as mechanical. Preserve the approved species, style, proportions, contact order, gameplay speed and timing. A deliberately clockwork creature or synchronised march has different goals. See [motion quality](motion-quality.md), [secondary motion](secondary-motion.md) and [surface contacts](character-contacts.md).
 
+For 3D, apply [paw clearance and plume checks](3d/walk-surfaces.md) even when footfall timing passes. Test all six pairs including two airborne feet. Inspect the actual skin and silhouette at the tip as well as the joint wave.
+
 ## Inspect the old take first
 
 - Keep a matched camera, route and real-time clip. Split acceleration, uninterrupted straight travel in each direction, obstacle response, pivot, braking and rest. A wide range across a whole clip can come entirely from one turn or a gust.

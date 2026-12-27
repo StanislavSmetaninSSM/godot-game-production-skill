@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.20.2** adds [a mouth continuity check](godot-game-production/references/face-quality.md#opening-and-closing-the-mouth). The [Python diagnostic](godot-game-production/scripts/face_quality.py) locates missing, split or clipped contours in registered animation frames. The guide covers curved muzzles, closure and flicker.
+**Version 1.20.3** adds [screen placement for standalone 60 Hz demonstrations](godot-game-production/references/motion-quality.md#choose-a-screen-before-measuring). The optional [Godot helper](godot-game-production/scripts/window_placement.gd) fits the decorated window to a display's work area. The guide separates coverage, focus and timing checks.
+
+Version 1.20.2 adds [a mouth continuity check](godot-game-production/references/face-quality.md#opening-and-closing-the-mouth). The [Python diagnostic](godot-game-production/scripts/face_quality.py) locates missing, split or clipped contours in registered animation frames. The guide covers curved muzzles, closure and flicker.
 
 Version 1.20.1 extends [facial animation checks](godot-game-production/references/face-quality.md) through mouth opening and closure. Check for a second smile, a broken nose-to-lip join and early exposure of teeth or tongue in the engine.
 

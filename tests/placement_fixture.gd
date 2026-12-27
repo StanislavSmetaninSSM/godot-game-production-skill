@@ -1,0 +1,27 @@
+extends SceneTree
+
+const Placement = preload("res://window_placement.gd")
+
+func _initialize():
+    var a := Rect2i(0, 0, 2560, 1392)
+    var b := Rect2i(2560, 0, 1920, 1032)
+    var left := Rect2i(-1920, -1080, 1920, 1020)
+    var size := Vector2i(1296, 999)
+    var pos := Placement.choose([a,b], [164.0,60.0], 0, size)
+    assert(pos.screen == 1 and pos.origin == Vector2i(2872,16))
+    assert(Placement.choose([a,b], [60.0,59.94], 0, size).screen == 1)
+    assert(Placement.choose([a,b], [60,144], 0, size).screen == 0)
+    assert(Placement.choose([a,b], [-1.0,60], 0, size).screen == 1)
+    assert(Placement.choose([left,a], [60,60], 1, size).origin == Vector2i(-1608,-1070))
+    assert(Placement.choose([a], [-1.0], 0, size).screen == 0)
+    assert(Placement.choose([a,b], [164,60], 0, size, 0).screen == 0)
+    assert(Placement.choose([a,b], [164,60], 0, size, 2).is_empty())
+    assert(Placement.choose([a,b], [164,60], 0, Vector2i(1296,1033)).screen == 0)
+    assert(Placement.choose([a,b], [164,60], 0, Vector2i(1296,1033), 1).is_empty())
+    assert(Placement.choose([a], [60], 0, a.size).origin == a.position)
+    assert(Placement.choose([a], [60], 0, Vector2i(0,960)).is_empty())
+    assert(Placement.choose([a], [60], 0, Vector2i(3000,1500)).is_empty())
+    assert(Placement.choose([a,b], [60], 0, size).is_empty())
+    assert(Placement.choose([], [], 0, size).is_empty())
+    print("PLACEMENT_OK")
+    quit()

@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.20.2"
+  version: "1.20.3"
 ---
 
 # Godot Game Production
@@ -118,7 +118,7 @@ Within the active production, separate each requested action, affected object an
 - For 3D quadruped rigging, passing paws, pulled skin, a lumpy tail tip or a folded plume, use `references/3d/walk-surfaces.md` and `scripts/walk_surfaces.py`. Check all six paw pairs through swing, skin strain and the posed tip from multiple views. Verify actual imported samples and reopened actions.
 - For a natural quadruped walk, repetitive footfalls or a stiff tail, read `references/quadruped-walk.md`. Check sustained changes of cadence, within-stride reach and roll, limb timing, lateral support, windless bend propagation and visible tail shape through the turn. On long walks check repeated four-paw sequences and each paw’s periods independently.
 - For secondary motion of tails, cloth, hair, loose straps or other gear in 2D or 3D, read `references/secondary-motion.md` for socket order, constraints, wind and settling tests.
-- Read `references/motion-quality.md` when authoring or judging motion, contacts, attack/effect timing, transitions, or reactive surroundings. Choose animation techniques by style and dimension; declare coverage before capture. Missing required observations remain non-passing. For stutters, uneven delivery or stable FPS requests, use the frame pacing section and `scripts/frame_pacing.py`. Measure real draw intervals separately from visual fidelity and fixed-step capture. For a standalone Windows target, follow the standalone window procedure in `references/motion-quality.md`. Pair `scripts/window_probe.py` and `scripts/window_pacing.py` with the engine observer. Check repeated poses, native window visibility and full-run timing.
+- Read `references/motion-quality.md` when authoring or judging motion, contacts, attack/effect timing, transitions, or reactive surroundings. Choose animation techniques by style and dimension; declare coverage before capture. Missing required observations remain non-passing. For stutters, uneven delivery or stable FPS requests, use the frame pacing section and `scripts/frame_pacing.py`. Measure real draw intervals separately from visual fidelity and fixed-step capture. For a standalone Windows target, follow the standalone window procedure in `references/motion-quality.md`. Pair `scripts/window_probe.py` and `scripts/window_pacing.py` with the engine observer. Check repeated poses, native window visibility and full-run timing. For a 60 Hz demonstration, check screen placement before warm-up and distinguish focus loss from occlusion. Report pinned runs separately.
 - For 2D locomotion transitions, interrupted actions, turning or landing, read `references/2d-transitions.md`. Preserve contact phase and reconcile inputs with physics, events and the rendered pose on one clock.
 - For 2D character rigs, skinning, limb IK or hand and foot contacts, read `references/2d-rigging.md`. Confirm support in physics and measure the final markers on both facings.
 - For 2D turns, mirrored facing changes or long hair, read `references/2d-turns-and-hair.md`. Verify the ordered views of each visible part, hair attachment and overlaps through both directions.

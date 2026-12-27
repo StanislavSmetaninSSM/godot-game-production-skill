@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.21.1"
+  version: "1.21.2"
 ---
 
 # Godot Game Production
@@ -103,7 +103,7 @@ Within the active production, separate each requested action, affected object an
 - For character creation, animation or repair, read `references/character-art.md`. Check identity, expression, silhouette and contact in final game frames. Include both views, intentional occlusions and previously reported defects. For layered fur, rigid chest hair, cheek tufts or blinking, follow the layered fur and blinking pass in `references/character-art.md` and run `scripts/surface_motion.py` checks on actual observations.
 - For facial geometry, eyelids, gaze or expression, follow `references/face-quality.md`. Check both turns, visible lip and lid contours, and acting relative to the head. Trace mouth opening and closure through every transition frame for a surviving smile, clipping or flicker. Use `scripts/face_quality.py` on registered masks and measured tracks where the design calls for them.
 - For voiced dialogue, lip sync, visual speech or interruption, read `references/speech-animation.md` and use `scripts/speech_track.gd` for timed poses. Check the visible mouth against the actual voice, gaze and blink independence, a live cut and the next line. Keep complete words in the main take and isolate forced interruptions in a labeled test.
-- For reaching, waving, catching or presenting an open hand, use `references/arm-gestures.md` and `scripts/gesture_quality.py`. Check support, pelvis, chest, both shoulders and gaze against an oblique pose before approving elbow, wrist, thumb side or contact. Inspect the return. For a planned weight shift, test a frozen torso too.
+- For reaching, waving, catching or presenting an open hand, use `references/arm-gestures.md` and `scripts/gesture_quality.py`. Check support, pelvis, chest, both shoulders and gaze against an oblique pose before approving elbow, wrist, thumb side or contact. Inspect the return. For a planned weight shift, test a frozen torso too. After editing one arm, check both rigs and compare the sleeves in a common pose.
 - For voice performance, casting, emotional delivery or monotone dialogue, start with `references/voice-direction.md`. Listen to the scene without pictures before binding new takes.
 - For artistic regressions, identity, weak angles or poses, material response and measuring multiple landmarks, read `references/art-review.md`. Freeze the best accepted evidence and retest protected features in the target renderer.
 - Read `references/visual-quality.md` when reproducing an approved target or diagnosing composition, palette, scale, material, or readability gaps. Compare the actual Godot result against the agreed fidelity criteria; recognisable style or a prototype label does not close material gaps. It provides a measured passport and controlled comparisons for both 2D and 3D.

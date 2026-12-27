@@ -47,7 +47,7 @@ def plan(a):
     require(parts, "Resolve ambiguous subjects before reading")
     phases = {}
     if a.reference:
-        phases["design"] = ["design", "inspection"]
+        phases["design"] = ["design", "reference-views", "inspection"]
     phases["model"] = list(
         dict.fromkeys(
             ["production", "forms"]

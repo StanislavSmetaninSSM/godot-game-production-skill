@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.17.7"
+  version: "1.18.0"
 ---
 
 # Godot Game Production
@@ -18,6 +18,8 @@ metadata:
 **REQUIRED SUB-SKILL:** Use `spec-kit-superpowers-bridge`; Spec Kit owns durable constitution, spec, plan, tasks, and consistency, while Superpowers owns execution.
 
 **REQUIRED IMAGE ADAPTER:** For the initial visual contract, every material visual re-entry, and production bitmap assets when generation or editing is the suitable authoring method, read `references/image-generation.md`, resolve the selected image provider, and follow its adapter. Use the host runtime adapter for native invocation and bitmap display; never route the portable workflow through a Codex-only generation requirement.
+
+**3D REFERENCES:** For complex or prominent 3D assets and close matches, apply `references/3d/reference-views.md` before detailed modeling. Derive the needed views from the approved design. Check common landmarks, resolve conflicting views and freeze cameras for the blockout and final comparison. Keep the existing visual gates.
 
 **3D AUTHORING:** For 3D game assets, use `references/3d/production.md` to choose local Blender, Godot procedural geometry or suitable existing sources without model-provider resolution. Only a chosen external model operation enters the provider flow.
 

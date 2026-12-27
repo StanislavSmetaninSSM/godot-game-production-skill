@@ -1,5 +1,7 @@
 # Making 3D game assets locally
 
+Before building an important, complex or matched subject, use [3D reference production](reference-views.md). Check the source views before fitting geometry and save the camera setup for later comparisons.
+
 Open this guide for a 3D asset within an approved Godot production, including the first representative scene. Keep the game's existing authorizations and budget. This route can run in Codex with local files and executables. No model subscription, MCP server or network service is needed.
 
 ## Choose a source before invoking tools

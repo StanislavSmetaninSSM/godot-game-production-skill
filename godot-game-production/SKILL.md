@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.19.0"
+  version: "1.20.0"
 ---
 
 # Godot Game Production
@@ -104,6 +104,7 @@ Within the active production, separate each requested action, affected object an
 - For facial geometry, eyelids, gaze or expression, follow `references/face-quality.md`. Check both turns, visible lip and lid contours, and acting relative to the head. Use `scripts/face_quality.py` on registered masks and measured tracks where the design calls for them.
 - For artistic regressions, identity, weak angles or poses, material response and measuring multiple landmarks, read `references/art-review.md`. Freeze the best accepted evidence and retest protected features in the target renderer.
 - Read `references/visual-quality.md` when reproducing an approved target or diagnosing composition, palette, scale, material, or readability gaps. Compare the actual Godot result against the agreed fidelity criteria; recognisable style or a prototype label does not close material gaps. It provides a measured passport and controlled comparisons for both 2D and 3D.
+- For 3D melee animation, weak sword strikes, thrusts, parries or weapon hits that miss, tunnel or repeat, use `references/3d/combat-animation.md`. Check body drive, support, elbow silhouette and recovery with `scripts/strike_motion.py` where applicable. For moving targets see the optional Godot sweep in `scripts/strike_contact.gd`. Keep one gameplay event owner.
 - For 3D weapon grips, implausible wrists, cloaks clipping through backs, layered folds, straps or hanging hardware, follow `references/3d/equipment.md`. Fit the hand and load before rigging. Check finger order, blade direction, adjacent surfaces, fold orientation and attachment points on evaluated tracks with `scripts/equipment.py` where applicable.
 - For transferring 3D clips to another skeleton, mapping bones, correcting rest axes or verifying hand sockets after reimport, follow `references/3d/retarget.md`.
 - For moving while acting, directional 3D locomotion, masks or interrupted upper-body actions, use `references/3d/blending.md` for AnimationTree, synchronized contacts and single event ownership.

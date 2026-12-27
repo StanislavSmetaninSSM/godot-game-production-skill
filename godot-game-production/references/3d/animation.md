@@ -4,6 +4,8 @@ For an editable .blend or baked runtime take, use [Blender handoff](blender-bake
 
 For four-legged characters, check the [deformed paws and tip](walk-surfaces.md) at pickup, mid-swing and maximum bend.
 
+For [melee attacks and first contact](combat-animation.md), work back from the intended surface and support. Review approach, impact and recovery at game speed and frame by frame.
+
 For an armed or cloaked performer, check [hand posture, moving folds and fasteners](equipment.md) through the whole action and again after import.
 
 For trailing chains, wind or equipment inertia, follow [secondary motion](../secondary-motion.md). For garment clipping or occlusion, verify [character contacts](../character-contacts.md).

@@ -2,6 +2,8 @@
 
 Use the relevant sections when building or diagnosing a 3D performer. Start with the reported failure and the same pose, speed, camera and light. Keep the accepted design, both hands, weapon dimensions and garment coverage. A review request permits observations only.
 
+For [strikes and blocks](combat-animation.md), check the elbow silhouette and the working edge against the moving target even when the hand and handle agree.
+
 ## Fit before rigging
 
 From the [registered views](reference-views.md), add close views of the gripping side, thumb side, inside of the wrist, rear clasp, layered fold and hem. Establish which parts are sewn, pinned, hinged, sliding or free. Draw the body under the armour. Record the load path from each accessory through its fastener to the supporting bone. Plan visible seams, silhouette and clearances in model units. Resolve ambiguous intersections in profile and rear oblique before adding tooling or ornament.

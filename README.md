@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.19.0** adds [3D grip, cloak and suspension checks](godot-game-production/references/3d/equipment.md). [Equipment diagnostics](godot-game-production/scripts/equipment.py) locate a bent wrist, reversed fingers, slipping handle, incorrect blade or edge direction, hidden trim, flipped folds and detached fittings in measured tracks.
+**Version 1.20.0** adds [3D melee animation and first contact](godot-game-production/references/3d/combat-animation.md). Inspect the elbow silhouette, support and speed into a blow with [strike_motion.py](godot-game-production/scripts/strike_motion.py). The optional [Godot sweep](godot-game-production/scripts/strike_contact.gd) finds first entry between moving weapon and target sites and suppresses repeated hits during a held contact.
+
+Version 1.19.0 adds [3D grip, cloak and suspension checks](godot-game-production/references/3d/equipment.md). [Equipment diagnostics](godot-game-production/scripts/equipment.py) locate a bent wrist, reversed fingers, slipping handle, incorrect blade or edge direction, hidden trim, flipped folds and detached fittings in measured tracks.
 
 Version 1.18.1 expands [concept-to-view generation](godot-game-production/references/3d/reference-views.md) and adds [3D paw and tail inspection](godot-game-production/references/3d/walk-surfaces.md). [Surface checks](godot-game-production/scripts/walk_surfaces.py) locate close approaches during swing, stretched edges and local folds. Verify action bindings after reopening Blender and the time base after Godot import.
 

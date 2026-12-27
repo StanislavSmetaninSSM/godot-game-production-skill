@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.20.1** extends [facial animation checks](godot-game-production/references/face-quality.md) through mouth opening and closure. Check for a second smile, a broken nose-to-lip join and early exposure of teeth or tongue in the engine.
+**Version 1.20.2** adds [a mouth continuity check](godot-game-production/references/face-quality.md#opening-and-closing-the-mouth). The [Python diagnostic](godot-game-production/scripts/face_quality.py) locates missing, split or clipped contours in registered animation frames. The guide covers curved muzzles, closure and flicker.
+
+Version 1.20.1 extends [facial animation checks](godot-game-production/references/face-quality.md) through mouth opening and closure. Check for a second smile, a broken nose-to-lip join and early exposure of teeth or tongue in the engine.
 
 Version 1.20.0 adds [3D melee animation and first contact](godot-game-production/references/3d/combat-animation.md). Inspect the elbow silhouette, support and speed into a blow with [strike_motion.py](godot-game-production/scripts/strike_motion.py). The optional [Godot sweep](godot-game-production/scripts/strike_contact.gd) finds first entry between moving weapon and target sites and suppresses repeated hits during a held contact.
 

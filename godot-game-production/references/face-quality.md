@@ -27,6 +27,9 @@ Treat the closed smile as one expression state. Inventory every source of the li
 - Capture the last closed frame, first separation, partial and full opening, then all intervening frames back to closure. Use head-relative front, oblique and grazing views in the target engine. Check the moving head in the game camera too. Compare the imported shape weights to the source by **mesh and shape name**. Adding mouth shapes must leave blink sampling on the eyelids.
 - For a continuous dark mouth, scan multiple vertical strips between the midline and the fangs on both sides. Look for a light gap splitting the opening from a surviving smile. Exclude intentional highlights, teeth and occlusions. Fail a duplicated contour even when each arc is connected and inside the head. Inspect both corners and the silhouette separately. Keep a broken example as a negative control for the same views and sampling regions.
 
+- At partial opening a straight interpolation between two positions on a curved muzzle can take a lip or the tongue inside the fur. Measure depth along the actual animated path, including combined shape weights. Fit the offending area to the surface and check for floating edges in profile. When the lips meet, tuck the interior behind the rims. A thin band of visible tongue or teeth can flicker under antialiasing.
+- Choose strips where the design requires one uninterrupted visible interval in **every** frame. Include clear background at both ends. Register the mouth to the head before sampling. Build a binary mask from the final visible mouth or a matching feature ID pass, retaining any stray closed line. Filling holes, merging runs or masking out the old drawing can hide the defect. Inspect overlapping strokes visually even when no gap remains.
+
 ## Measure what moves
 
 Follow the head with a frontal diagnostic camera. Record consecutive displayed pose IDs and visible aperture pixels for each eye, excluding the lid stroke. Normalize each side by its own fully open reference with matching projection. Investigate values outside [0, 1] before scoring. Keep raw counts. An occluded far eye is unsuitable for this measurement.
@@ -43,11 +46,14 @@ Import [face_quality.py](../scripts/face_quality.py) from the skill's `scripts` 
 import face_quality as fq
 
 contour = fq.inspect_contour(view_counts, count=len(planned_views))
+mouth = fq.inspect_mouth(strips, count=planned_frames, columns=len(xs), height=y1-y0)
 blinks = [fq.inspect_blink(window, max_step=.32) for window in bilateral_blinks]
 acting = fq.inspect_expression(tracks, count=planned_frames, min_ranges=minimums)
 ```
 
 - Each `view_counts` pair is `(visible_px, leaked_px)`. An empty signal across all views fails. Map the zero-based `first_bad` index to the view manifest and review the maximum leak.
+- For `inspect_mouth`, use `[frame][column][pixel]` in manifest order, with **integer** 1 for visible mouth and 0 for background. For a binary NumPy mask of one frame, `mask[y0:y1, xs].T.astype(int).tolist()` gives ordered columns for a list of horizontal positions `xs`. Set count, columns and height from the capture plan. The minimum height is three pixels. A strip touching an endpoint counts as clipped, an empty one as missing and multiple interior runs as split. Each failing strip contributes once to `counts`. Map `first_bad` (frame index, column index, reason) and `bad_frames` back to the source. Both indices start at zero. This test cannot establish that the mouth actually opens. Compare the aperture and intended acting to the source.
+- In the Sorrel study, two bands of 16 columns flagged 113 of 151 greeting frames and 120 of 171 walking frames before repair. The same samples flagged zero after repair. These counts describe two specific views. Calibrate each new character with a known broken and a known clean sequence.
 - Each window holds `(left, right)` normalized areas. Both sides need intermediate poses in each direction and a shared closure. Defaults allow open endpoints ≥0.98, require closure at 0 and allow 0.01 reverse movement from the running extreme. Calibrate `open_min`, `closed_max` and `noise` against mask repeatability. Noise never increases the step allowance. For the 60 Hz Ember study the largest allowed adjacent change is 0.32 per eye. The previous left eye dropped from 12,755 to 3,686 pixels against an open area of 18,783, a change of 0.483 in one draw. Review the pair ending at each eye's zero-based `peak_frame`. Choose limits for the actual cadence and style.
 - Each track row is a dictionary such as `{"frame": 0, "gaze_x": 0.04, "brow": 0.02}`. Supply consecutive frames from zero and a positive minimum excursion for each required channel in matching units. Set these from the intended poses and a stationary noise sample. Inspect `ranges` and the channels below threshold in `flat`. A spike or jitter can pass a range check. Confirm sustained poses, transitions and visible changes in the final material.
 

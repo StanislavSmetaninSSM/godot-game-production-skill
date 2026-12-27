@@ -8,6 +8,35 @@ import face_quality as fq
 
 
 class FaceQuality(unittest.TestCase):
+    def test_mouth_tracks_one_continuous_run_per_visible_column(self):
+        # Ordered vertical strips. The second strip catches the old smile.
+        closed = [[0, 1, 0, 0, 0], [0, 0, 1, 0, 0]]
+        parted = [[0, 1, 1, 0, 0], [0, 1, 1, 1, 0]]
+        bad = [parted[0], [0, 1, 0, 1, 0]]
+        for mid, expected in ((parted, True), (bad, False)):
+            result = fq.inspect_mouth([closed, mid, closed], count=3, columns=2, height=5)
+            self.assertEqual(result['ok'], expected)
+            self.assertEqual(result['bad_frames'], [] if expected else [1])
+            self.assertEqual(result['first_bad'], None if expected else (1, 1, 'split'))
+
+    def test_mouth_flags_clipped_and_missing_columns_without_averaging(self):
+        frames = [[[0, 0, 0], [0, 0, 0]], [[1, 1, 0], [0, 1, 1]], [[0, 1, 0]] * 2]
+        result = fq.inspect_mouth(frames, count=3, columns=2, height=3)
+        self.assertFalse(result['ok'])
+        self.assertEqual(result['bad_frames'], [0, 1])
+        self.assertEqual(result['first_bad'], (0, 0, 'missing'))
+        self.assertEqual(result['counts'], {'missing': 2, 'clipped': 2, 'split': 0})
+
+    def test_mouth_rejects_partial_and_non_binary_measurements(self):
+        for frames in ([], [[]], [[[0, 1]]], [[[0, 1, 0], [0, 1, 0]]],
+                       [[[0, 255, 0]]], [[[0, True, 0]]], [[[0, .5, 0]]]):
+            with self.subTest(frames=frames), self.assertRaises(ValueError):
+                fq.inspect_mouth(frames, count=1, columns=1, height=3)
+        with self.assertRaises(ValueError):
+            fq.inspect_mouth([[[0, 1, 0]], [[0, 1, 2]]], count=2, columns=1, height=3)
+        with self.assertRaises(ValueError):
+            fq.inspect_mouth([[[0, 1]]], count=1, columns=1, height=2)
+
     def test_single_leaked_pixel_fails_even_when_other_views_are_clean(self):
         rows = [(100, 0), (0, 0), (9, 0)]
         self.assertTrue(fq.inspect_contour(rows, count=3)['ok'])

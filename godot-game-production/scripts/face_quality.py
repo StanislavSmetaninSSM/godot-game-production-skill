@@ -35,6 +35,40 @@ def inspect_contour(rows, *, count):
                 max_leak_px=worst, first_bad=first, views=count)
 
 
+def inspect_mouth(frames, *, count, columns, height):
+    """Check vertical strips through a continuous visible mouth in registered views.
+
+    Supply frames of ordered columns of binary integers, top to bottom. Each
+    strip must include background above and below one contiguous mouth run.
+    Each failing strip counts once. A clipped edge takes priority over a split.
+    Frame and column indices refer to the supplied order, starting at zero.
+    """
+    _sequence(frames, 1, count)
+    counts = dict(missing=0, clipped=0, split=0)
+    first = None
+    bad_frames = []
+    for i, frame in enumerate(frames):
+        _sequence(frame, 1, columns)
+        for j, strip in enumerate(frame):
+            _sequence(strip, 3, height)
+            if any(type(pixel) is not int or pixel not in (0, 1) for pixel in strip):
+                raise ValueError(f"expected binary pixels at frame {i}, column {j}")
+            if strip[0] or strip[-1]:
+                reason = 'clipped'
+            elif not any(strip):
+                reason = 'missing'
+            elif sum(a == 0 and b == 1 for a, b in zip(strip, strip[1:])) > 1:
+                reason = 'split'
+            else:
+                continue
+            counts[reason] += 1
+            if first is None:
+                first = (i, j, reason)
+            if not bad_frames or bad_frames[-1] != i:
+                bad_frames.append(i)
+    return dict(ok=first is None, bad_frames=bad_frames, first_bad=first, counts=counts)
+
+
 def _descending(values, noise):
     # Bound total backtracking from the low so far, including many tiny steps.
     low = values[0]

@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.20.1"
+  version: "1.20.2"
 ---
 
 # Godot Game Production
@@ -101,7 +101,7 @@ Within the active production, separate each requested action, affected object an
 - For mixed modeling, first resolve any required reference decision. Establish the host object's scale and silhouette, then add only relevant component guides. A road surface, building roof and vehicle are different subjects. Keep authored form, gameplay behavior and delivery separate.
 
 - For character creation, animation or repair, read `references/character-art.md`. Check identity, expression, silhouette and contact in final game frames. Include both views, intentional occlusions and previously reported defects. For layered fur, rigid chest hair, cheek tufts or blinking, follow the layered fur and blinking pass in `references/character-art.md` and run `scripts/surface_motion.py` checks on actual observations.
-- For facial geometry, eyelids, gaze or expression, follow `references/face-quality.md`. Check both turns, visible lip and lid contours, and acting relative to the head. Use `scripts/face_quality.py` on registered masks and measured tracks where the design calls for them.
+- For facial geometry, eyelids, gaze or expression, follow `references/face-quality.md`. Check both turns, visible lip and lid contours, and acting relative to the head. Trace mouth opening and closure through every transition frame for a surviving smile, clipping or flicker. Use `scripts/face_quality.py` on registered masks and measured tracks where the design calls for them.
 - For artistic regressions, identity, weak angles or poses, material response and measuring multiple landmarks, read `references/art-review.md`. Freeze the best accepted evidence and retest protected features in the target renderer.
 - Read `references/visual-quality.md` when reproducing an approved target or diagnosing composition, palette, scale, material, or readability gaps. Compare the actual Godot result against the agreed fidelity criteria; recognisable style or a prototype label does not close material gaps. It provides a measured passport and controlled comparisons for both 2D and 3D.
 - For 3D melee animation, weak sword strikes, thrusts, parries or weapon hits that miss, tunnel or repeat, use `references/3d/combat-animation.md`. Check body drive, support, elbow silhouette and recovery with `scripts/strike_motion.py` where applicable. For moving targets see the optional Godot sweep in `scripts/strike_contact.gd`. Keep one gameplay event owner.

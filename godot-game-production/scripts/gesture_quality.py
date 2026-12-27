@@ -110,3 +110,66 @@ def inspect_gesture(rows, *, count, lengths, tolerance, bend, wrist_limit,
                 failures.setdefault("target",i)
     return dict(ok=not failures, failures=failures, peaks=peaks,
                 elbow_range=[min(elbows),max(elbows)], held=len(required), count=count)
+
+
+def _body_state(row):
+    def axis(key):
+        points = row.get(key)
+        if not isinstance(points, (list,tuple)) or len(points)!=2:
+            raise ValueError("two projected landmarks required per axis")
+        a,b = (_vector(p,2) for p in points)
+        delta = _diff(b,a)
+        center = tuple((x+y)/2 for x,y in zip(a,b))
+        return center, _unit(delta), math.hypot(*delta)
+
+    shoulder, across, width = axis("shoulders")
+    hip, base, span = axis("hips")
+    chest, belt = (_vector(row.get(k),2) for k in ("chest","belt"))
+    return (_dot(_diff(chest,shoulder),across)/width,
+            _dot(_diff(belt,hip),base)/span,
+            _dot(_diff(shoulder,hip),base)/span)
+
+
+def inspect_body_turn(rows, *, count, reaches, direction, chest_min, belt_min,
+                      lead_min, recovery):
+    """Check a shot that explicitly calls for a turn and weight shift.
+
+    Each reach gives rest, first hold, last hold and recovered frame indices.
+    Keep each pair ordered from screen left to right in the reference pose.
+    Values are projected offsets in local widths, not anatomical joint angles.
+    """
+    if type(count) is not int or count<3 or len(rows)!=count or not reaches:
+        raise ValueError("incomplete body sequence")
+    limits = _vector((chest_min,belt_min,lead_min),3)
+    recovery = _number(recovery)
+    if _number(direction) not in (-1,1) or min(limits)<=0 or recovery<0:
+        raise ValueError("invalid turn contract")
+    states = []
+    for i,row in enumerate(rows):
+        if not isinstance(row,dict) or type(row.get('frame')) is not int or row['frame']!=i:
+            raise ValueError("missing or duplicate body frame")
+        states.append(_body_state(row))
+    failures = {}
+    checks = []
+    previous = -1
+    for phase in reaches:
+        if not isinstance(phase,(list,tuple)) or len(phase)!=4 or any(type(i) is not int for i in phase):
+            raise ValueError("invalid reach interval")
+        start,first,last,end = phase
+        if not 0<=start<first<=last<end<count or start<previous:
+            raise ValueError("out of order or overlapping reaches")
+        previous = end
+        held = []
+        for i in range(first,last+1):
+            offset = [direction*v for v in _diff(states[i],states[start])]
+            held.append(offset)
+            for key,value,limit in zip(("chest","belt","lead"),offset,limits):
+                if value<limit:
+                    failures.setdefault(key,i)
+        drift = max(map(abs,_diff(states[end],states[start])))
+        if drift>recovery:
+            failures.setdefault("recovery",end)
+        checks.append(dict(frames=list(phase), minima=list(map(min,zip(*held))), drift=drift))
+    if not checks:
+        raise ValueError("empty reach sequence")
+    return dict(ok=not failures, failures=failures, checks=checks, count=count)

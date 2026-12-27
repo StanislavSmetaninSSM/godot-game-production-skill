@@ -10,6 +10,34 @@ Apply this to a visible reach, palm-up offer, wave, tool presentation or catch. 
 - In 3D use body-relative targets, a stable elbow pole and an independent wrist. Distribute roll down the forearm. Mechanical hinges need an axis and stops. Compare the knuckle direction, palm normal and actual fingertip mesh to the target. Watch for a flipped pole, reversed finger cull, shoulder separation and interpenetration from a second camera.
 - Check slow approach, fast interruption, hold, handoff and recovery while the torso moves. Lead with attention, move the shoulder and elbow, then settle the hand. Inspect the final camera at normal speed and scrub the extremes. A single correct still is insufficient.
 
+## Check the body behind the arm
+
+Start with the shot at game scale. Hide the working arm. Can you tell which way the body faces and where the character is putting weight? Show the arm and hide the prop. Can you still read which shoulder supports the gesture? A front-facing torso with a reaching sleeve hinged at its outer edge can pass every elbow and wrist check.
+
+1. Establish the target, feet or seat, pelvis, rib cage, both shoulders and gaze. Choose a comfortable reach or a weight transfer from reference. For a side reach across the body, draw the near and far sides from that camera before detailing fingers. Mark the breastbone, belt center, shoulder caps, neck insertion, ear and nose. Decide which arm is nearer. Switching arms changes the thumb, cuff, sleeve overlap and contact path. Preserve handedness if it matters to the action.
+2. Block rest, anticipation, halfway, hold, release and recovery. Let attention lead when appropriate. Project the nearer shoulder forward and allow the other side to recede. Carry the neckline and collar with the chest. Let the hips and supporting foot take the load. Check that feet stay planted during the transfer. Avoid forcing a turn for a small wave, an already aligned character or an intentionally fixed pelvis.
+3. For a 2D turn, draw the oblique view. Check side-panel widths, lapels, pocket, buckle, collar and which ear is visible together. Use separate poses for visibility changes and a rig with depth for smaller excursions. Translating or rolling a front drawing leaves both sides equally exposed. Inspect the far arm at both extremes. Ink through the wrist into the palm, move the thumb with the hand and relax the digits during recovery. In 3D inspect pelvis and clavicles with IK active and with a second camera.
+4. Review a locked wide shot as well as the final framing. Watch at normal speed, then compare matching frames with the reference. Inspect the silhouette, support, gaze, occlusion and wrist seam independently. A tidy trajectory does not establish a believable pose.
+
+### Measure a planned turn
+
+Use this additional test for a reach that explicitly includes chest turn, pelvis participation, lateral weight shift and a return. Choose limits from the shot design. Log **actual** projected landmarks after rig evaluation in one common plane. For each consecutive frame from zero supply `frame`, `shoulders` and `hips` (each two XY points, ordered screen left to right at rest), `chest` (a point on the front center seam) and `belt` (the buckle or pelvis front). Stick to the same anatomical points. Never substitute the requested angle, a decorative swinging sash or foot positions for the measured rig. Use a locked view or counter the camera motion. Split before the projection reverses or a pair coincides.
+
+```python
+from gesture_quality import inspect_body_turn
+
+result = inspect_body_turn(
+    body_rows, count=960, reaches=[(54, 182, 232, 336), (392, 486, 512, 622)],
+    direction=1, chest_min=.22, belt_min=.14, lead_min=.30, recovery=.09,
+)
+if not result["ok"]:
+    raise ValueError(result["failures"])
+```
+
+Each interval gives the rest frame, first and last inclusive hold frames and recovered frame. Positive direction is toward the second point of each pair. For every hold frame compare with rest. Measure chest offset from the shoulder midpoint along the shoulder axis in shoulder widths, buckle offset from hip midpoint along the hip axis in hip widths and shoulder midpoint offset along the hip axis in hip widths. Check maximum absolute residual across these three channels at recovery. The report lists their signed minima in that order and the residual for each reach.
+
+These are screen-space measurements for one composition. They do not measure physical angles, foot pressure or continuity during transitions. Check the timing and artwork separately. An unchanged body translated, rolled or uniformly scaled must fail the same contract, even with a valid hand track. Include a negative test using the resting pose throughout. For a seated, pre-turned or off-axis reach, choose relevant markers and a suitable contract instead of imposing this example.
+
 ## Measure the final rig
 
 Use [gesture_quality.py](../scripts/gesture_quality.py) from Python with the skill scripts directory on the module path. Each row is a dictionary with consecutive integer frame from zero and same-dimensional point arrays for shoulder, elbow, wrist, knuckle and palm. Supply a normal vector and a target point on held frames. The normal is required throughout. Record the final transforms after IK, parenting and animation. Keep a continuous shot in one coordinate system. For 2D use the drawing plane before camera zoom. For 3D use world or common rig units, never projected pixel lengths. Split at intentional perspective reversals and inspect the transition visually.

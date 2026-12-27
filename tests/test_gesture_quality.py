@@ -39,3 +39,49 @@ class Gesture(unittest.TestCase):
         self.assertTrue(self.assess(rows)['ok'])
         rows[1]['wrist'][2]=.45
         self.assertIn('length',self.assess(rows)['failures'])
+
+
+class Turn(unittest.TestCase):
+    def shot(self):
+        # Values in a shared drawing plane, x along the shoulder line.
+        return [dict(frame=i, shoulders=[[u-5,0],[u+5,0]], chest=[2*u,1],
+                     hips=[[-4,10],[4,10]], belt=[.7*u,10])
+                for i,u in enumerate([0.,1.,2.,2.,1.,0.])]
+
+    def assess(self, rows, **kw):
+        opts=dict(count=6, reaches=[(0,2,3,5)], direction=1, chest_min=.16,
+                  belt_min=.07, lead_min=.18, recovery=.04)
+        return module.inspect_body_turn(rows,**{**opts,**kw})
+
+    def test_working_side_and_return(self):
+        self.assertTrue(self.assess(self.shot())['ok'])
+        self.assertEqual(self.assess(self.shot(),direction=-1)['failures'],
+                         dict(chest=2,belt=2,lead=2))
+        for key,rule in [('chest','chest'),('belt','belt'),('shoulders','lead')]:
+            rows=self.shot()
+            rows[3][key]=rows[0][key]
+            self.assertEqual(self.assess(rows)['failures'][rule],3)
+        rows=self.shot()
+        rows[-1]=dict(rows[2],frame=5)
+        self.assertEqual(self.assess(rows)['failures']['recovery'],5)
+
+    def test_scale_translate_and_roll_cannot_fake_turn(self):
+        def transform(p):
+            return [30.-p[1]*2.,15.+p[0]*2.]
+        rows=self.shot()
+        for i in (2,3):
+            for key in ('shoulders','hips'):
+                rows[i][key]=[transform(p) for p in rows[0][key]]
+            for key in ('chest','belt'):
+                rows[i][key]=transform(rows[0][key])
+        self.assertEqual(self.assess(rows)['failures'],dict(chest=2,belt=2,lead=2))
+
+    def test_invalid_and_missing_landmarks(self):
+        for change in (dict(frame=0),dict(hips=[[0,0]]*2),dict(chest=[float('inf'),2]),
+                       dict(shoulders=[]),dict(belt=[0,0,1])):
+            rows=self.shot()
+            rows[1].update(change)
+            with self.assertRaises(ValueError):self.assess(rows)
+        for change in (dict(count=5),dict(direction=0),dict(chest_min=0),dict(reaches=[]),dict(reaches=iter(())),
+                       dict(reaches=[(0,2,1,5)]),dict(reaches=[(0,1,3,6)])):
+            with self.assertRaises(ValueError):self.assess(self.shot(),**change)

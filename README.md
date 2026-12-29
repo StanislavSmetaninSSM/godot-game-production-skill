@@ -1,5 +1,9 @@
 # Godot Game Production
 
+**Version 1.23.0** adds [walking across surfaces](godot-game-production/references/surface-walk.md) and [prop transfers](godot-game-production/references/prop-transfer.md) in 2D and 3D. Check braking, foot contact and movement relative to a platform. For a handoff, verify both grips and keep one owner through interruptions. Clear ownership if the item disappears.
+
+For [drawn hands](godot-game-production/references/drawn-grip.md), inspect the wrist, cuff and fingers as they wrap around a handle. The [silhouette test](godot-game-production/scripts/hand_exposures.py) compares consecutive frames in wrist coordinates to catch sudden drawing changes and frozen fingers during a quick grip.
+
 **Version 1.22.0** adds a 2D character workflow from [character design](godot-game-production/references/2d-character-design.md) and [matched views](godot-game-production/references/2d-reference-views.md) through [key poses](godot-game-production/references/2d-key-poses.md), [breakdowns](godot-game-production/references/2d-breakdowns.md) and [acting details](godot-game-production/references/2d-acting-details.md). Compare the [face in motion](godot-game-production/references/2d-face-in-motion.md) with its [original drawings](godot-game-production/references/2d-face-reference.md). Check [eye readability](godot-game-production/references/2d-eye-readability.md), [painted glints and lashes](godot-game-production/references/2d-drawn-eyes.md), hair and the [turning silhouette](godot-game-production/references/2d-turns-and-hair.md) at both game and close-up sizes.
 
 Version 1.21.2 extends [arm review](godot-game-production/references/arm-gestures.md#check-the-pair-before-accepting-either-arm) to both sides. Compare the two sleeves in a common pose, then inspect both hands and their independent motion in the final shot.

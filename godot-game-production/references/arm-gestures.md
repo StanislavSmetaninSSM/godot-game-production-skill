@@ -1,5 +1,7 @@
 # Arm gestures and palm contact
 
+For a drawn hand, continue with [2D acting details](2d-acting-details.md) to check individual fingers and the visible palm during contact.
+
 Apply this to a visible reach, palm-up offer, wave, tool presentation or catch. Use the existing grip and collision checks for a loaded hand. A natural hinge can still put the wrong hand on screen or let a prop pass through the fingers.
 
 ## Establish the pose before adding detail

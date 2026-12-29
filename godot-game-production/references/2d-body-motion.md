@@ -1,5 +1,11 @@
 # When a 2D character looks like a moving picture
 
+If individual gestures read clearly but the actor still jumps from one to another, follow [2D breakdowns](2d-breakdowns.md). Look for a missing lift, swing, turn, contact or recovery between consecutive poses.
+
+Before adding a rig or more frames, inspect the [timed key poses](2d-key-poses.md). If the action or supporting foot is ambiguous at a cut, correct the drawings and placement first.
+
+Check the [character design](2d-character-design.md) in stills first. If the silhouette or apparent age has already changed in the neutral pose, correct the source or assembly before adding intermediate drawings.
+
 For a mechanical rhythm at normal speed, see [natural movement](natural-motion.md). Compare successive swings of each limb before judging the contribution of loose parts.
 
 For a 2D turn, a facing pop or stiff hair, follow [turns and hair](2d-turns-and-hair.md). Check intermediate drawings, gradual occlusion and both hair roots in the rendered poses.

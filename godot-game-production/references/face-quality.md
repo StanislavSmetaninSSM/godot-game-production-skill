@@ -1,5 +1,10 @@
 # Facial geometry and expression
 
+For drawn faces, require [paired comparisons against the original expressions](2d-face-reference.md) before accepting the result.
+
+For drawn characters use [2D acting details](2d-acting-details.md) to check the eyelid paths and gaze within each head view.
+Check [pupil visibility and gaze](2d-eye-readability.md) through changes of view, partial opening and closure. Separate each eye's visible pupil from the ring of iris color.
+
 For spoken lines and cutoffs, combine these contour checks with [speech animation](speech-animation.md).
 
 Use alongside [character art](character-art.md) when building or repairing a face. Keep a neutral view and the strongest approved expression at game scale. Mark what the audience should notice, where each feature attaches, which lines must join and when the far side should disappear. Preserve characteristic asymmetry, eye spacing, muzzle volume and resting expression.

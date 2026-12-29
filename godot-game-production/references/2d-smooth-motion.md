@@ -1,5 +1,7 @@
 # Smooth 2D motion in Godot
 
+When taking held keys to a continuous performance, use [breakdowns](2d-breakdowns.md) to choose intermediate drawings and check progress within the actor's frame as well as in the scene.
+
 For a mechanical rhythm at normal speed, see [natural movement](natural-motion.md). Compare successive swings of each limb before judging the contribution of loose parts.
 
 For a figure that feels like a moving picture, sparse acting, stiff limbs or missing weight shifts, follow [body motion](2d-body-motion.md). Check the registered figure without accessories and compare it with the final shot.

@@ -1,6 +1,8 @@
 # Godot Game Production
 
-**Version 1.21.2** extends [arm review](godot-game-production/references/arm-gestures.md#check-the-pair-before-accepting-either-arm) to both sides. Compare the two sleeves in a common pose, then inspect both hands and their independent motion in the final shot.
+**Version 1.22.0** adds a 2D character workflow from [character design](godot-game-production/references/2d-character-design.md) and [matched views](godot-game-production/references/2d-reference-views.md) through [key poses](godot-game-production/references/2d-key-poses.md), [breakdowns](godot-game-production/references/2d-breakdowns.md) and [acting details](godot-game-production/references/2d-acting-details.md). Compare the [face in motion](godot-game-production/references/2d-face-in-motion.md) with its [original drawings](godot-game-production/references/2d-face-reference.md). Check [eye readability](godot-game-production/references/2d-eye-readability.md), [painted glints and lashes](godot-game-production/references/2d-drawn-eyes.md), hair and the [turning silhouette](godot-game-production/references/2d-turns-and-hair.md) at both game and close-up sizes.
+
+Version 1.21.2 extends [arm review](godot-game-production/references/arm-gestures.md#check-the-pair-before-accepting-either-arm) to both sides. Compare the two sleeves in a common pose, then inspect both hands and their independent motion in the final shot.
 
 Version 1.21.1 adds [whole-body reach checks](godot-game-production/references/arm-gestures.md#check-the-body-behind-the-arm). Compare pelvis, chest, shoulders and gaze with oblique reference poses. Test whether a frozen torso slips through the hand checks.
 

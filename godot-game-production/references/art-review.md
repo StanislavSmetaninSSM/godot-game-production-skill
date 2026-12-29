@@ -1,5 +1,7 @@
 # Protect an artistic revision
 
+For a drawn face, [direct comparison with the source portrait and expressions](2d-face-reference.md) is mandatory. Preserve the source separately from the strongest in-game baseline.
+
 Use for an approved character, object or location under revision. Keep the existing [visual contract](visual-contract.md), [controlled captures](visual-quality.md), gameplay, motion and delivery requirements. The [StudioIgor study](third-party-notices.md) informed the choice of comparisons. The tools here operate locally. The examples are diagnostic, with no new approval authority.
 
 ## Choose what the player must still recognise

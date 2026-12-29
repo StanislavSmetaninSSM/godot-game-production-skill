@@ -1,5 +1,7 @@
 # Secondary motion in Godot 2D and 3D
 
+For a drawn scarf or paired strips, verify [2D acting details](2d-acting-details.md) for each attachment and the delayed bend along each strip.
+
 For a mechanical rhythm at normal speed, see [natural movement](natural-motion.md). Compare successive swings of each limb before judging the contribution of loose parts.
 
 For a 2D turn, a facing pop or stiff hair, follow [turns and hair](2d-turns-and-hair.md). Check intermediate drawings, gradual occlusion and both hair roots in the rendered poses.

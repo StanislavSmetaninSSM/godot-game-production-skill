@@ -1,10 +1,18 @@
 # Character art in motion
 
+For 2D faces, [original-to-render comparisons](2d-face-reference.md) are required. Include the expression sheet and the actual game camera.
+
 For protected identity cues across poses and revisions, see [artistic revision checks](art-review.md).
+
+For drawn eyes compare the painted reference with the moving [eyes in both cameras](2d-eye-readability.md). Watch the far eye when the head turns and when the gaze reaches its limits.
 
 Use for a new or revised character, missing features, inconsistent views, expressions, silhouette changes or a mismatch between pleasing art and stiff or broken movement. Work at the smallest supported gameplay scale as well as close up. Keep the existing [visual contract](visual-contract.md), [asset procedure](production-assets.md), [capture comparisons](visual-quality.md) and [motion review](motion-quality.md). This guide grants no approval or generation authority.
 
 ## Describe what must survive
+
+For drawn 2D actors, start with the [whole figure in two poses](2d-character-design.md). Repeat the comparison after replacing parts or changing the camera, import scale or rig. Matching two sleeves to each other alone can preserve the wrong proportions.
+
+When different drawings describe one actor, use the [2D reference sheet procedure](2d-reference-views.md) to compare build, costume, expressions and hand construction across the set.
 
 Use the approved images. Add a compact character row to the existing work record before detailed animation. Separate observed traits from chosen tolerances. Keep one annotated neutral view and the extreme views. Repeat for each materially different character or style.
 

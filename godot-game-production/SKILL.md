@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.23.0"
+  version: "1.24.0"
 ---
 
 # Godot Game Production

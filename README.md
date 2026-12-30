@@ -1,5 +1,7 @@
 # Godot Game Production
 
+**Version 1.24.0** covers five topics with reusable checks. Test [breakable cover](godot-game-production/references/breakable.md), [falls and recovery](godot-game-production/references/recovery.md), [buoyancy and wading](godot-game-production/references/water.md), [vehicle steering, wheel slip and reverse](godot-game-production/references/3d/vehicles.md) and [2D tile connections](godot-game-production/references/2d-tile-levels.md). Each guide describes what to measure in Godot and how to detect a specific failure.
+
 **Version 1.23.0** adds [walking across surfaces](godot-game-production/references/surface-walk.md) and [prop transfers](godot-game-production/references/prop-transfer.md) in 2D and 3D. Check braking, foot contact and movement relative to a platform. For a handoff, verify both grips and keep one owner through interruptions. Clear ownership if the item disappears.
 
 For [drawn hands](godot-game-production/references/drawn-grip.md), inspect the wrist, cuff and fingers as they wrap around a handle. The [silhouette test](godot-game-production/scripts/hand_exposures.py) compares consecutive frames in wrist coordinates to catch sudden drawing changes and frozen fingers during a quick grip.

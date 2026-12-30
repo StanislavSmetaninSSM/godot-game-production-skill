@@ -1,0 +1,25 @@
+extends SceneTree
+const Route = preload("res://terrain_route.gd")
+
+func _initialize():
+    # Four corners ordered 00,10,01,11. The saddle exposes a bilinear shortcut.
+    var h := Vector4(0, 0, 0, 4)
+    assert(Route.surface(Vector2(.5,.5),h)==0)
+    assert(is_equal_approx(Route.surface(Vector2(.75,.75),h),2.0))
+    assert(is_equal_approx(Route.surface(Vector2(.4,.25),Vector4(1,3,5,7)),2.8))
+    assert(Route.surface(Vector2(1,1),h)==4)
+    assert(is_nan(Route.surface(Vector2(0,1.1),h)))
+    assert(is_nan(Route.surface(Vector2(NAN,0),h)))
+    var cart := Vector3(1.6,2.0,3.5)
+    assert(Route.fits(Vector2(2,2.4),cart,0,.05,.1))
+    assert(not Route.fits(Vector2(2,2.4),cart,.3,.05,.1))
+    assert(not Route.fits(Vector2(2,2.4),cart,0,-.15,.1))
+    assert(not Route.fits(Vector2(2,2.05),cart,0,0,.1))
+    assert(not Route.fits(Vector2(2,2.4),cart,0,0,-1))
+    assert(not Route.fits(Vector2(2,2.4),Vector3(-1,2,1),0,0,.1))
+    assert(Route.detailed(11,true,10,12))
+    assert(not Route.detailed(11,false,10,12))
+    assert(not Route.detailed(12,true,10,12))
+    assert(Route.detailed(10,false,10,12))
+    print("TERRAIN PASS")
+    quit()

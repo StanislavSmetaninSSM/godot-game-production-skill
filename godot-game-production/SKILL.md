@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.23.0"
+  version: "1.24.0"
 ---
 
 # Godot Game Production
@@ -98,6 +98,7 @@ For mixed 3D briefs, exact visual matching, repeated assemblies or material diff
 Within the active production, separate each requested action, affected object and exclusion before selecting guides. Keep the positive part of a mixed request. “Check jump input, don't export GLB” still needs Godot gameplay evidence. A noun alone does not authorize an operation. Review reports findings, export preserves the approved source, and creation follows the existing visual contract. If no target matches, offer plausible choices and ask for the missing distinction before dependent work. Suggestions leave the task unresolved.
 
 - For Godot input, script, resource or signal checks, use `references/godot-checks.md` with the relevant game evidence. A ramp collision or animation signal stays with its gameplay owner. Skip asset guides and providers unless asset work is actually needed.
+- For 2D tile levels, connecting edges, one-way platforms and scrolling layers, use `references/2d-tile-levels.md`. Test both directions, edits, jump-through contacts and zoom in Godot. For horizontal strips see `scripts/tile_strip.gd`.
 - For mixed modeling, first resolve any required reference decision. Establish the host object's scale and silhouette, then add only relevant component guides. A road surface, building roof and vehicle are different subjects. Keep authored form, gameplay behavior and delivery separate.
 
 - Before rigging or revising a drawn 2D character, use `references/2d-character-design.md`. Preserve the full figure across the concept, production art and Godot. Compare a stance and a contrasting pose at the same camera scale and check the smallest gameplay size.
@@ -114,6 +115,10 @@ Within the active production, separate each requested action, affected object an
 - For voiced dialogue, lip sync, visual speech or interruption, read `references/speech-animation.md` and use `scripts/speech_track.gd` for timed poses. Check the visible mouth against the actual voice, gaze and blink independence, a live cut and the next line. Keep complete words in the main take and isolate forced interruptions in a labeled test.
 - For 2D arms, sleeves, foreshortening, gloves and grips, use `references/drawn-grip.md` and `scripts/drawn_grip.py` alongside the gesture and prop checks. Establish full painted poses first. Inspect both projected wrists, cloth folds, actual grip layers and fingers frame by frame. For rapid grip changes, measure wrist-registered silhouettes with `scripts/hand_exposures.py`, check for frozen fingers and inspect the fingertips against the moving prop. Fail a visually broken pose even with perfect socket and timing scores.
 - For hands opening a door, picking up, carrying, handing over or setting down an item in 2D or 3D, use `references/prop-transfer.md`, `scripts/prop_transfer.gd` and `scripts/prop_contacts.py`. Track both final grips, finger closure, elbow continuity and one owner. Test interruption and target loss around each transfer. Inspect the visible release path before accepting a numeric pass.
+- For breakable props, walls or cover in 2D or 3D, use `references/breakable.md`, `scripts/breakable.gd` and `scripts/break_trace.py`. Test impact direction, duplicate callbacks, passage of an actual body, intact neighbors and shared fragment limits.
+- For a ragdoll fall and return to control, read `references/recovery.md`. Check one pose owner, physical joints, world-space continuity and a free recovery path. Use `scripts/recovery.gd` for static +Y 3D clearance only.
+- For buoyancy, cargo, floating props or wading, read `references/water.md` and use `scripts/water_contact.gd`. Check draft under changing load, decay after a disturbance, foot placement, splash ownership and a dry exit against the same water surface.
+- For a moving wheeled or tracked vehicle, read `references/3d/vehicles.md` and use `scripts/vehicle_motion.gd`. Verify each side against measured motion on both curves, loss and recovery of grip and support, loaded braking, signed reverse and the visible tread.
 - For reaching, waving, catching or presenting an open hand, use `references/arm-gestures.md` and `scripts/gesture_quality.py`. Check support, pelvis, chest, both shoulders and gaze against an oblique pose before approving elbow, wrist, thumb side or contact. Inspect the return. For a planned weight shift, test a frozen torso too. After editing one arm, check both rigs and compare the sleeves in a common pose.
 - For voice performance, casting, emotional delivery or monotone dialogue, start with `references/voice-direction.md`. Listen to the scene without pictures before binding new takes.
 - For artistic regressions, identity, weak angles or poses, material response and measuring multiple landmarks, read `references/art-review.md`. Freeze the best accepted evidence and retest protected features in the target renderer.

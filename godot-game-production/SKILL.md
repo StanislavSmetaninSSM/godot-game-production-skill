@@ -2,7 +2,7 @@
 name: godot-game-production
 description: Use when creating, continuing, repairing, or broadly developing a Godot 2D, 2.5D, or 3D game across game intent, visual direction, mechanics, production, or release. Do not use for one isolated asset or a narrow one-facet audit.
 metadata:
-  version: "1.24.0"
+  version: "1.25.0"
 ---
 
 # Godot Game Production
@@ -118,6 +118,10 @@ Within the active production, separate each requested action, affected object an
 - For breakable props, walls or cover in 2D or 3D, use `references/breakable.md`, `scripts/breakable.gd` and `scripts/break_trace.py`. Test impact direction, duplicate callbacks, passage of an actual body, intact neighbors and shared fragment limits.
 - For a ragdoll fall and return to control, read `references/recovery.md`. Check one pose owner, physical joints, world-space continuity and a free recovery path. Use `scripts/recovery.gd` for static +Y 3D clearance only.
 - For buoyancy, cargo, floating props or wading, read `references/water.md` and use `scripts/water_contact.gd`. Check draft under changing load, decay after a disturbance, foot placement, splash ownership and a dry exit against the same water surface.
+- For 2D normal maps, mirrored lighting, 3D material response, light leaks and moving shadow shimmer, use `references/workshop-light.md`. Test gameplay views, a no-cast control, both sweep directions and the window again after filtering changes.
+- For event-driven particles, weapon trails, spell effects or changing wind and rain, use `references/effects-weather.md` and `scripts/effect_stream.gd`. Contrast hit, miss and cancellation. Verify drawn cleanup, emitter bounds and frame timing.
+- For 2.5D or isometric actors, stacked paths, sprite occlusion or camera-relative directions, use `references/height-views.md` and `scripts/height_view.gd`. Pair support and sight probes with actual pixels above and below a crossing.
+- For 3D terrain, roads, village modules, arches and scenery detail, use `references/3d/terrain-route.md` and `scripts/terrain_route.gd`. Test support, loaded clearance, camera sweeps and frame delivery on ordinary and dense segments.
 - For a moving wheeled or tracked vehicle, read `references/3d/vehicles.md` and use `scripts/vehicle_motion.gd`. Verify each side against measured motion on both curves, loss and recovery of grip and support, loaded braking, signed reverse and the visible tread.
 - For reaching, waving, catching or presenting an open hand, use `references/arm-gestures.md` and `scripts/gesture_quality.py`. Check support, pelvis, chest, both shoulders and gaze against an oblique pose before approving elbow, wrist, thumb side or contact. Inspect the return. For a planned weight shift, test a frozen torso too. After editing one arm, check both rigs and compare the sleeves in a common pose.
 - For voice performance, casting, emotional delivery or monotone dialogue, start with `references/voice-direction.md`. Listen to the scene without pictures before binding new takes.

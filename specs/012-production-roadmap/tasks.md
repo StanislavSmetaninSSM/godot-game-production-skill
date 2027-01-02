@@ -738,3 +738,7 @@
 - Stillbell-Sight-Windows.zip · SHA-256 7d8705a49aeb83db0cadb5e43ad993911dd3b5cb70b52e233ccbeac918b8bf9a
 - Stillbell-Sight-Godot.zip · SHA-256 e5f3fba3bac3580f35dbea164c5b4de3379ae79143cfbe2cc83deb17e9effe03
 - Godot-Game-Production-T025C-local.zip · SHA-256 e9410bf52bba365dfb7a396fb48d58c245179832cc25c7f74197a66858b93bcc
+
+## Выпуск 1.26.0
+
+- [ ] R126 · Опубликовать T019–T025C после тестов и независимой проверки. Сверить основную ветку, тег, статус релиза и загруженный архив с лицензией.
